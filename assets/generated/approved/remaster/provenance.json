@@ -8,5 +8,182 @@
     "remaster_player_atlas.png": "exec-632eec7f-76e5-4cbf-8fd8-a28a6872bae4",
     "remaster_enemy_atlas.png": "exec-40d5ec44-b642-4373-8b06-683c195ddd4c"
   },
-  "derivation": "grid crop, green-key soft matte, despill, trim and transparent padding"
+  "prompt_summaries": {
+    "remaster_ground_map.png": "ground-only orthographic scrapyard map with loop roads, tire tracks, oil, gravel and scattered scrap",
+    "remaster_landmark_atlas.png": "six isolated isometric scrapyard landmarks on a flat chroma background",
+    "remaster_prop_atlas.png": "twelve isolated isometric wreck, crate, fence, machinery and dry-plant props",
+    "remaster_player_atlas.png": "four detailed full-body Graytail weapon poses on a flat chroma background",
+    "remaster_enemy_atlas.png": "five distinct full-body animal scavenger enemy prototypes on a flat chroma background"
+  },
+  "derivation": "grid crop, green-key soft matte, despill, trim and transparent padding",
+  "runtime_outputs": [
+    {
+      "path": "assets/generated/approved/remaster/characters/enemy_foreman.png",
+      "sha256": "124e0752c863b092d89c67c1a4b82f328fa78320bff19b428113c6fc2b0c7a5c",
+      "width": 377,
+      "height": 558
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/enemy_guard.png",
+      "sha256": "3864406bca3892d591cf017a1c8ecb1c564a905fcc18baa8daa872a34c1546a4",
+      "width": 399,
+      "height": 567
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/enemy_gunner.png",
+      "sha256": "902382d64bac8d52759b81662c61a6e21e195d40d545510841579e4c3ce83f38",
+      "width": 372,
+      "height": 573
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/enemy_hound.png",
+      "sha256": "dc8189bbb5d672b9d5a71ce37a381efba8229aa3b0be2da462052dc5f54df486",
+      "width": 418,
+      "height": 479
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/enemy_rummager.png",
+      "sha256": "648471caa47210687deff215498d6036b817e00cd51ea00be6da9b7ce28790c1",
+      "width": 429,
+      "height": 486
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/player_pistol.png",
+      "sha256": "8ec4f238aef99533c769b657f7adfb675531c079ba790c57a8a6f83c8588c9a1",
+      "width": 404,
+      "height": 563
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/player_rifle.png",
+      "sha256": "6da8c57b1038b2755f0bbf63efe60317390fdf6965046f9e49af34d971640cb2",
+      "width": 479,
+      "height": 564
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/player_shotgun.png",
+      "sha256": "5e9b206db5ebebc091012e532147e91718cc6270b8993c0e93fc9d55a9b54779",
+      "width": 563,
+      "height": 563
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/player_smg.png",
+      "sha256": "ab1b3ef48157159df0377818de77882c08179214b78f4654c02526a1a758630f",
+      "width": 439,
+      "height": 563
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/ground_map.png",
+      "sha256": "bc0ea72cfe85cd023611bba0b0d656e20e9dfc28a90ad2709257ba598c3360fc",
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/landmark_checkpoint.png",
+      "sha256": "8df5296cf8c339b348b7aac716d01a0766be5ad1300750bbcdf9368a101f4825",
+      "width": 490,
+      "height": 364
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/landmark_clinic.png",
+      "sha256": "54e5a30fec313d95323b7dad28d775db37c787868069dfa17cac605b9eb977ba",
+      "width": 448,
+      "height": 329
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/landmark_garage.png",
+      "sha256": "99d6e09dde0fc67bd067d7aa08e7be12bd91a2925e3408c6a8567ff9cfcabc77",
+      "width": 489,
+      "height": 333
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/landmark_scrappit.png",
+      "sha256": "70c8fed6dbdefb7b4f545e1b35c131933802dc222267403660b49bdfbb9d5b4d",
+      "width": 503,
+      "height": 353
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/landmark_warehouse.png",
+      "sha256": "c51168fb31d2ba0866cf692d117733885bf09105722b16a71c3b79e9723706c4",
+      "width": 494,
+      "height": 407
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/landmark_watertower.png",
+      "sha256": "717352777ee55cfcc7526c8b7f098d0c326b426f8810fad55e20d63ce82bf913",
+      "width": 391,
+      "height": 396
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/prop_barrels_tires.png",
+      "sha256": "8ca3a988fe40768dc64b2300325034bec83023dc18394a6795bf6eedb577c2ea",
+      "width": 294,
+      "height": 248
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/prop_chainlink_fence.png",
+      "sha256": "dec2f532c5665252393a293add176fd57c20cd00a32684c735b9ebfd9a20baef",
+      "width": 316,
+      "height": 304
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/prop_crate_stack.png",
+      "sha256": "ae2d359f804ae1e8735e0ecf35be6e5453a620386b1135ff20363689d21df70c",
+      "width": 299,
+      "height": 264
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/prop_dry_scrub.png",
+      "sha256": "04a41e1f9de46fbfee2e61bf2b963b1b9ec300e9a196bee72a79faf29b08575f",
+      "width": 404,
+      "height": 333
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/prop_generator.png",
+      "sha256": "5b4cf12ace6d5e75e4f8c61fd66dc10a6bab64c225543e24cf385c9dc2863055",
+      "width": 404,
+      "height": 310
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/prop_guard_shack.png",
+      "sha256": "f44b6c98399fbce15a3e7e274528263ba7cfe31c105760387bbd7b909d60badd",
+      "width": 287,
+      "height": 293
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/prop_pipe_valve.png",
+      "sha256": "80e1f6efa62a3f8ab388a7cca1e99c86bb73ef66c9c46e49e2219bd3068d7bce",
+      "width": 401,
+      "height": 297
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/prop_road_barriers.png",
+      "sha256": "cd84e0f611c623c91ca25b842924def09b7424a96f797fb7f2c9a7cd18113e27",
+      "width": 337,
+      "height": 249
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/prop_scrap_heap.png",
+      "sha256": "930ffa4a4d76407b043e72b8bf0b05fd59f22c604c8c6899c3c704bdf0dbb824",
+      "width": 338,
+      "height": 229
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/prop_tool_cart.png",
+      "sha256": "0ca4b6256531b941403fe8ae8d3f19183982ee61a372fa38c5ef6e449b37a759",
+      "width": 230,
+      "height": 299
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/prop_wreck_cluster.png",
+      "sha256": "ab34324da91c4d8370dfca85d6b08e381e891f7764c15d68b9f3bc6b088616ec",
+      "width": 325,
+      "height": 263
+    },
+    {
+      "path": "assets/generated/approved/remaster/environment/prop_yard_lamp.png",
+      "sha256": "789011e7915f1154640cc80c25f6baff0f2dee154718d554ddfca3df3323652e",
+      "width": 404,
+      "height": 350
+    }
+  ]
 }

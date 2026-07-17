@@ -29,6 +29,20 @@ ACTORS = (
     "enemy_hound",
     "enemy_foreman",
 )
+PROPS = (
+    "prop_wreck_cluster",
+    "prop_crate_stack",
+    "prop_barrels_tires",
+    "prop_chainlink_fence",
+    "prop_generator",
+    "prop_yard_lamp",
+    "prop_pipe_valve",
+    "prop_dry_scrub",
+    "prop_road_barriers",
+    "prop_scrap_heap",
+    "prop_guard_shack",
+    "prop_tool_cart",
+)
 
 
 class RemasterQualityTests(unittest.TestCase):
@@ -58,6 +72,13 @@ class RemasterQualityTests(unittest.TestCase):
         hashes = {hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
         self.assertEqual(len(hashes), len(paths))
 
+    def test_prop_art_is_a_complete_distinct_cutout_set(self):
+        paths = [REMASTER / f"environment/{name}.png" for name in PROPS]
+        for path in paths:
+            self._assert_detailed_cutout(path, 200, 200)
+        hashes = {hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+        self.assertEqual(len(hashes), len(paths))
+
     def test_runtime_references_remaster_visuals(self):
         scrapyard = (ROOT / "scenes/maps/scrapyard/scrapyard.tscn").read_text(encoding="utf-8")
         player = (ROOT / "scenes/characters/player/player.tscn").read_text(encoding="utf-8")
@@ -70,6 +91,27 @@ class RemasterQualityTests(unittest.TestCase):
         self.assertIn("RemasterSprite", enemy)
         self.assertIn("actor_sprite_presenter.gd", enemy)
         self.assertIn("hide_legacy_visuals", controller)
+
+    def test_runtime_capture_is_a_detailed_remaster_frame(self):
+        path = ROOT / "assets/generated/approved/review/scrapyard_remaster_runtime.png"
+        self.assertTrue(path.exists(), path)
+        with Image.open(path) as image:
+            self.assertEqual(image.size, (1280, 800))
+            rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
+            self.assertGreater(float(np.mean(np.std(rgb, axis=(0, 1)))), 30.0)
+            sampled = rgb[::4, ::4].reshape(-1, 3)
+            self.assertGreater(len(np.unique(sampled, axis=0)), 12000)
+        legacy = ROOT / "assets/generated/approved/review/scrapyard_runtime.png"
+        if legacy.exists():
+            self.assertNotEqual(hashlib.sha256(path.read_bytes()).digest(), hashlib.sha256(legacy.read_bytes()).digest())
+
+        overview = ROOT / "assets/generated/approved/review/remaster_overview.png"
+        self.assertTrue(overview.exists(), overview)
+        with Image.open(overview) as image:
+            self.assertEqual(image.size, (1280, 800))
+            rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
+            sampled = rgb[::4, ::4].reshape(-1, 3)
+            self.assertGreater(len(np.unique(sampled, axis=0)), 7000)
 
     def test_music_has_stereo_arrangement_and_section_variation(self):
         for name in ("bgm_base_loop", "bgm_raid_explore_loop", "bgm_raid_combat_layer"):

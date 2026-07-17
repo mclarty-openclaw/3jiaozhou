@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import shutil
 from pathlib import Path
 
@@ -48,6 +49,13 @@ IMAGEGEN = {
     "remaster_prop_atlas.png": "exec-f4ac87da-98f2-455a-bfb7-3e8a975c6a6a",
     "remaster_player_atlas.png": "exec-632eec7f-76e5-4cbf-8fd8-a28a6872bae4",
     "remaster_enemy_atlas.png": "exec-40d5ec44-b642-4373-8b06-683c195ddd4c",
+}
+PROMPT_SUMMARIES = {
+    "remaster_ground_map.png": "ground-only orthographic scrapyard map with loop roads, tire tracks, oil, gravel and scattered scrap",
+    "remaster_landmark_atlas.png": "six isolated isometric scrapyard landmarks on a flat chroma background",
+    "remaster_prop_atlas.png": "twelve isolated isometric wreck, crate, fence, machinery and dry-plant props",
+    "remaster_player_atlas.png": "four detailed full-body Graytail weapon poses on a flat chroma background",
+    "remaster_enemy_atlas.png": "five distinct full-body animal scavenger enemy prototypes on a flat chroma background",
 }
 
 
@@ -107,13 +115,27 @@ def main():
     process_atlas("remaster_prop_atlas.png", 4, 3, PROPS, ENVIRONMENT)
     process_atlas("remaster_player_atlas.png", 4, 1, PLAYERS, CHARACTERS)
     process_atlas("remaster_enemy_atlas.png", 5, 1, ENEMIES, CHARACTERS)
+    runtime_outputs = []
+    for path in sorted((*ENVIRONMENT.glob("*.png"), *CHARACTERS.glob("*.png"))):
+        with Image.open(path) as image:
+            width, height = image.size
+        runtime_outputs.append(
+            {
+                "path": path.relative_to(ROOT).as_posix(),
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                "width": width,
+                "height": height,
+            }
+        )
     (REMASTER / "provenance.json").write_text(
         json.dumps(
             {
                 "schema_version": 1,
                 "provider": "codex_imagegen",
                 "jobs": IMAGEGEN,
+                "prompt_summaries": PROMPT_SUMMARIES,
                 "derivation": "grid crop, green-key soft matte, despill, trim and transparent padding",
+                "runtime_outputs": runtime_outputs,
             },
             indent=2,
         )

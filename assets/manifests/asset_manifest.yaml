@@ -5321,7 +5321,7 @@ assets:
     provider: local_audio_synthesis
     prompt_sha256: f41ec81131d48cee89f8c62c23a716d62c93348b6138571a93c9812ed309bcbd
     source_sha256: c332d21c5e0ac2549956d5f1060a3cc638075180becbe7b9a4ed121fd7916f67
-    generated_at: '2026-07-17T21:20:00+08:00'
+    generated_at: '2026-07-17T23:55:00+08:00'
     reviewer: implementation_review
     review_evidence: assets/generated/approved/review/asset_review.json
   metrics:
@@ -5344,7 +5344,7 @@ assets:
     provider: local_audio_synthesis
     prompt_sha256: 62177d4e413c110f5849f6de6b24ab3f3c4b8e75bce01972f4f3ceca983b02c0
     source_sha256: 5f928c6699f0cf1aaf366f9d71f14a1f1ad944dfd8efb3af00e5c188f6fe6a37
-    generated_at: '2026-07-17T21:20:00+08:00'
+    generated_at: '2026-07-17T23:55:00+08:00'
     reviewer: implementation_review
     review_evidence: assets/generated/approved/review/asset_review.json
   metrics:
@@ -5367,7 +5367,7 @@ assets:
     provider: local_audio_synthesis
     prompt_sha256: 78e6a4e6a093fe7d2e2c638dd98b048e2a2c3708b0b5ceb77c2b23f1c48452a0
     source_sha256: 645e0db8af48ba71662a80ebe40743f7d9d341fedac8c2f3e34742bea67164ab
-    generated_at: '2026-07-17T21:20:00+08:00'
+    generated_at: '2026-07-17T23:55:00+08:00'
     reviewer: implementation_review
     review_evidence: assets/generated/approved/review/asset_review.json
   metrics:

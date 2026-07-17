@@ -13,8 +13,17 @@
     "img_keyart_raid_result": "visually inspected for subject, composition, text and originality"
   },
   "procedural_assets": "validated by Godot import, budget validation, unique hashes and runtime scene checks",
-  "audio": "validated for duration, channels, sample rate, non-empty output and loop-safe generated endpoints",
+  "remaster_visuals": {
+    "runtime_visual_count": 28,
+    "source_atlas_count": 5,
+    "provider": "codex_imagegen built-in",
+    "provenance": "assets/generated/approved/remaster/provenance.json",
+    "review": "ground, six landmarks, twelve props and nine actor cutouts visually inspected after chroma-key processing"
+  },
+  "audio": "three original layered stereo arrangements validated for section dynamics, frequency-band occupancy, duration, channels and sample rate",
   "runtime_capture": "assets/generated/approved/review/scrapyard_runtime.png",
+  "remaster_runtime_capture": "assets/generated/approved/review/scrapyard_remaster_runtime.png",
+  "remaster_overview_capture": "assets/generated/approved/review/remaster_overview.png",
   "first_sortie_report": "assets/generated/approved/review/first_sortie_10_runs.json",
   "release_asset_count": 323
 }

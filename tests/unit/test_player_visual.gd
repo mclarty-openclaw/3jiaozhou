@@ -38,6 +38,19 @@ func run(context) -> void:
 	context.assert_false(player.can_accept_input(), "dead player rejects all movement and combat input")
 	player.free()
 
+	var presenter_script := load("res://src/gameplay/visual/actor_sprite_presenter.gd")
+	var presenter_host := CharacterBody3D.new()
+	var presenter = presenter_script.new()
+	presenter.position.y = 1.0
+	presenter_host.add_child(presenter)
+	presenter._ready()
+	presenter.set_dead(true)
+	presenter._process(0.1)
+	var first_death_tilt: float = absf(presenter.rotation.z)
+	presenter._process(0.1)
+	context.assert_true(absf(presenter.rotation.z) > first_death_tilt, "death presentation accumulates toward its final pose")
+	presenter_host.free()
+
 	var range_scene := load("res://scenes/testbeds/movement_range.tscn") as PackedScene
 	context.assert_true(range_scene != null, "movement range scene must load")
 	if range_scene != null:

@@ -21,6 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 APPROVED = ROOT / "assets/generated/approved"
 MANIFEST = ROOT / "assets/manifests/asset_manifest.yaml"
 PIPELINE_PATH = ROOT / "tools/assets/pipeline.py"
+MUSIC_COMPOSER_PATH = ROOT / "tools/assets/compose_remaster_music.py"
 
 IMAGEGEN_RECORDS = {
     "portrait_player": ("exec-fff560b9-0614-499d-b3da-c89b6fb4c7a4", "Graytail sand fox portrait preserving the approved turnaround, red scarf, olive jacket, tan armor, warm workshop light"),
@@ -42,6 +43,13 @@ PALETTE = [
 
 def pipeline_module():
     spec = importlib.util.spec_from_file_location("asset_pipeline_generation", PIPELINE_PATH)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def music_composer_module():
+    spec = importlib.util.spec_from_file_location("remaster_music_generation", MUSIC_COMPOSER_PATH)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -287,17 +295,7 @@ def audio_output(asset: dict, temporary: pathlib.Path) -> tuple[pathlib.Path, fl
     output.parent.mkdir(parents=True, exist_ok=True)
     if family == "music":
         duration = {"bgm_base_loop": 90.0, "bgm_raid_explore_loop": 120.0, "bgm_raid_combat_layer": 60.0}[asset_id]
-        frequencies = [48 + seed % 22, 84 + seed % 31, 132 + seed % 43]
-        args = []
-        for frequency in frequencies:
-            args += ["-f", "lavfi", "-i", f"sine=frequency={frequency}:sample_rate=44100:duration={duration}"]
-        args += [
-            "-filter_complex",
-            "[0:a]volume=0.16[a0];[1:a]volume=0.10,tremolo=f=2.0:d=0.25[a1];[2:a]volume=0.06,aecho=0.7:0.55:180:0.22[a2];[a0][a1][a2]amix=inputs=3,alimiter=limit=0.7[out]",
-            "-map", "[out]", "-ac", "2", "-ar", "44100", "-c:a", "vorbis", "-strict", "experimental", "-q:a", "3",
-            "-metadata", f"title={asset_id}", str(output),
-        ]
-        _run_ffmpeg(args)
+        music_composer_module().compose_asset(asset_id, output)
         return output, duration, 2
     if family == "ambience":
         duration = 20.0 + seed % 11

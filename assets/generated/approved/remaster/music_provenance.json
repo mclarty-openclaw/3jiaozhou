@@ -1,0 +1,26 @@
+{
+  "generator": "tools/assets/compose_remaster_music.py",
+  "license_basis": "original_project_asset",
+  "redistributable": true,
+  "tracks": {
+    "bgm_base_loop": {
+      "duration": 90.0,
+      "bpm": 80.0,
+      "seed": 4319,
+      "style": "base"
+    },
+    "bgm_raid_explore_loop": {
+      "duration": 120.0,
+      "bpm": 88.0,
+      "seed": 8723,
+      "style": "explore"
+    },
+    "bgm_raid_combat_layer": {
+      "duration": 60.0,
+      "bpm": 112.0,
+      "seed": 15101,
+      "style": "combat"
+    }
+  },
+  "arrangement": "multi-layer pads, bass, melodic plucks, found-metal percussion, stereo ambience and section dynamics"
+}

@@ -5320,7 +5320,7 @@ assets:
   provenance:
     provider: local_audio_synthesis
     prompt_sha256: f41ec81131d48cee89f8c62c23a716d62c93348b6138571a93c9812ed309bcbd
-    source_sha256: e9222bc27bfd67d30fbbc9deb27cbeeac5e1e16276519d6738f21ddd288c5158
+    source_sha256: c332d21c5e0ac2549956d5f1060a3cc638075180becbe7b9a4ed121fd7916f67
     generated_at: '2026-07-17T21:20:00+08:00'
     reviewer: implementation_review
     review_evidence: assets/generated/approved/review/asset_review.json
@@ -5328,7 +5328,7 @@ assets:
     sample_rate: 44100
     duration: 90.0
     channels: 2
-    file_size: 264074
+    file_size: 1892363
 - id: bgm_raid_explore_loop
   kind: audio
   family: music
@@ -5343,7 +5343,7 @@ assets:
   provenance:
     provider: local_audio_synthesis
     prompt_sha256: 62177d4e413c110f5849f6de6b24ab3f3c4b8e75bce01972f4f3ceca983b02c0
-    source_sha256: d71d1b52c8b62f2658f131d6f0801bf20a564a5073a1910a1fc143dfc9fdeef4
+    source_sha256: 5f928c6699f0cf1aaf366f9d71f14a1f1ad944dfd8efb3af00e5c188f6fe6a37
     generated_at: '2026-07-17T21:20:00+08:00'
     reviewer: implementation_review
     review_evidence: assets/generated/approved/review/asset_review.json
@@ -5351,7 +5351,7 @@ assets:
     sample_rate: 44100
     duration: 120.0
     channels: 2
-    file_size: 347574
+    file_size: 2804891
 - id: bgm_raid_combat_layer
   kind: audio
   family: music
@@ -5366,7 +5366,7 @@ assets:
   provenance:
     provider: local_audio_synthesis
     prompt_sha256: 78e6a4e6a093fe7d2e2c638dd98b048e2a2c3708b0b5ceb77c2b23f1c48452a0
-    source_sha256: f7560270821073de3182dd111a892545a69751f39b63f63aba7683836d3a7602
+    source_sha256: 645e0db8af48ba71662a80ebe40743f7d9d341fedac8c2f3e34742bea67164ab
     generated_at: '2026-07-17T21:20:00+08:00'
     reviewer: implementation_review
     review_evidence: assets/generated/approved/review/asset_review.json
@@ -5374,7 +5374,7 @@ assets:
     sample_rate: 44100
     duration: 60.0
     channels: 2
-    file_size: 173961
+    file_size: 1448652
 - id: amb_base_generator
   kind: audio
   family: ambience

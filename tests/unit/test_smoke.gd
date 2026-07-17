@@ -17,3 +17,4 @@ func run(context) -> void:
 		Vector2i(1280, 800),
 		"project has a 16:10 reference viewport"
 	)
+	context.complete_suite()

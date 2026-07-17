@@ -1,0 +1,25 @@
+class_name IsometricCamera
+extends Camera3D
+
+@export var target_path: NodePath
+@export var follow_speed := 8.0
+@export var aim_offset_distance := 2.5
+
+@onready var target: Node3D = get_node(target_path)
+
+
+func _ready() -> void:
+	projection = Camera3D.PROJECTION_ORTHOGONAL
+	size = 18.0
+	rotation_degrees = Vector3(-55.0, 45.0, 0.0)
+
+
+func _process(delta: float) -> void:
+	if target == null:
+		return
+	var desired := target.global_position + Vector3(0.0, 12.0, 12.0)
+	if "current_intent" in target and target.current_intent.wants_aim:
+		var aim_direction: Vector3 = target.current_intent.aim_world - target.global_position
+		aim_direction.y = 0.0
+		desired += aim_direction.normalized() * aim_offset_distance
+	global_position = global_position.lerp(desired, 1.0 - exp(-follow_speed * delta))

@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/characters/player_motor.gd" id="1_motor"]
+[ext_resource type="Script" path="res://src/gameplay/characters/player_input_source.gd" id="2_input"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+radius = 0.45
+height = 1.6
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+radius = 0.45
+height = 1.6
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_motor")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.8, 0)
+mesh = SubResource("CapsuleMesh_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.8, 0)
+shape = SubResource("CapsuleShape_player")
+
+[node name="PlayerInputSource" type="Node" parent="."]
+script = ExtResource("2_input")
+

@@ -5,7 +5,9 @@ const TestContextScript = preload("res://tests/support/test_context.gd")
 const SUITES := [
 	"res://tests/unit/test_smoke.gd",
 	"res://tests/unit/test_content_registry.gd",
+	"res://tests/unit/test_player_intent.gd",
 ]
+
 
 
 
@@ -28,7 +30,10 @@ func _init() -> void:
 		if not suite.has_method("run"):
 			context.failures.append("suite has no run(context): %s" % suite_path)
 			continue
+		context.begin_suite()
 		suite.run(context)
+		if not context.current_suite_completed:
+			context.failures.append("suite did not complete: %s" % suite_path)
 
 	if context.failures.is_empty() and context.assertions > 0:
 		print("PASS: %d assertions across %d suites" % [context.assertions, SUITES.size()])

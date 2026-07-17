@@ -5,6 +5,7 @@ func run(context) -> void:
 	var registry_script := load("res://src/content/content_registry.gd")
 	context.assert_true(registry_script != null, "content registry script must load")
 	if registry_script == null:
+		context.complete_suite()
 		return
 
 	var registry = registry_script.new()
@@ -44,6 +45,7 @@ func run(context) -> void:
 
 	var release_errors: Array[String] = registry.validate_all([], [], [], [], true)
 	context.assert_true(release_errors.size() >= 4, "release validation requires every content category")
+	context.complete_suite()
 
 
 func _item(id: String, stack_limit: int):

@@ -1,0 +1,22 @@
+style_id: graytail_scrapyard_v1
+status: draft_review
+description: original rounded low-poly small-animal wasteland extraction shooter
+palette:
+  sand_light: "#D6A15F"
+  sand_mid: "#A96F36"
+  fox_shadow: "#704124"
+  rust_red: "#8F3F2F"
+  canvas_olive: "#596052"
+  charcoal: "#25282A"
+  steel_dark: "#3B4648"
+  steel_light: "#7B8580"
+  teal_safety: "#2F9C9A"
+  teal_light: "#75C7BE"
+  amber_hazard: "#D89431"
+  medical_white: "#DDE3D7"
+rules:
+  - character silhouettes must read at 80 to 140 pixels high
+  - environment paths must remain clear from the fixed isometric camera
+  - use shared low-resolution materials and no photoreal fur
+  - use teal for safety and medical information, amber for danger
+

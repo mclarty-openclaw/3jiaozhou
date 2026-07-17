@@ -1,27 +1,249 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://src/gameplay/characters/player_motor.gd" id="1_motor"]
 [ext_resource type="Script" path="res://src/gameplay/characters/player_input_source.gd" id="2_input"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
-radius = 0.45
-height = 1.6
+[sub_resource type="StandardMaterial3D" id="Mat_fox"]
+albedo_color = Color(0.839, 0.506, 0.239, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_fox_light"]
+albedo_color = Color(0.91, 0.72, 0.47, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_fox_dark"]
+albedo_color = Color(0.24, 0.12, 0.07, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_canvas"]
+albedo_color = Color(0.35, 0.38, 0.32, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_charcoal"]
+albedo_color = Color(0.105, 0.115, 0.12, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="Mat_rust"]
+albedo_color = Color(0.56, 0.19, 0.13, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat_steel"]
+albedo_color = Color(0.38, 0.43, 0.42, 1)
+metallic = 0.35
+roughness = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_teal"]
+albedo_color = Color(0.17, 0.61, 0.6, 1)
+emission_enabled = true
+emission = Color(0.03, 0.18, 0.17, 1)
+emission_energy_multiplier = 0.45
+roughness = 0.62
+
+[sub_resource type="StandardMaterial3D" id="Mat_marker"]
+transparency = 1
+albedo_color = Color(0.17, 0.82, 0.77, 0.78)
+emission_enabled = true
+emission = Color(0.06, 0.8, 0.72, 1)
+emission_energy_multiplier = 1.2
+shading_mode = 0
+
+[sub_resource type="CapsuleMesh" id="Mesh_torso"]
+radius = 0.35
+height = 0.95
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Mesh_head"]
+radius = 0.46
+height = 0.82
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Mesh_muzzle"]
+radius = 0.23
+height = 0.32
+radial_segments = 8
+rings = 3
+
+[sub_resource type="CylinderMesh" id="Mesh_ear"]
+top_radius = 0.0
+bottom_radius = 0.19
+height = 0.63
+radial_segments = 3
+
+[sub_resource type="CylinderMesh" id="Mesh_limb"]
+top_radius = 0.12
+bottom_radius = 0.15
+height = 0.52
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="Mesh_boot"]
+size = Vector3(0.29, 0.2, 0.42)
+
+[sub_resource type="CapsuleMesh" id="Mesh_tail"]
+radius = 0.21
+height = 1.2
+radial_segments = 8
+rings = 3
+
+[sub_resource type="CapsuleMesh" id="Mesh_tail_tip"]
+radius = 0.215
+height = 0.46
+radial_segments = 8
+rings = 3
+
+[sub_resource type="BoxMesh" id="Mesh_armor"]
+size = Vector3(0.62, 0.52, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_backpack"]
+size = Vector3(0.55, 0.65, 0.27)
+
+[sub_resource type="TorusMesh" id="Mesh_scarf"]
+inner_radius = 0.28
+outer_radius = 0.39
+rings = 8
+ring_segments = 6
+
+[sub_resource type="SphereMesh" id="Mesh_eye"]
+radius = 0.055
+height = 0.1
+radial_segments = 6
+rings = 3
+
+[sub_resource type="TorusMesh" id="Mesh_marker"]
+inner_radius = 0.3
+outer_radius = 0.38
+rings = 24
+ring_segments = 6
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
-radius = 0.45
-height = 1.6
+radius = 0.42
+height = 1.55
 
 [node name="Player" type="CharacterBody3D"]
 script = ExtResource("1_motor")
 
-[node name="Body" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.8, 0)
-mesh = SubResource("CapsuleMesh_player")
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Torso" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.0, 0)
+mesh = SubResource("Mesh_torso")
+material_override = SubResource("Mat_canvas")
+
+[node name="Head" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.68, 0.04)
+mesh = SubResource("Mesh_head")
+material_override = SubResource("Mat_fox")
+
+[node name="Muzzle" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.59, 0.39)
+scale = Vector3(1.25, 0.72, 1)
+mesh = SubResource("Mesh_muzzle")
+material_override = SubResource("Mat_fox_light")
+
+[node name="Nose" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.62, 0.58)
+scale = Vector3(0.8, 0.6, 0.65)
+mesh = SubResource("Mesh_eye")
+material_override = SubResource("Mat_fox_dark")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.155, 1.78, 0.39)
+mesh = SubResource("Mesh_eye")
+material_override = SubResource("Mat_teal")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.155, 1.78, 0.39)
+mesh = SubResource("Mesh_eye")
+material_override = SubResource("Mat_teal")
+
+[node name="EarLeft" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.27, 2.18, -0.01)
+rotation = Vector3(0.05, 0.08, -0.12)
+mesh = SubResource("Mesh_ear")
+material_override = SubResource("Mat_fox")
+
+[node name="EarRight" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.27, 2.18, -0.01)
+rotation = Vector3(0.05, -0.08, 0.12)
+mesh = SubResource("Mesh_ear")
+material_override = SubResource("Mat_fox")
+
+[node name="Scarf" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.39, 0.02)
+scale = Vector3(1, 0.72, 1)
+mesh = SubResource("Mesh_scarf")
+material_override = SubResource("Mat_rust")
+
+[node name="ArmorVest" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.05, 0.31)
+mesh = SubResource("Mesh_armor")
+material_override = SubResource("Mat_steel")
+
+[node name="ArmorAccent" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.2, 1.12, 0.405)
+scale = Vector3(0.28, 0.16, 0.2)
+mesh = SubResource("Mesh_armor")
+material_override = SubResource("Mat_teal")
+
+[node name="Backpack" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0, 1.08, -0.38)
+mesh = SubResource("Mesh_backpack")
+material_override = SubResource("Mat_fox_dark")
+
+[node name="ArmLeft" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.43, 0.96, 0.01)
+rotation = Vector3(0.08, 0, -0.08)
+mesh = SubResource("Mesh_limb")
+material_override = SubResource("Mat_canvas")
+
+[node name="ArmRight" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.43, 0.96, 0.01)
+rotation = Vector3(0.08, 0, 0.08)
+mesh = SubResource("Mesh_limb")
+material_override = SubResource("Mat_canvas")
+
+[node name="LegLeft" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.2, 0.43, 0)
+mesh = SubResource("Mesh_limb")
+material_override = SubResource("Mat_charcoal")
+
+[node name="LegRight" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.2, 0.43, 0)
+mesh = SubResource("Mesh_limb")
+material_override = SubResource("Mat_charcoal")
+
+[node name="BootLeft" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.2, 0.14, 0.09)
+mesh = SubResource("Mesh_boot")
+material_override = SubResource("Mat_fox_dark")
+
+[node name="BootRight" type="MeshInstance3D" parent="Visual"]
+position = Vector3(-0.2, 0.14, 0.09)
+mesh = SubResource("Mesh_boot")
+material_override = SubResource("Mat_fox_dark")
+
+[node name="Tail" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.42, 0.78, -0.57)
+rotation = Vector3(1.02, 0.0, -0.52)
+mesh = SubResource("Mesh_tail")
+material_override = SubResource("Mat_fox")
+
+[node name="TailTip" type="MeshInstance3D" parent="Visual"]
+position = Vector3(0.76, 0.31, -0.88)
+rotation = Vector3(1.02, 0.0, -0.52)
+mesh = SubResource("Mesh_tail_tip")
+material_override = SubResource("Mat_fox_light")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.8, 0)
+position = Vector3(0, 0.78, 0)
 shape = SubResource("CapsuleShape_player")
+
+[node name="ClickMarker" type="MeshInstance3D" parent="."]
+top_level = true
+visible = false
+mesh = SubResource("Mesh_marker")
+material_override = SubResource("Mat_marker")
 
 [node name="PlayerInputSource" type="Node" parent="."]
 script = ExtResource("2_input")
-

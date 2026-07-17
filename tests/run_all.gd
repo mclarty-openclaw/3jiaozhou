@@ -7,6 +7,7 @@ const SUITES := [
 	"res://tests/unit/test_content_registry.gd",
 	"res://tests/unit/test_player_intent.gd",
 	"res://tests/unit/test_isometric_camera.gd",
+	"res://tests/unit/test_player_visual.gd",
 ]
 
 

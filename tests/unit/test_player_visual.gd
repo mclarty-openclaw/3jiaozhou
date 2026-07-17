@@ -1,0 +1,30 @@
+extends RefCounted
+
+
+func run(context) -> void:
+	var player_scene := load("res://scenes/characters/player/player.tscn") as PackedScene
+	context.assert_true(player_scene != null, "player scene must load")
+	if player_scene == null:
+		context.complete_suite()
+		return
+	var player := player_scene.instantiate()
+	context.assert_true(player.has_node("Visual/Head"), "player has a modeled fox head")
+	context.assert_true(player.has_node("Visual/EarLeft"), "player has readable fox ears")
+	context.assert_true(player.has_node("Visual/Tail"), "player has a readable fox tail")
+	context.assert_true(player.has_node("Visual/ArmorVest"), "player has a scavenger armor silhouette")
+	context.assert_true(player.has_node("Visual/Backpack"), "player has extraction gear")
+	context.assert_true(player.has_node("ClickMarker"), "click movement has destination feedback")
+	context.assert_true(player.get_node_or_null("Body") == null, "placeholder capsule body is removed")
+	player.free()
+
+	var range_scene := load("res://scenes/testbeds/movement_range.tscn") as PackedScene
+	context.assert_true(range_scene != null, "movement range scene must load")
+	if range_scene != null:
+		var movement_range := range_scene.instantiate()
+		var ground := movement_range.get_node("Ground") as StaticBody3D
+		context.assert_true(
+			(ground.collision_layer & 1) != 0 and (ground.collision_layer & 2) != 0,
+			"ground supports both body collision and click-ray classification"
+		)
+		movement_range.free()
+	context.complete_suite()

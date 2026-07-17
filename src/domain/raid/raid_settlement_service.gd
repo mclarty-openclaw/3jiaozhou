@@ -7,7 +7,14 @@ static func apply(profile: Dictionary, result: RefCounted) -> Dictionary:
 		return _rejected(&"invalid_result")
 	var applied_ids: Array = profile.get("applied_settlement_ids", [])
 	if applied_ids.has(result.settlement_id):
-		return {"accepted": true, "applied": false, "reason": &"already_applied", "retained": 0}
+		var replay_retained := _retained_count(result)
+		return {
+			"accepted": true,
+			"applied": false,
+			"reason": &"already_applied",
+			"retained": replay_retained,
+			"destroyed": result.carried_items.size() - replay_retained,
+		}
 	if result.outcome not in [&"SUCCESS", &"DEAD", &"ABANDONED", &"TIMED_OUT"]:
 		return _rejected(&"invalid_outcome")
 	var retained: Array = []
@@ -37,4 +44,12 @@ static func apply(profile: Dictionary, result: RefCounted) -> Dictionary:
 
 
 static func _rejected(reason: StringName) -> Dictionary:
-	return {"accepted": false, "applied": false, "reason": reason, "retained": 0}
+	return {"accepted": false, "applied": false, "reason": reason, "retained": 0, "destroyed": 0}
+
+
+static func _retained_count(result: RefCounted) -> int:
+	var retained := 0
+	for item: Dictionary in result.carried_items:
+		if result.outcome == &"SUCCESS" or result.secure_instance_ids.has(String(item.get("instance_id", ""))):
+			retained += 1
+	return retained

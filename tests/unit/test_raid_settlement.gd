@@ -25,6 +25,8 @@ func run(context) -> void:
 	var replay: Dictionary = settlement_script.apply(profile, death)
 	context.assert_true(replay.accepted, "settlement replay is safe")
 	context.assert_false(replay.applied, "same settlement id is idempotent")
+	context.assert_equal(replay.retained, 1, "idempotent replay preserves retained count for result UI")
+	context.assert_equal(replay.destroyed, 1, "idempotent replay preserves destroyed count for result UI")
 	context.assert_equal(profile.stash_items.size(), 1, "replay cannot duplicate retained items")
 
 	var success = result_script.new()

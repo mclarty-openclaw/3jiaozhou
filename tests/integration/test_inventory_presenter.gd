@@ -6,6 +6,7 @@ const DEFINITIONS := {
 
 var captured_requests: Array[Dictionary] = []
 var pause_states: Array[bool] = []
+var retry_requests := 0
 
 
 func run(context) -> void:
@@ -88,6 +89,13 @@ func run(context) -> void:
 		context.assert_true("撤离成功" in result.get_node("Center/Panel/VBox/Title").text, "raid result renders localized outcome")
 		result.request_return()
 		context.assert_equal(return_requests, 1, "keyboard/button return action emits exactly once")
+		context.assert_true(result.has_signal("retry_requested"), "save failure result exposes retry instead of false success")
+		result.retry_requested.connect(Callable(self, "_capture_retry"))
+		result.show_save_failure(&"profile_save_failed")
+		context.assert_true("未保存" in result.get_node("Center/Panel/VBox/Title").text, "save failure never claims loot was retained")
+		result.request_return()
+		context.assert_equal(retry_requests, 1, "failure action requests settlement retry")
+		context.assert_equal(return_requests, 1, "failure action cannot return to base before settlement saves")
 		result.free()
 
 	var direction_script := load("res://src/ui/audio_direction_indicator.gd")
@@ -113,3 +121,7 @@ var return_requests := 0
 
 func _capture_return() -> void:
 	return_requests += 1
+
+
+func _capture_retry() -> void:
+	retry_requests += 1

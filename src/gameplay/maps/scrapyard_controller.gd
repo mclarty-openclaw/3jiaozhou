@@ -20,6 +20,9 @@ var active_zone
 var actors_stopped := false
 var result_shown := false
 var backpack_inventory = GridInventoryScript.new()
+var raid_session: Node
+var checkpoint_elapsed := 0.0
+var resumed_elapsed := 0.0
 
 @onready var fixed_geometry: Node3D = $FixedGeometry
 @onready var dynamic_actors: Node3D = $DynamicActors
@@ -34,6 +37,8 @@ var backpack_inventory = GridInventoryScript.new()
 
 
 func _ready() -> void:
+	raid_session = get_tree().get_first_node_in_group("app_state_machine")
+	_restore_or_create_snapshot()
 	_create_materials()
 	_build_paths()
 	_build_points_of_interest()
@@ -42,13 +47,14 @@ func _ready() -> void:
 	_spawn_containers()
 	_spawn_enemies()
 	raid_state.start(900.0)
+	raid_state.elapsed = clampf(resumed_elapsed, 0.0, raid_state.duration)
 	player.damaged_from.connect(_on_player_damaged_from)
 	raid_result_screen.return_requested.connect(_on_return_to_base_requested)
+	raid_result_screen.retry_requested.connect(_on_retry_settlement_requested)
 	extraction_west.configure(raid_state, 10.0)
 	extraction_tunnel.configure(raid_state, 6.0, &"quest_fuse")
 	backpack_inventory = _build_backpack_inventory(carried_items)
 	inventory_screen.configure(backpack_inventory, backpack_inventory)
-	inventory_screen.set_runtime_items(carried_items)
 	_update_status()
 
 
@@ -82,6 +88,10 @@ func _process(delta: float) -> void:
 		return
 	_handle_container_interaction(delta)
 	_handle_extraction(delta)
+	checkpoint_elapsed += delta
+	if checkpoint_elapsed >= 5.0:
+		checkpoint_elapsed = 0.0
+		_checkpoint_raid()
 	if raid_state.is_terminal():
 		_stop_raid_actors()
 		_show_raid_result()
@@ -108,7 +118,7 @@ func add_carried_items(items: Array) -> Dictionary:
 	backpack_inventory = packed
 	if inventory_screen != null:
 		inventory_screen.configure(backpack_inventory, backpack_inventory)
-		inventory_screen.set_runtime_items(carried_items)
+	_checkpoint_raid()
 	return {"accepted": true, "reason": &"ok"}
 
 
@@ -234,10 +244,20 @@ func _show_raid_result() -> void:
 	if inventory_screen.visible:
 		inventory_screen.set_open(false)
 	var retained := carried_items.size() if raid_state.state == &"SUCCESS" else 0
+	var destroyed := carried_items.size() - retained
+	if raid_session != null:
+		var settlement: Dictionary = raid_session.settle_raid(raid_state.state, _serialized_carried_items(), [])
+		if settlement.accepted:
+			retained = int(settlement.retained)
+			destroyed = int(settlement.destroyed)
+		else:
+			last_feedback = "结算存档失败：%s" % String(settlement.reason)
+			raid_result_screen.show_save_failure(settlement.reason)
+			return
 	raid_result_screen.show_result(
 		raid_state.state,
 		retained,
-		carried_items.size() - retained,
+		destroyed,
 		floori(raid_state.elapsed)
 	)
 
@@ -270,7 +290,10 @@ func _build_backpack_inventory(items: Array):
 			item_data.get("runtime_data", {})
 		)
 		var placed := false
-		if backpack_inventory != null and backpack_inventory.has_instance(item.instance_id):
+		if item_data.has("grid_position"):
+			var saved_position := _grid_position(item_data.grid_position)
+			placed = inventory.add_item(item, saved_position).accepted
+		elif backpack_inventory != null and backpack_inventory.has_instance(item.instance_id):
 			var previous_position: Vector2i = backpack_inventory.get_position(item.instance_id)
 			placed = inventory.add_item(item, previous_position).accepted
 		for y: int in range(inventory.grid_size.y):
@@ -288,8 +311,59 @@ func _build_backpack_inventory(items: Array):
 	return inventory
 
 
+func _restore_or_create_snapshot() -> void:
+	if raid_session == null:
+		return
+	var snapshot: Dictionary = raid_session.get_or_create_raid_snapshot(raid_seed)
+	if not snapshot.accepted:
+		last_feedback = "单局存档不可用：%s" % String(snapshot.reason)
+		return
+	var data: Dictionary = snapshot.data
+	raid_seed = int(data.get("raid_seed", raid_seed))
+	resumed_elapsed = float(data.get("elapsed", 0.0))
+	carried_items = data.get("carried_items", []).duplicate(true)
+	if snapshot.reason == &"resumed" and resumed_elapsed > 0.0:
+		last_feedback = "已恢复未完成的旧货场行动"
+
+
+func _checkpoint_raid() -> void:
+	if raid_session == null or raid_state.is_terminal():
+		return
+	var result: Dictionary = raid_session.update_raid_snapshot(
+		raid_seed,
+		raid_state.elapsed,
+		_serialized_carried_items(),
+		[]
+	)
+	if not result.accepted:
+		last_feedback = "单局检查点保存失败：%s" % String(result.reason)
+
+
+func _serialized_carried_items() -> Array:
+	var serialized: Array = carried_items.duplicate(true)
+	for item: Dictionary in serialized:
+		var instance_id := String(item.get("instance_id", ""))
+		if backpack_inventory != null and backpack_inventory.has_instance(instance_id):
+			var position: Vector2i = backpack_inventory.get_position(instance_id)
+			item["grid_position"] = [position.x, position.y]
+	return serialized
+
+
+func _grid_position(value: Variant) -> Vector2i:
+	if value is Vector2i:
+		return value
+	if value is Array and value.size() >= 2:
+		return Vector2i(int(value[0]), int(value[1]))
+	return Vector2i.ZERO
+
+
 func _on_return_to_base_requested() -> void:
 	get_tree().call_group("app_state_machine", "request_transition", &"BASE")
+
+
+func _on_retry_settlement_requested() -> void:
+	result_shown = false
+	_show_raid_result()
 
 
 func _reason_text(reason: StringName) -> String:

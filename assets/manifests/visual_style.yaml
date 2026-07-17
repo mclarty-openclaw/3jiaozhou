@@ -1,5 +1,7 @@
 style_id: graytail_scrapyard_v1
-status: draft_review
+status: approved
+approved_at: "2026-07-17"
+approved_by: user
 description: original rounded low-poly small-animal wasteland extraction shooter
 palette:
   sand_light: "#D6A15F"
@@ -19,4 +21,3 @@ rules:
   - environment paths must remain clear from the fixed isometric camera
   - use shared low-resolution materials and no photoreal fur
   - use teal for safety and medical information, amber for danger
-

@@ -2,22 +2,53 @@ class_name PlayerMotor
 extends CharacterBody3D
 
 const IntentScript = preload("res://src/authority/player_intent.gd")
+const WeaponRuntimeScript = preload("res://src/combat/weapon_runtime.gd")
+const LocalAuthorityScript = preload("res://src/authority/local_raid_authority.gd")
+const HitScanScript = preload("res://src/combat/hit_scan_service.gd")
 
 @export var walk_speed := 4.5
 @export var sprint_multiplier := 1.5
 @export var click_arrival_distance := 0.25
 @export var input_source_path: NodePath = ^"PlayerInputSource"
 @export var click_marker_path: NodePath = ^"ClickMarker"
+@export var muzzle_flash_path: NodePath = ^"WeaponMount/MuzzleFlash"
+@export_flags_3d_physics var weapon_collision_mask := 5
 
 var current_intent = IntentScript.new()
 var has_click_destination := false
 var click_destination := Vector3.ZERO
+var reserve_ammo := 36
+var battle_seed := 230331
+var muzzle_flash_remaining := 0.0
+var weapon = WeaponRuntimeScript.new()
+var authority = LocalAuthorityScript.new()
 
 @onready var input_source: Node = get_node(input_source_path)
 @onready var click_marker: Node3D = get_node_or_null(click_marker_path)
+@onready var muzzle_flash: GeometryInstance3D = get_node_or_null(muzzle_flash_path)
 
 
-func _physics_process(_delta: float) -> void:
+func _ready() -> void:
+	weapon.configure({
+		"definition_id": &"weapon_pistol",
+		"magazine_size": 12,
+		"rounds_per_minute": 360.0,
+		"ammo": 12,
+		"damage": 24.0,
+		"base_spread": 0.6,
+		"spread_per_shot": 0.35,
+		"max_spread": 3.2,
+		"spread_recovery": 2.4,
+		"spread_recovery_delay": 0.2,
+	})
+	authority.register_actor("player", weapon, reserve_ammo)
+
+
+func _physics_process(delta: float) -> void:
+	weapon.advance(delta)
+	muzzle_flash_remaining = maxf(0.0, muzzle_flash_remaining - delta)
+	if muzzle_flash != null:
+		muzzle_flash.visible = muzzle_flash_remaining > 0.0
 	current_intent = input_source.read_live_intent(get_viewport().get_camera_3d())
 	if current_intent.has_move_target:
 		has_click_destination = true
@@ -48,6 +79,7 @@ func _physics_process(_delta: float) -> void:
 	velocity.y = 0.0
 	move_and_slide()
 	_face_aim_point(current_intent.aim_world)
+	_process_combat()
 
 
 func _face_aim_point(aim_point: Vector3) -> void:
@@ -68,6 +100,40 @@ func _show_click_marker(destination: Vector3) -> void:
 func _hide_click_marker() -> void:
 	if click_marker != null:
 		click_marker.visible = false
+
+
+func _process_combat() -> void:
+	if current_intent.wants_reload:
+		var reload_result: Dictionary = authority.request_reload("player")
+		if reload_result.accepted:
+			reserve_ammo = int(reload_result.reserve_ammo)
+	if not current_intent.wants_fire:
+		return
+	var origin := global_position + Vector3.UP * 1.12
+	var aim_world: Vector3 = current_intent.aim_world
+	var aim_direction: Vector3 = (aim_world - origin).normalized()
+	var result: Dictionary = authority.request_fire(
+		"player",
+		Time.get_ticks_msec() / 1000.0,
+		aim_direction,
+		battle_seed,
+		Callable(self, "_query_weapon_hit")
+	)
+	if not result.accepted:
+		return
+	muzzle_flash_remaining = 0.06
+
+
+func _query_weapon_hit(direction: Vector3) -> Dictionary:
+	var origin := global_position + Vector3.UP * 1.12
+	return HitScanScript.cast(
+		get_viewport().world_3d.direct_space_state,
+		origin,
+		direction,
+		18.0,
+		weapon_collision_mask,
+		[get_rid()]
+	)
 
 
 static func resolve_movement_direction(

@@ -13,6 +13,8 @@ func run(context) -> void:
 	context.assert_true(player.has_node("Visual/Tail"), "player has a readable fox tail")
 	context.assert_true(player.has_node("Visual/ArmorVest"), "player has a scavenger armor silhouette")
 	context.assert_true(player.has_node("Visual/Backpack"), "player has extraction gear")
+	context.assert_true(player.has_node("WeaponMount/WeaponPistol"), "player carries a modeled pistol")
+	context.assert_true(player.has_node("WeaponMount/MuzzleFlash"), "player weapon has muzzle feedback")
 	context.assert_true(player.has_node("ClickMarker"), "click movement has destination feedback")
 	context.assert_true(player.get_node_or_null("Body") == null, "placeholder capsule body is removed")
 	player.free()
@@ -25,6 +27,10 @@ func run(context) -> void:
 		context.assert_true(
 			(ground.collision_layer & 1) != 0 and (ground.collision_layer & 2) != 0,
 			"ground supports both body collision and click-ray classification"
+		)
+		context.assert_true(
+			movement_range.has_node("TargetDummy"),
+			"movement range contains a clickable combat target"
 		)
 		movement_range.free()
 	context.complete_suite()

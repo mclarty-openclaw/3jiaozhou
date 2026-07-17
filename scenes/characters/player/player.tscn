@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=30 format=3]
 
 [ext_resource type="Script" path="res://src/gameplay/characters/player_motor.gd" id="1_motor"]
 [ext_resource type="Script" path="res://src/gameplay/characters/player_input_source.gd" id="2_input"]
@@ -45,6 +45,14 @@ albedo_color = Color(0.17, 0.82, 0.77, 0.78)
 emission_enabled = true
 emission = Color(0.06, 0.8, 0.72, 1)
 emission_energy_multiplier = 1.2
+shading_mode = 0
+
+[sub_resource type="StandardMaterial3D" id="Mat_amber"]
+transparency = 1
+albedo_color = Color(1, 0.57, 0.12, 0.92)
+emission_enabled = true
+emission = Color(1, 0.28, 0.03, 1)
+emission_energy_multiplier = 3.0
 shading_mode = 0
 
 [sub_resource type="CapsuleMesh" id="Mesh_torso"]
@@ -115,6 +123,24 @@ inner_radius = 0.3
 outer_radius = 0.38
 rings = 24
 ring_segments = 6
+
+[sub_resource type="BoxMesh" id="Mesh_pistol_body"]
+size = Vector3(0.13, 0.18, 0.34)
+
+[sub_resource type="CylinderMesh" id="Mesh_pistol_barrel"]
+top_radius = 0.045
+bottom_radius = 0.05
+height = 0.28
+radial_segments = 8
+
+[sub_resource type="BoxMesh" id="Mesh_pistol_grip"]
+size = Vector3(0.11, 0.26, 0.13)
+
+[sub_resource type="SphereMesh" id="Mesh_muzzle_flash"]
+radius = 0.11
+height = 0.14
+radial_segments = 6
+rings = 3
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
 radius = 0.42
@@ -234,6 +260,33 @@ position = Vector3(0.76, 0.31, -0.88)
 rotation = Vector3(1.02, 0.0, -0.52)
 mesh = SubResource("Mesh_tail_tip")
 material_override = SubResource("Mat_fox_light")
+
+[node name="WeaponMount" type="Node3D" parent="."]
+position = Vector3(0.32, 1.12, 0.36)
+
+[node name="WeaponPistol" type="Node3D" parent="WeaponMount"]
+
+[node name="Body" type="MeshInstance3D" parent="WeaponMount/WeaponPistol"]
+mesh = SubResource("Mesh_pistol_body")
+material_override = SubResource("Mat_steel")
+
+[node name="Barrel" type="MeshInstance3D" parent="WeaponMount/WeaponPistol"]
+position = Vector3(0, 0.045, 0.24)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Mesh_pistol_barrel")
+material_override = SubResource("Mat_charcoal")
+
+[node name="Grip" type="MeshInstance3D" parent="WeaponMount/WeaponPistol"]
+position = Vector3(0, -0.19, -0.07)
+rotation = Vector3(-0.25, 0, 0)
+mesh = SubResource("Mesh_pistol_grip")
+material_override = SubResource("Mat_fox_dark")
+
+[node name="MuzzleFlash" type="MeshInstance3D" parent="WeaponMount"]
+position = Vector3(0, 0.045, 0.42)
+visible = false
+mesh = SubResource("Mesh_muzzle_flash")
+material_override = SubResource("Mat_amber")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.78, 0)

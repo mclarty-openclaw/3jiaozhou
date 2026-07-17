@@ -8,6 +8,12 @@ const SUITES := [
 	"res://tests/unit/test_player_intent.gd",
 	"res://tests/unit/test_isometric_camera.gd",
 	"res://tests/unit/test_player_visual.gd",
+	"res://tests/unit/test_weapon_runtime.gd",
+	"res://tests/unit/test_damage_service.gd",
+	"res://tests/unit/test_status_effects.gd",
+	"res://tests/unit/test_grid_inventory.gd",
+	"res://tests/unit/test_inventory_transaction.gd",
+	"res://tests/integration/test_fire_flow.gd",
 ]
 
 

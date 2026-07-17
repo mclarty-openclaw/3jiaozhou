@@ -1,0 +1,99 @@
+extends RefCounted
+
+var queried_target: Object
+
+
+func run(context) -> void:
+	var runtime_script := load("res://src/combat/weapon_runtime.gd")
+	var authority_script := load("res://src/authority/local_raid_authority.gd")
+	var input_script := load("res://src/gameplay/characters/player_input_source.gd")
+	var target_script := load("res://src/gameplay/characters/target_dummy.gd")
+	context.assert_true(runtime_script != null, "weapon runtime is available to fire flow")
+	context.assert_true(authority_script != null, "local raid authority script must load")
+	context.assert_true(input_script != null, "input source is available to classify attacks")
+	context.assert_true(target_script != null, "combat target script must load")
+	if runtime_script == null or authority_script == null or input_script == null or target_script == null:
+		context.complete_suite()
+		return
+
+	var weapon = runtime_script.new()
+	weapon.configure({"magazine_size": 12, "rounds_per_minute": 600.0, "ammo": 2, "damage": 24.0})
+	var authority = authority_script.new()
+	authority.register_actor("player", weapon, 5)
+	var result: Dictionary = authority.request_fire("player", 0.0, Vector3.FORWARD, 99)
+	context.assert_true(result.accepted, "authority accepts a valid player shot")
+	context.assert_equal(result.events.size(), 1, "one accepted fire request emits one event")
+	context.assert_equal(result.events[0].type, &"shot_fired", "fire event has a stable type")
+	context.assert_approx(
+		float(result.events[0].get("damage", -1.0)),
+		24.0,
+		"fire event carries authoritative weapon damage"
+	)
+	context.assert_equal(weapon.current_ammo, 1, "authority owns ammunition mutation")
+
+	var early_result: Dictionary = authority.request_fire("player", 0.01, Vector3.FORWARD, 99)
+	context.assert_false(early_result.accepted, "authority rejects rate-limited fire")
+	context.assert_true(early_result.events.is_empty(), "rejected fire emits no hit event")
+	var reload_result: Dictionary = authority.request_reload("player")
+	context.assert_true(reload_result.accepted, "living actor can request an authoritative reload")
+	context.assert_equal(reload_result.consumed, 5, "authority consumes only available reserve rounds")
+	context.assert_equal(weapon.current_ammo, 6, "authority owns magazine mutation during reload")
+	context.assert_equal(reload_result.reserve_ammo, 0, "authority owns reserve ammunition mutation")
+
+	authority.set_actor_alive("player", false)
+	var dead_result: Dictionary = authority.request_fire("player", 1.0, Vector3.FORWARD, 99)
+	context.assert_false(dead_result.accepted, "dead actor cannot fire")
+	context.assert_equal(weapon.current_ammo, 6, "dead actor rejection consumes no ammunition")
+	context.assert_false(authority.request_reload("player").accepted, "dead actor cannot reload")
+	context.assert_equal(weapon.current_ammo, 6, "dead reload rejection cannot mutate magazine")
+	for action: StringName in [&"move", &"pickup", &"extract"]:
+		context.assert_false(
+			authority.request_actor_action("player", action).accepted,
+			"dead actor cannot request %s" % action
+		)
+
+	var enemy := StaticBody3D.new()
+	enemy.collision_layer = 4
+	var ground := StaticBody3D.new()
+	ground.collision_layer = 3
+	context.assert_equal(
+		input_script.classify_primary_hit({"collider": enemy}),
+		&"attack",
+		"left click on enemy is classified as attack"
+	)
+	context.assert_equal(
+		input_script.classify_primary_hit({"collider": ground}),
+		&"move",
+		"left click on ground remains movement"
+	)
+	var hit_weapon = runtime_script.new()
+	hit_weapon.configure({"magazine_size": 12, "rounds_per_minute": 600.0, "ammo": 2, "damage": 24.0})
+	var hit_authority = authority_script.new()
+	hit_authority.register_actor("shooter", hit_weapon)
+	var target = target_script.new()
+	queried_target = target
+	var hit_result: Dictionary = hit_authority.request_fire(
+		"shooter",
+		0.0,
+		Vector3.FORWARD,
+		99,
+		Callable(self, "_query_target")
+	)
+	context.assert_true(hit_result.accepted, "authority accepts fire with a world hit query")
+	context.assert_equal(hit_result.events.size(), 2, "authority emits shot and resolved hit exactly once")
+	context.assert_equal(hit_result.events[1].type, &"hit_resolved", "authority emits a resolved hit event")
+	context.assert_equal(target.hit_count, 1, "hit scan target receives one hit event")
+	context.assert_approx(target.last_damage, 24.0, "hit target receives authoritative damage value")
+	context.assert_approx(target.health_state.health, 36.0, "target presentation delegates damage to shared health rules")
+	hit_weapon.damage = 50.0
+	hit_authority.request_fire("shooter", 0.1, Vector3.FORWARD, 99, Callable(self, "_query_target"))
+	context.assert_true(target.health_state.is_dead, "target presentation reflects shared death state")
+	context.assert_equal(target.collision_layer, 0, "dead target stops receiving hit scan collisions")
+	target.free()
+	enemy.free()
+	ground.free()
+	context.complete_suite()
+
+
+func _query_target(_direction: Vector3) -> Dictionary:
+	return {"collider": queried_target, "position": Vector3.FORWARD}

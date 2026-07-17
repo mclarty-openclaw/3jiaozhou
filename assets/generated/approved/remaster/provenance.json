@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "provider": "codex_imagegen",
+  "jobs": {
+    "remaster_ground_map.png": "exec-9732f3c0-1e5d-455b-a35d-4d24c6339638",
+    "remaster_landmark_atlas.png": "exec-e60a9302-f8a6-4a8c-b29f-e91f5d250c79",
+    "remaster_prop_atlas.png": "exec-f4ac87da-98f2-455a-bfb7-3e8a975c6a6a",
+    "remaster_player_atlas.png": "exec-632eec7f-76e5-4cbf-8fd8-a28a6872bae4",
+    "remaster_enemy_atlas.png": "exec-40d5ec44-b642-4373-8b06-683c195ddd4c"
+  },
+  "derivation": "grid crop, green-key soft matte, despill, trim and transparent padding"
+}

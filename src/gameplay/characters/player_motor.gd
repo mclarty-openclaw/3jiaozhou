@@ -46,6 +46,7 @@ var action_animation_remaining := 0.0
 @onready var shot_sfx: AudioStreamPlayer3D = get_node_or_null("ShotSFX")
 @onready var reload_sfx: AudioStreamPlayer3D = get_node_or_null("ReloadSFX")
 @onready var animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer")
+@onready var remaster_sprite: ActorSpritePresenter = get_node_or_null("RemasterSprite")
 
 
 func _init() -> void:
@@ -217,7 +218,16 @@ func _apply_weapon_visual(definition_id: StringName) -> void:
 	for weapon_id: StringName in names:
 		var visual := get_node_or_null("WeaponMount/%s" % names[weapon_id]) as Node3D
 		if visual != null:
-			visual.visible = weapon_id == definition_id
+			visual.visible = false
+	var sprite := get_node_or_null("RemasterSprite") as Sprite3D
+	var remaster_path := remaster_texture_for_weapon(definition_id)
+	if sprite != null and ResourceLoader.exists(remaster_path):
+		sprite.texture = load(remaster_path)
+
+
+func remaster_texture_for_weapon(definition_id: StringName) -> String:
+	var suffix := String(definition_id).trim_prefix("weapon_")
+	return "res://assets/generated/approved/remaster/characters/player_%s.png" % suffix
 
 
 func _apply_weapon_audio(definition_id: StringName) -> void:
@@ -270,11 +280,15 @@ func receive_damage_result(hit_event: Dictionary, damage_result: Dictionary) -> 
 	var shot_direction: Vector3 = hit_event.get("direction", Vector3.ZERO)
 	if not shot_direction.is_zero_approx():
 		damaged_from.emit(-shot_direction.normalized())
+	if remaster_sprite != null:
+		remaster_sprite.flash_hit()
 	if damage_result.get("killed", false):
 		AnimationCatalogScript.play(animation_player, &"anim_biped_death_a")
 		authority.set_actor_alive("player", false)
 		raid_active = false
 		velocity = Vector3.ZERO
+		if remaster_sprite != null:
+			remaster_sprite.set_dead(true)
 		died.emit()
 	else:
 		action_animation_remaining = AnimationCatalogScript.play_action(animation_player, &"anim_biped_hit")

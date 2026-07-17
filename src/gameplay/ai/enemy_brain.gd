@@ -47,6 +47,7 @@ var action_animation_remaining := 0.0
 @onready var navigation_agent: NavigationAgent3D = get_node_or_null("NavigationAgent3D")
 @onready var animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer")
 @onready var voice_sfx: AudioStreamPlayer3D = get_node_or_null("VoiceSFX")
+@onready var remaster_sprite: ActorSpritePresenter = get_node_or_null("RemasterSprite")
 
 
 func _init() -> void:
@@ -130,7 +131,16 @@ func _apply_prototype_visual() -> void:
 			legacy_visual.visible = false
 	var model := (load(model_path) as PackedScene).instantiate() as Node3D
 	model.name = "ApprovedPrototypeVisual"
+	model.visible = false
 	add_child(model)
+	var sprite := get_node_or_null("RemasterSprite") as Sprite3D
+	var remaster_path := remaster_texture_for_prototype(prototype_id)
+	if sprite != null and ResourceLoader.exists(remaster_path):
+		sprite.texture = load(remaster_path)
+
+
+func remaster_texture_for_prototype(value: StringName) -> String:
+	return "res://assets/generated/approved/remaster/characters/%s.png" % String(value)
 
 
 func configure(new_search_duration: float, new_return_duration: float) -> void:
@@ -233,12 +243,16 @@ func die() -> void:
 	combat_authority.set_actor_alive(combat_actor_id, false)
 	AnimationCatalogScript.play(animation_player, &"anim_hound_death" if prototype_id == &"enemy_hound" else &"anim_biped_death_b")
 	_play_voice("death")
+	if remaster_sprite != null:
+		remaster_sprite.set_dead(true)
 	if is_inside_tree():
 		get_tree().call_group("gameplay_vfx", "burst", &"vfx_death", global_position + Vector3.UP)
 	_set_state(DEAD)
 
 
 func receive_damage_result(_hit_event: Dictionary, damage_result: Dictionary) -> void:
+	if remaster_sprite != null:
+		remaster_sprite.flash_hit()
 	if damage_result.get("killed", false):
 		die()
 	else:

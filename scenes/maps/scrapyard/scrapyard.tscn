@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://src/gameplay/maps/scrapyard_controller.gd" id="1_controller"]
 [ext_resource type="PackedScene" path="res://scenes/characters/player/player.tscn" id="2_player"]
@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" path="res://assets/generated/approved/audio/sfx/sfx_extract_failure.ogg" id="13_extract_failure"]
 [ext_resource type="AudioStream" path="res://assets/generated/approved/audio/music/bgm_raid_combat_layer.ogg" id="14_combat_music"]
 [ext_resource type="PackedScene" path="res://scenes/vfx/gameplay_vfx.tscn" id="15_vfx"]
+[ext_resource type="PackedScene" path="res://scenes/visual/remaster_environment.tscn" id="16_remaster_environment"]
 
 [sub_resource type="Environment" id="Environment_scrapyard"]
 background_mode = 1
@@ -131,6 +132,8 @@ material_override = SubResource("Mat_ground")
 shape = SubResource("Shape_ground")
 
 [node name="FixedGeometry" type="Node3D" parent="."]
+
+[node name="RemasterEnvironment" parent="." instance=ExtResource("16_remaster_environment")]
 
 [node name="DynamicActors" type="Node3D" parent="."]
 

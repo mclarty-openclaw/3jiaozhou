@@ -63,6 +63,7 @@ var tutorial_start_position := Vector3.ZERO
 @onready var extraction_success_sfx: AudioStreamPlayer = $ExtractionSuccessSFX
 @onready var extraction_failure_sfx: AudioStreamPlayer = $ExtractionFailureSFX
 @onready var combat_music: AudioStreamPlayer = $CombatMusic
+@onready var remaster_environment: RemasterEnvironment = $RemasterEnvironment
 
 
 func _ready() -> void:
@@ -74,6 +75,7 @@ func _ready() -> void:
 	_build_paths()
 	_build_points_of_interest()
 	_build_seeded_decorations()
+	remaster_environment.hide_legacy_visuals($Ground/Mesh, fixed_geometry)
 	_assign_navigation_mesh()
 	_spawn_containers()
 	_spawn_enemies()

@@ -11,7 +11,7 @@ extends Camera3D
 
 func _ready() -> void:
 	projection = Camera3D.PROJECTION_ORTHOGONAL
-	size = 14.0
+	size = 18.0
 	rotation_degrees = Vector3(-55.0, 45.0, 0.0)
 	if target != null:
 		global_position = calculate_follow_position(

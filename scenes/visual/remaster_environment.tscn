@@ -1,0 +1,79 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/visual/remaster_environment.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/remaster/environment/ground_map.png" id="2_ground"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/remaster/environment/landmark_warehouse.png" id="3_warehouse"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/remaster/environment/landmark_clinic.png" id="4_clinic"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/remaster/environment/landmark_garage.png" id="5_garage"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/remaster/environment/landmark_watertower.png" id="6_watertower"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/remaster/environment/landmark_checkpoint.png" id="7_checkpoint"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/remaster/environment/landmark_scrappit.png" id="8_scrappit"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_texture = ExtResource("2_ground")
+roughness = 1.0
+texture_filter = 2
+
+[sub_resource type="PlaneMesh" id="Mesh_ground"]
+material = SubResource("Mat_ground")
+size = Vector2(80, 70)
+subdivide_width = 1
+subdivide_depth = 1
+
+[node name="RemasterEnvironment" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="IllustratedGround" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.115, 0)
+mesh = SubResource("Mesh_ground")
+cast_shadow = 0
+
+[node name="Landmarks" type="Node3D" parent="."]
+
+[node name="Warehouse" type="Sprite3D" parent="Landmarks"]
+position = Vector3(-17, 4.68, -11)
+texture = ExtResource("3_warehouse")
+pixel_size = 0.023
+billboard = 1
+alpha_cut = 1
+texture_filter = 2
+
+[node name="Clinic" type="Sprite3D" parent="Landmarks"]
+position = Vector3(2, 2.96, -15)
+texture = ExtResource("4_clinic")
+pixel_size = 0.018
+billboard = 1
+alpha_cut = 1
+texture_filter = 2
+
+[node name="Garage" type="Sprite3D" parent="Landmarks"]
+position = Vector3(18, 3.5, -7)
+texture = ExtResource("5_garage")
+pixel_size = 0.021
+billboard = 1
+alpha_cut = 1
+texture_filter = 2
+
+[node name="WaterTower" type="Sprite3D" parent="Landmarks"]
+position = Vector3(19, 3.57, 14)
+texture = ExtResource("6_watertower")
+pixel_size = 0.018
+billboard = 1
+alpha_cut = 1
+texture_filter = 2
+
+[node name="Checkpoint" type="Sprite3D" parent="Landmarks"]
+position = Vector3(-18, 2.73, 15)
+texture = ExtResource("7_checkpoint")
+pixel_size = 0.015
+billboard = 1
+alpha_cut = 1
+texture_filter = 2
+
+[node name="ScrapPit" type="Sprite3D" parent="Landmarks"]
+position = Vector3(0, 3.0, 5)
+texture = ExtResource("8_scrappit")
+pixel_size = 0.017
+billboard = 1
+alpha_cut = 1
+texture_filter = 2

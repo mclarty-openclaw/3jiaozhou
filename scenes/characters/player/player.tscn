@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3]
+[gd_scene load_steps=42 format=3]
 
 [ext_resource type="Script" path="res://src/gameplay/characters/player_motor.gd" id="1_motor"]
 [ext_resource type="Script" path="res://src/gameplay/characters/player_input_source.gd" id="2_input"]
@@ -9,6 +9,11 @@
 [ext_resource type="PackedScene" path="res://assets/generated/approved/models/world_model/model_weapon_smg.tscn" id="7_model_smg"]
 [ext_resource type="PackedScene" path="res://assets/generated/approved/models/world_model/model_weapon_shotgun.tscn" id="8_model_shotgun"]
 [ext_resource type="PackedScene" path="res://assets/generated/approved/models/world_model/model_weapon_rifle.tscn" id="9_model_rifle"]
+[ext_resource type="Script" path="res://src/gameplay/visual/actor_sprite_presenter.gd" id="10_presenter"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/remaster/characters/player_pistol.png" id="11_player_pistol"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/remaster/characters/player_smg.png" id="12_player_smg"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/remaster/characters/player_shotgun.png" id="13_player_shotgun"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/remaster/characters/player_rifle.png" id="14_player_rifle"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_fox"]
 albedo_color = Color(0.839, 0.506, 0.239, 1)
@@ -157,8 +162,19 @@ height = 1.55
 script = ExtResource("1_motor")
 
 [node name="Visual" type="Node3D" parent="."]
+visible = false
 
 [node name="ApprovedCharacterLOD" parent="." instance=ExtResource("5_approved_character")]
+visible = false
+
+[node name="RemasterSprite" type="Sprite3D" parent="."]
+position = Vector3(0, 1.07, 0)
+texture = ExtResource("11_player_pistol")
+pixel_size = 0.0038
+billboard = 1
+alpha_cut = 1
+texture_filter = 2
+script = ExtResource("10_presenter")
 
 [node name="Torso" type="MeshInstance3D" parent="Visual"]
 position = Vector3(0, 1.0, 0)
@@ -302,6 +318,7 @@ material_override = SubResource("Mat_amber")
 position = Vector3(0, -0.08, -0.08)
 rotation_degrees = Vector3(0, 180, 0)
 scale = Vector3(0.28, 0.28, 0.28)
+visible = false
 
 [node name="ApprovedSMG" parent="WeaponMount" instance=ExtResource("7_model_smg")]
 position = Vector3(0, -0.08, -0.08)

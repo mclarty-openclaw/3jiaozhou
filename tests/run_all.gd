@@ -1,0 +1,36 @@
+extends SceneTree
+
+const TestContextScript = preload("res://tests/support/test_context.gd")
+
+const SUITES := [
+	"res://tests/unit/test_smoke.gd",
+]
+
+
+func _init() -> void:
+	var context = TestContextScript.new()
+	if SUITES.is_empty():
+		printerr("TEST ERROR: zero test suites discovered")
+		quit(2)
+		return
+
+	for suite_path: String in SUITES:
+		var suite_script := load(suite_path)
+		if suite_script == null:
+			context.failures.append("cannot load suite: %s" % suite_path)
+			continue
+		var suite = suite_script.new()
+		if not suite.has_method("run"):
+			context.failures.append("suite has no run(context): %s" % suite_path)
+			continue
+		suite.run(context)
+
+	if context.failures.is_empty() and context.assertions > 0:
+		print("PASS: %d assertions across %d suites" % [context.assertions, SUITES.size()])
+		quit(0)
+		return
+
+	for failure: String in context.failures:
+		printerr("FAIL: %s" % failure)
+	printerr("FAILED: %d failures, %d assertions" % [context.failures.size(), context.assertions])
+	quit(1)

@@ -8,4 +8,10 @@ id = &"enemy_rummager"
 display_name = "翻找者"
 weapon_id = &"weapon_pistol"
 max_health = 50.0
-
+armor = 0.0
+move_speed = 3.2
+hearing_radius = 13.0
+sight_range = 17.0
+attack_mode = &"melee"
+melee_damage = 14.0
+melee_range = 1.35

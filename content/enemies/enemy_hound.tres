@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/enemy_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"enemy_hound"
+display_name = "废土猎犬"
+weapon_id = &"weapon_pistol"
+max_health = 42.0
+armor = 0.0
+move_speed = 4.6
+hearing_radius = 19.0
+sight_range = 14.0
+attack_mode = &"melee"
+melee_damage = 18.0
+melee_range = 1.55

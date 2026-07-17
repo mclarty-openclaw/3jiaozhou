@@ -17,6 +17,8 @@ func run(context) -> void:
 	var weapon = runtime_script.new()
 	weapon.configure({
 		"magazine_size": 12,
+		"pellets": 8,
+		"effective_range": 12.0,
 		"rounds_per_minute": 600.0,
 		"ammo": 2,
 		"base_spread": 1.0,
@@ -24,6 +26,8 @@ func run(context) -> void:
 		"max_spread": 4.0,
 		"spread_recovery": 2.0,
 	})
+	context.assert_equal(weapon.pellets, 8, "weapon runtime preserves multi-pellet definitions")
+	context.assert_approx(weapon.effective_range, 12.0, "weapon runtime preserves authored effective range")
 	var first_shot: Dictionary = weapon.try_fire(0.0)
 	context.assert_true(first_shot.accepted, "loaded weapon fires")
 	context.assert_equal(weapon.current_ammo, 1, "accepted shot consumes exactly one round")

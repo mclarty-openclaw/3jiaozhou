@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"valuable_radio"
+display_name = "野外电台"
+category = &"valuable"
+grid_size = Vector2i(2, 1)
+unit_weight = 1.20
+stack_limit = 1
+base_value = 260

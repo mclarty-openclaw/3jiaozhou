@@ -1,0 +1,1298 @@
+{
+  "schema_version": 1,
+  "release_asset_count": 323,
+  "assets": [
+    {
+      "id": "portrait_player",
+      "output": "assets/generated/approved/ui/portrait_player.png"
+    },
+    {
+      "id": "portrait_enemy_rummager",
+      "output": "assets/generated/approved/ui/portrait_enemy_rummager.png"
+    },
+    {
+      "id": "portrait_enemy_gunner",
+      "output": "assets/generated/approved/ui/portrait_enemy_gunner.png"
+    },
+    {
+      "id": "portrait_enemy_guard",
+      "output": "assets/generated/approved/ui/portrait_enemy_guard.png"
+    },
+    {
+      "id": "portrait_enemy_hound",
+      "output": "assets/generated/approved/ui/portrait_enemy_hound.png"
+    },
+    {
+      "id": "portrait_enemy_foreman",
+      "output": "assets/generated/approved/ui/portrait_enemy_foreman.png"
+    },
+    {
+      "id": "icon_item_weapon_pistol",
+      "output": "assets/generated/approved/ui/icon_item_weapon_pistol.svg"
+    },
+    {
+      "id": "icon_item_weapon_smg",
+      "output": "assets/generated/approved/ui/icon_item_weapon_smg.svg"
+    },
+    {
+      "id": "icon_item_weapon_shotgun",
+      "output": "assets/generated/approved/ui/icon_item_weapon_shotgun.svg"
+    },
+    {
+      "id": "icon_item_weapon_rifle",
+      "output": "assets/generated/approved/ui/icon_item_weapon_rifle.svg"
+    },
+    {
+      "id": "icon_item_ammo_light",
+      "output": "assets/generated/approved/ui/icon_item_ammo_light.svg"
+    },
+    {
+      "id": "icon_item_ammo_shell",
+      "output": "assets/generated/approved/ui/icon_item_ammo_shell.svg"
+    },
+    {
+      "id": "icon_item_ammo_rifle",
+      "output": "assets/generated/approved/ui/icon_item_ammo_rifle.svg"
+    },
+    {
+      "id": "icon_item_med_bandage",
+      "output": "assets/generated/approved/ui/icon_item_med_bandage.svg"
+    },
+    {
+      "id": "icon_item_med_smallkit",
+      "output": "assets/generated/approved/ui/icon_item_med_smallkit.svg"
+    },
+    {
+      "id": "icon_item_med_largekit",
+      "output": "assets/generated/approved/ui/icon_item_med_largekit.svg"
+    },
+    {
+      "id": "icon_item_med_armor_patch",
+      "output": "assets/generated/approved/ui/icon_item_med_armor_patch.svg"
+    },
+    {
+      "id": "icon_item_mat_scrap",
+      "output": "assets/generated/approved/ui/icon_item_mat_scrap.svg"
+    },
+    {
+      "id": "icon_item_mat_cloth",
+      "output": "assets/generated/approved/ui/icon_item_mat_cloth.svg"
+    },
+    {
+      "id": "icon_item_mat_wire",
+      "output": "assets/generated/approved/ui/icon_item_mat_wire.svg"
+    },
+    {
+      "id": "icon_item_mat_circuit",
+      "output": "assets/generated/approved/ui/icon_item_mat_circuit.svg"
+    },
+    {
+      "id": "icon_item_mat_fuse",
+      "output": "assets/generated/approved/ui/icon_item_mat_fuse.svg"
+    },
+    {
+      "id": "icon_item_mat_chemical",
+      "output": "assets/generated/approved/ui/icon_item_mat_chemical.svg"
+    },
+    {
+      "id": "icon_item_mat_spring",
+      "output": "assets/generated/approved/ui/icon_item_mat_spring.svg"
+    },
+    {
+      "id": "icon_item_mat_tape",
+      "output": "assets/generated/approved/ui/icon_item_mat_tape.svg"
+    },
+    {
+      "id": "icon_item_mat_screws",
+      "output": "assets/generated/approved/ui/icon_item_mat_screws.svg"
+    },
+    {
+      "id": "icon_item_mat_rubber",
+      "output": "assets/generated/approved/ui/icon_item_mat_rubber.svg"
+    },
+    {
+      "id": "icon_item_mat_battery",
+      "output": "assets/generated/approved/ui/icon_item_mat_battery.svg"
+    },
+    {
+      "id": "icon_item_valuable_watch",
+      "output": "assets/generated/approved/ui/icon_item_valuable_watch.svg"
+    },
+    {
+      "id": "icon_item_valuable_badge",
+      "output": "assets/generated/approved/ui/icon_item_valuable_badge.svg"
+    },
+    {
+      "id": "icon_item_valuable_radio",
+      "output": "assets/generated/approved/ui/icon_item_valuable_radio.svg"
+    },
+    {
+      "id": "icon_item_valuable_figure",
+      "output": "assets/generated/approved/ui/icon_item_valuable_figure.svg"
+    },
+    {
+      "id": "icon_item_valuable_ration",
+      "output": "assets/generated/approved/ui/icon_item_valuable_ration.svg"
+    },
+    {
+      "id": "icon_item_quest_clinic_ledger",
+      "output": "assets/generated/approved/ui/icon_item_quest_clinic_ledger.svg"
+    },
+    {
+      "id": "icon_item_quest_yard_keycard",
+      "output": "assets/generated/approved/ui/icon_item_quest_yard_keycard.svg"
+    },
+    {
+      "id": "icon_item_quest_foreman_badge",
+      "output": "assets/generated/approved/ui/icon_item_quest_foreman_badge.svg"
+    },
+    {
+      "id": "ui_status_health",
+      "output": "assets/generated/approved/ui/ui_status_health.svg"
+    },
+    {
+      "id": "ui_status_armor",
+      "output": "assets/generated/approved/ui/ui_status_armor.svg"
+    },
+    {
+      "id": "ui_status_bleed",
+      "output": "assets/generated/approved/ui/ui_status_bleed.svg"
+    },
+    {
+      "id": "ui_status_overweight",
+      "output": "assets/generated/approved/ui/ui_status_overweight.svg"
+    },
+    {
+      "id": "ui_action_sprint",
+      "output": "assets/generated/approved/ui/ui_action_sprint.svg"
+    },
+    {
+      "id": "ui_action_reload",
+      "output": "assets/generated/approved/ui/ui_action_reload.svg"
+    },
+    {
+      "id": "ui_action_heal",
+      "output": "assets/generated/approved/ui/ui_action_heal.svg"
+    },
+    {
+      "id": "ui_action_search",
+      "output": "assets/generated/approved/ui/ui_action_search.svg"
+    },
+    {
+      "id": "ui_action_lock",
+      "output": "assets/generated/approved/ui/ui_action_lock.svg"
+    },
+    {
+      "id": "ui_status_alert",
+      "output": "assets/generated/approved/ui/ui_status_alert.svg"
+    },
+    {
+      "id": "ui_facility_stash",
+      "output": "assets/generated/approved/ui/ui_facility_stash.svg"
+    },
+    {
+      "id": "ui_facility_workbench",
+      "output": "assets/generated/approved/ui/ui_facility_workbench.svg"
+    },
+    {
+      "id": "ui_facility_supply",
+      "output": "assets/generated/approved/ui/ui_facility_supply.svg"
+    },
+    {
+      "id": "ui_extract_west_gate",
+      "output": "assets/generated/approved/ui/ui_extract_west_gate.svg"
+    },
+    {
+      "id": "ui_extract_drain_tunnel",
+      "output": "assets/generated/approved/ui/ui_extract_drain_tunnel.svg"
+    },
+    {
+      "id": "ui_task_tutorial",
+      "output": "assets/generated/approved/ui/ui_task_tutorial.svg"
+    },
+    {
+      "id": "ui_task_crafting",
+      "output": "assets/generated/approved/ui/ui_task_crafting.svg"
+    },
+    {
+      "id": "ui_task_elite",
+      "output": "assets/generated/approved/ui/ui_task_elite.svg"
+    },
+    {
+      "id": "ui_poi_clinic",
+      "output": "assets/generated/approved/ui/ui_poi_clinic.svg"
+    },
+    {
+      "id": "ui_poi_warehouse",
+      "output": "assets/generated/approved/ui/ui_poi_warehouse.svg"
+    },
+    {
+      "id": "ui_poi_garage",
+      "output": "assets/generated/approved/ui/ui_poi_garage.svg"
+    },
+    {
+      "id": "ui_poi_watertower",
+      "output": "assets/generated/approved/ui/ui_poi_watertower.svg"
+    },
+    {
+      "id": "ui_poi_checkpoint",
+      "output": "assets/generated/approved/ui/ui_poi_checkpoint.svg"
+    },
+    {
+      "id": "ui_poi_scrappit",
+      "output": "assets/generated/approved/ui/ui_poi_scrappit.svg"
+    },
+    {
+      "id": "ui_crosshair_default",
+      "output": "assets/generated/approved/ui/ui_crosshair_default.svg"
+    },
+    {
+      "id": "ui_crosshair_hit",
+      "output": "assets/generated/approved/ui/ui_crosshair_hit.svg"
+    },
+    {
+      "id": "ui_crosshair_blocked",
+      "output": "assets/generated/approved/ui/ui_crosshair_blocked.svg"
+    },
+    {
+      "id": "ui_crosshair_range",
+      "output": "assets/generated/approved/ui/ui_crosshair_range.svg"
+    },
+    {
+      "id": "ui_marker_player",
+      "output": "assets/generated/approved/ui/ui_marker_player.svg"
+    },
+    {
+      "id": "ui_marker_enemy_sound",
+      "output": "assets/generated/approved/ui/ui_marker_enemy_sound.svg"
+    },
+    {
+      "id": "ui_marker_extract",
+      "output": "assets/generated/approved/ui/ui_marker_extract.svg"
+    },
+    {
+      "id": "ui_marker_task",
+      "output": "assets/generated/approved/ui/ui_marker_task.svg"
+    },
+    {
+      "id": "img_keyart_base_dusk",
+      "output": "assets/generated/approved/ui/img_keyart_base_dusk.png"
+    },
+    {
+      "id": "img_keyart_scrapyard_raid",
+      "output": "assets/generated/approved/ui/img_keyart_scrapyard_raid.png"
+    },
+    {
+      "id": "img_keyart_raid_result",
+      "output": "assets/generated/approved/ui/img_keyart_raid_result.png"
+    },
+    {
+      "id": "ui_minimap_scrapyard",
+      "output": "assets/generated/approved/ui/ui_minimap_scrapyard.svg"
+    },
+    {
+      "id": "char_player_graytail",
+      "output": "assets/generated/approved/models/character_model/char_player_graytail.tscn"
+    },
+    {
+      "id": "enemy_rummager",
+      "output": "assets/generated/approved/models/character_model/enemy_rummager.tscn"
+    },
+    {
+      "id": "enemy_gunner",
+      "output": "assets/generated/approved/models/character_model/enemy_gunner.tscn"
+    },
+    {
+      "id": "enemy_guard",
+      "output": "assets/generated/approved/models/character_model/enemy_guard.tscn"
+    },
+    {
+      "id": "enemy_hound",
+      "output": "assets/generated/approved/models/character_model/enemy_hound.tscn"
+    },
+    {
+      "id": "enemy_foreman",
+      "output": "assets/generated/approved/models/character_model/enemy_foreman.tscn"
+    },
+    {
+      "id": "env_ground_01",
+      "output": "assets/generated/approved/models/environment_module/env_ground_01.tscn"
+    },
+    {
+      "id": "env_ground_02",
+      "output": "assets/generated/approved/models/environment_module/env_ground_02.tscn"
+    },
+    {
+      "id": "env_ground_03",
+      "output": "assets/generated/approved/models/environment_module/env_ground_03.tscn"
+    },
+    {
+      "id": "env_ground_04",
+      "output": "assets/generated/approved/models/environment_module/env_ground_04.tscn"
+    },
+    {
+      "id": "env_ground_05",
+      "output": "assets/generated/approved/models/environment_module/env_ground_05.tscn"
+    },
+    {
+      "id": "env_ground_06",
+      "output": "assets/generated/approved/models/environment_module/env_ground_06.tscn"
+    },
+    {
+      "id": "env_road_01",
+      "output": "assets/generated/approved/models/environment_module/env_road_01.tscn"
+    },
+    {
+      "id": "env_road_02",
+      "output": "assets/generated/approved/models/environment_module/env_road_02.tscn"
+    },
+    {
+      "id": "env_road_03",
+      "output": "assets/generated/approved/models/environment_module/env_road_03.tscn"
+    },
+    {
+      "id": "env_road_04",
+      "output": "assets/generated/approved/models/environment_module/env_road_04.tscn"
+    },
+    {
+      "id": "env_road_05",
+      "output": "assets/generated/approved/models/environment_module/env_road_05.tscn"
+    },
+    {
+      "id": "env_road_06",
+      "output": "assets/generated/approved/models/environment_module/env_road_06.tscn"
+    },
+    {
+      "id": "env_building_01",
+      "output": "assets/generated/approved/models/environment_module/env_building_01.tscn"
+    },
+    {
+      "id": "env_building_02",
+      "output": "assets/generated/approved/models/environment_module/env_building_02.tscn"
+    },
+    {
+      "id": "env_building_03",
+      "output": "assets/generated/approved/models/environment_module/env_building_03.tscn"
+    },
+    {
+      "id": "env_building_04",
+      "output": "assets/generated/approved/models/environment_module/env_building_04.tscn"
+    },
+    {
+      "id": "env_building_05",
+      "output": "assets/generated/approved/models/environment_module/env_building_05.tscn"
+    },
+    {
+      "id": "env_building_06",
+      "output": "assets/generated/approved/models/environment_module/env_building_06.tscn"
+    },
+    {
+      "id": "env_building_07",
+      "output": "assets/generated/approved/models/environment_module/env_building_07.tscn"
+    },
+    {
+      "id": "env_building_08",
+      "output": "assets/generated/approved/models/environment_module/env_building_08.tscn"
+    },
+    {
+      "id": "env_building_09",
+      "output": "assets/generated/approved/models/environment_module/env_building_09.tscn"
+    },
+    {
+      "id": "env_building_10",
+      "output": "assets/generated/approved/models/environment_module/env_building_10.tscn"
+    },
+    {
+      "id": "env_building_11",
+      "output": "assets/generated/approved/models/environment_module/env_building_11.tscn"
+    },
+    {
+      "id": "env_building_12",
+      "output": "assets/generated/approved/models/environment_module/env_building_12.tscn"
+    },
+    {
+      "id": "env_building_13",
+      "output": "assets/generated/approved/models/environment_module/env_building_13.tscn"
+    },
+    {
+      "id": "env_building_14",
+      "output": "assets/generated/approved/models/environment_module/env_building_14.tscn"
+    },
+    {
+      "id": "env_building_15",
+      "output": "assets/generated/approved/models/environment_module/env_building_15.tscn"
+    },
+    {
+      "id": "env_building_16",
+      "output": "assets/generated/approved/models/environment_module/env_building_16.tscn"
+    },
+    {
+      "id": "env_building_17",
+      "output": "assets/generated/approved/models/environment_module/env_building_17.tscn"
+    },
+    {
+      "id": "env_building_18",
+      "output": "assets/generated/approved/models/environment_module/env_building_18.tscn"
+    },
+    {
+      "id": "env_building_19",
+      "output": "assets/generated/approved/models/environment_module/env_building_19.tscn"
+    },
+    {
+      "id": "env_building_20",
+      "output": "assets/generated/approved/models/environment_module/env_building_20.tscn"
+    },
+    {
+      "id": "env_building_21",
+      "output": "assets/generated/approved/models/environment_module/env_building_21.tscn"
+    },
+    {
+      "id": "env_building_22",
+      "output": "assets/generated/approved/models/environment_module/env_building_22.tscn"
+    },
+    {
+      "id": "env_building_23",
+      "output": "assets/generated/approved/models/environment_module/env_building_23.tscn"
+    },
+    {
+      "id": "env_building_24",
+      "output": "assets/generated/approved/models/environment_module/env_building_24.tscn"
+    },
+    {
+      "id": "env_fence_01",
+      "output": "assets/generated/approved/models/environment_module/env_fence_01.tscn"
+    },
+    {
+      "id": "env_fence_02",
+      "output": "assets/generated/approved/models/environment_module/env_fence_02.tscn"
+    },
+    {
+      "id": "env_fence_03",
+      "output": "assets/generated/approved/models/environment_module/env_fence_03.tscn"
+    },
+    {
+      "id": "env_fence_04",
+      "output": "assets/generated/approved/models/environment_module/env_fence_04.tscn"
+    },
+    {
+      "id": "env_fence_05",
+      "output": "assets/generated/approved/models/environment_module/env_fence_05.tscn"
+    },
+    {
+      "id": "env_fence_06",
+      "output": "assets/generated/approved/models/environment_module/env_fence_06.tscn"
+    },
+    {
+      "id": "env_gate_01",
+      "output": "assets/generated/approved/models/environment_module/env_gate_01.tscn"
+    },
+    {
+      "id": "env_gate_02",
+      "output": "assets/generated/approved/models/environment_module/env_gate_02.tscn"
+    },
+    {
+      "id": "env_gate_03",
+      "output": "assets/generated/approved/models/environment_module/env_gate_03.tscn"
+    },
+    {
+      "id": "env_gate_04",
+      "output": "assets/generated/approved/models/environment_module/env_gate_04.tscn"
+    },
+    {
+      "id": "container_toolbox",
+      "output": "assets/generated/approved/models/environment_module/container_toolbox.tscn"
+    },
+    {
+      "id": "container_medbox",
+      "output": "assets/generated/approved/models/environment_module/container_medbox.tscn"
+    },
+    {
+      "id": "container_locker",
+      "output": "assets/generated/approved/models/environment_module/container_locker.tscn"
+    },
+    {
+      "id": "container_crate",
+      "output": "assets/generated/approved/models/environment_module/container_crate.tscn"
+    },
+    {
+      "id": "container_elite",
+      "output": "assets/generated/approved/models/environment_module/container_elite.tscn"
+    },
+    {
+      "id": "env_cover_01",
+      "output": "assets/generated/approved/models/environment_module/env_cover_01.tscn"
+    },
+    {
+      "id": "env_cover_02",
+      "output": "assets/generated/approved/models/environment_module/env_cover_02.tscn"
+    },
+    {
+      "id": "env_cover_03",
+      "output": "assets/generated/approved/models/environment_module/env_cover_03.tscn"
+    },
+    {
+      "id": "env_cover_04",
+      "output": "assets/generated/approved/models/environment_module/env_cover_04.tscn"
+    },
+    {
+      "id": "env_cover_05",
+      "output": "assets/generated/approved/models/environment_module/env_cover_05.tscn"
+    },
+    {
+      "id": "env_cover_06",
+      "output": "assets/generated/approved/models/environment_module/env_cover_06.tscn"
+    },
+    {
+      "id": "env_cover_07",
+      "output": "assets/generated/approved/models/environment_module/env_cover_07.tscn"
+    },
+    {
+      "id": "env_cover_08",
+      "output": "assets/generated/approved/models/environment_module/env_cover_08.tscn"
+    },
+    {
+      "id": "env_cover_09",
+      "output": "assets/generated/approved/models/environment_module/env_cover_09.tscn"
+    },
+    {
+      "id": "env_cover_10",
+      "output": "assets/generated/approved/models/environment_module/env_cover_10.tscn"
+    },
+    {
+      "id": "env_cover_11",
+      "output": "assets/generated/approved/models/environment_module/env_cover_11.tscn"
+    },
+    {
+      "id": "env_cover_12",
+      "output": "assets/generated/approved/models/environment_module/env_cover_12.tscn"
+    },
+    {
+      "id": "env_industrial_01",
+      "output": "assets/generated/approved/models/environment_module/env_industrial_01.tscn"
+    },
+    {
+      "id": "env_industrial_02",
+      "output": "assets/generated/approved/models/environment_module/env_industrial_02.tscn"
+    },
+    {
+      "id": "env_industrial_03",
+      "output": "assets/generated/approved/models/environment_module/env_industrial_03.tscn"
+    },
+    {
+      "id": "env_industrial_04",
+      "output": "assets/generated/approved/models/environment_module/env_industrial_04.tscn"
+    },
+    {
+      "id": "env_industrial_05",
+      "output": "assets/generated/approved/models/environment_module/env_industrial_05.tscn"
+    },
+    {
+      "id": "env_industrial_06",
+      "output": "assets/generated/approved/models/environment_module/env_industrial_06.tscn"
+    },
+    {
+      "id": "env_industrial_07",
+      "output": "assets/generated/approved/models/environment_module/env_industrial_07.tscn"
+    },
+    {
+      "id": "env_industrial_08",
+      "output": "assets/generated/approved/models/environment_module/env_industrial_08.tscn"
+    },
+    {
+      "id": "landmark_clinic",
+      "output": "assets/generated/approved/models/environment_module/landmark_clinic.tscn"
+    },
+    {
+      "id": "landmark_warehouse",
+      "output": "assets/generated/approved/models/environment_module/landmark_warehouse.tscn"
+    },
+    {
+      "id": "landmark_garage",
+      "output": "assets/generated/approved/models/environment_module/landmark_garage.tscn"
+    },
+    {
+      "id": "landmark_watertower",
+      "output": "assets/generated/approved/models/environment_module/landmark_watertower.tscn"
+    },
+    {
+      "id": "landmark_checkpoint",
+      "output": "assets/generated/approved/models/environment_module/landmark_checkpoint.tscn"
+    },
+    {
+      "id": "landmark_scrappit",
+      "output": "assets/generated/approved/models/environment_module/landmark_scrappit.tscn"
+    },
+    {
+      "id": "env_nature_01",
+      "output": "assets/generated/approved/models/environment_module/env_nature_01.tscn"
+    },
+    {
+      "id": "env_nature_02",
+      "output": "assets/generated/approved/models/environment_module/env_nature_02.tscn"
+    },
+    {
+      "id": "env_nature_03",
+      "output": "assets/generated/approved/models/environment_module/env_nature_03.tscn"
+    },
+    {
+      "id": "env_nature_04",
+      "output": "assets/generated/approved/models/environment_module/env_nature_04.tscn"
+    },
+    {
+      "id": "env_nature_05",
+      "output": "assets/generated/approved/models/environment_module/env_nature_05.tscn"
+    },
+    {
+      "id": "env_debris_01",
+      "output": "assets/generated/approved/models/environment_module/env_debris_01.tscn"
+    },
+    {
+      "id": "env_debris_02",
+      "output": "assets/generated/approved/models/environment_module/env_debris_02.tscn"
+    },
+    {
+      "id": "env_debris_03",
+      "output": "assets/generated/approved/models/environment_module/env_debris_03.tscn"
+    },
+    {
+      "id": "env_debris_04",
+      "output": "assets/generated/approved/models/environment_module/env_debris_04.tscn"
+    },
+    {
+      "id": "env_debris_05",
+      "output": "assets/generated/approved/models/environment_module/env_debris_05.tscn"
+    },
+    {
+      "id": "base_stash_01",
+      "output": "assets/generated/approved/models/environment_module/base_stash_01.tscn"
+    },
+    {
+      "id": "base_stash_02",
+      "output": "assets/generated/approved/models/environment_module/base_stash_02.tscn"
+    },
+    {
+      "id": "base_workbench_01",
+      "output": "assets/generated/approved/models/environment_module/base_workbench_01.tscn"
+    },
+    {
+      "id": "base_workbench_02",
+      "output": "assets/generated/approved/models/environment_module/base_workbench_02.tscn"
+    },
+    {
+      "id": "base_workbench_03",
+      "output": "assets/generated/approved/models/environment_module/base_workbench_03.tscn"
+    },
+    {
+      "id": "base_supply_01",
+      "output": "assets/generated/approved/models/environment_module/base_supply_01.tscn"
+    },
+    {
+      "id": "base_supply_02",
+      "output": "assets/generated/approved/models/environment_module/base_supply_02.tscn"
+    },
+    {
+      "id": "base_deploy_terminal",
+      "output": "assets/generated/approved/models/environment_module/base_deploy_terminal.tscn"
+    },
+    {
+      "id": "model_weapon_pistol",
+      "output": "assets/generated/approved/models/world_model/model_weapon_pistol.tscn"
+    },
+    {
+      "id": "model_weapon_smg",
+      "output": "assets/generated/approved/models/world_model/model_weapon_smg.tscn"
+    },
+    {
+      "id": "model_weapon_shotgun",
+      "output": "assets/generated/approved/models/world_model/model_weapon_shotgun.tscn"
+    },
+    {
+      "id": "model_weapon_rifle",
+      "output": "assets/generated/approved/models/world_model/model_weapon_rifle.tscn"
+    },
+    {
+      "id": "model_pickup_ammo_light",
+      "output": "assets/generated/approved/models/world_model/model_pickup_ammo_light.tscn"
+    },
+    {
+      "id": "model_pickup_ammo_shell",
+      "output": "assets/generated/approved/models/world_model/model_pickup_ammo_shell.tscn"
+    },
+    {
+      "id": "model_pickup_ammo_rifle",
+      "output": "assets/generated/approved/models/world_model/model_pickup_ammo_rifle.tscn"
+    },
+    {
+      "id": "model_pickup_medical",
+      "output": "assets/generated/approved/models/world_model/model_pickup_medical.tscn"
+    },
+    {
+      "id": "model_pickup_material",
+      "output": "assets/generated/approved/models/world_model/model_pickup_material.tscn"
+    },
+    {
+      "id": "model_pickup_valuable",
+      "output": "assets/generated/approved/models/world_model/model_pickup_valuable.tscn"
+    },
+    {
+      "id": "model_pickup_quest",
+      "output": "assets/generated/approved/models/world_model/model_pickup_quest.tscn"
+    },
+    {
+      "id": "anim_biped_idle_unarmed",
+      "output": "assets/generated/approved/animations/anim_biped_idle_unarmed.tres"
+    },
+    {
+      "id": "anim_biped_idle_pistol",
+      "output": "assets/generated/approved/animations/anim_biped_idle_pistol.tres"
+    },
+    {
+      "id": "anim_biped_idle_longgun",
+      "output": "assets/generated/approved/animations/anim_biped_idle_longgun.tres"
+    },
+    {
+      "id": "anim_biped_walk",
+      "output": "assets/generated/approved/animations/anim_biped_walk.tres"
+    },
+    {
+      "id": "anim_biped_run",
+      "output": "assets/generated/approved/animations/anim_biped_run.tres"
+    },
+    {
+      "id": "anim_biped_aim",
+      "output": "assets/generated/approved/animations/anim_biped_aim.tres"
+    },
+    {
+      "id": "anim_biped_fire_pistol",
+      "output": "assets/generated/approved/animations/anim_biped_fire_pistol.tres"
+    },
+    {
+      "id": "anim_biped_fire_smg",
+      "output": "assets/generated/approved/animations/anim_biped_fire_smg.tres"
+    },
+    {
+      "id": "anim_biped_fire_shotgun",
+      "output": "assets/generated/approved/animations/anim_biped_fire_shotgun.tres"
+    },
+    {
+      "id": "anim_biped_fire_rifle",
+      "output": "assets/generated/approved/animations/anim_biped_fire_rifle.tres"
+    },
+    {
+      "id": "anim_biped_reload_pistol",
+      "output": "assets/generated/approved/animations/anim_biped_reload_pistol.tres"
+    },
+    {
+      "id": "anim_biped_reload_smg",
+      "output": "assets/generated/approved/animations/anim_biped_reload_smg.tres"
+    },
+    {
+      "id": "anim_biped_reload_shotgun",
+      "output": "assets/generated/approved/animations/anim_biped_reload_shotgun.tres"
+    },
+    {
+      "id": "anim_biped_reload_rifle",
+      "output": "assets/generated/approved/animations/anim_biped_reload_rifle.tres"
+    },
+    {
+      "id": "anim_biped_interact",
+      "output": "assets/generated/approved/animations/anim_biped_interact.tres"
+    },
+    {
+      "id": "anim_biped_use_medical",
+      "output": "assets/generated/approved/animations/anim_biped_use_medical.tres"
+    },
+    {
+      "id": "anim_biped_hit",
+      "output": "assets/generated/approved/animations/anim_biped_hit.tres"
+    },
+    {
+      "id": "anim_biped_death_a",
+      "output": "assets/generated/approved/animations/anim_biped_death_a.tres"
+    },
+    {
+      "id": "anim_biped_death_b",
+      "output": "assets/generated/approved/animations/anim_biped_death_b.tres"
+    },
+    {
+      "id": "anim_hound_idle",
+      "output": "assets/generated/approved/animations/anim_hound_idle.tres"
+    },
+    {
+      "id": "anim_hound_walk",
+      "output": "assets/generated/approved/animations/anim_hound_walk.tres"
+    },
+    {
+      "id": "anim_hound_run",
+      "output": "assets/generated/approved/animations/anim_hound_run.tres"
+    },
+    {
+      "id": "anim_hound_bite",
+      "output": "assets/generated/approved/animations/anim_hound_bite.tres"
+    },
+    {
+      "id": "anim_hound_hit",
+      "output": "assets/generated/approved/animations/anim_hound_hit.tres"
+    },
+    {
+      "id": "anim_hound_death",
+      "output": "assets/generated/approved/animations/anim_hound_death.tres"
+    },
+    {
+      "id": "vfx_muzzle_pistol",
+      "output": "assets/generated/approved/vfx/vfx_muzzle_pistol.tres"
+    },
+    {
+      "id": "vfx_muzzle_smg",
+      "output": "assets/generated/approved/vfx/vfx_muzzle_smg.tres"
+    },
+    {
+      "id": "vfx_muzzle_shotgun",
+      "output": "assets/generated/approved/vfx/vfx_muzzle_shotgun.tres"
+    },
+    {
+      "id": "vfx_muzzle_rifle",
+      "output": "assets/generated/approved/vfx/vfx_muzzle_rifle.tres"
+    },
+    {
+      "id": "vfx_hit_metal",
+      "output": "assets/generated/approved/vfx/vfx_hit_metal.tres"
+    },
+    {
+      "id": "vfx_hit_concrete",
+      "output": "assets/generated/approved/vfx/vfx_hit_concrete.tres"
+    },
+    {
+      "id": "vfx_hit_dirt",
+      "output": "assets/generated/approved/vfx/vfx_hit_dirt.tres"
+    },
+    {
+      "id": "vfx_hit_actor",
+      "output": "assets/generated/approved/vfx/vfx_hit_actor.tres"
+    },
+    {
+      "id": "vfx_hit_armor",
+      "output": "assets/generated/approved/vfx/vfx_hit_armor.tres"
+    },
+    {
+      "id": "vfx_pickup",
+      "output": "assets/generated/approved/vfx/vfx_pickup.tres"
+    },
+    {
+      "id": "vfx_search",
+      "output": "assets/generated/approved/vfx/vfx_search.tres"
+    },
+    {
+      "id": "vfx_heal",
+      "output": "assets/generated/approved/vfx/vfx_heal.tres"
+    },
+    {
+      "id": "vfx_bleed",
+      "output": "assets/generated/approved/vfx/vfx_bleed.tres"
+    },
+    {
+      "id": "vfx_extract",
+      "output": "assets/generated/approved/vfx/vfx_extract.tres"
+    },
+    {
+      "id": "vfx_death",
+      "output": "assets/generated/approved/vfx/vfx_death.tres"
+    },
+    {
+      "id": "vfx_dust",
+      "output": "assets/generated/approved/vfx/vfx_dust.tres"
+    },
+    {
+      "id": "vfx_steam",
+      "output": "assets/generated/approved/vfx/vfx_steam.tres"
+    },
+    {
+      "id": "vfx_sparks",
+      "output": "assets/generated/approved/vfx/vfx_sparks.tres"
+    },
+    {
+      "id": "bgm_base_loop",
+      "output": "assets/generated/approved/audio/music/bgm_base_loop.ogg"
+    },
+    {
+      "id": "bgm_raid_explore_loop",
+      "output": "assets/generated/approved/audio/music/bgm_raid_explore_loop.ogg"
+    },
+    {
+      "id": "bgm_raid_combat_layer",
+      "output": "assets/generated/approved/audio/music/bgm_raid_combat_layer.ogg"
+    },
+    {
+      "id": "amb_base_generator",
+      "output": "assets/generated/approved/audio/ambience/amb_base_generator.ogg"
+    },
+    {
+      "id": "amb_scrapyard_wind",
+      "output": "assets/generated/approved/audio/ambience/amb_scrapyard_wind.ogg"
+    },
+    {
+      "id": "amb_scrap_metal_creak",
+      "output": "assets/generated/approved/audio/ambience/amb_scrap_metal_creak.ogg"
+    },
+    {
+      "id": "amb_clinic_drip",
+      "output": "assets/generated/approved/audio/ambience/amb_clinic_drip.ogg"
+    },
+    {
+      "id": "amb_warehouse_hum",
+      "output": "assets/generated/approved/audio/ambience/amb_warehouse_hum.ogg"
+    },
+    {
+      "id": "amb_watertower_gust",
+      "output": "assets/generated/approved/audio/ambience/amb_watertower_gust.ogg"
+    },
+    {
+      "id": "amb_checkpoint_radio_noise",
+      "output": "assets/generated/approved/audio/ambience/amb_checkpoint_radio_noise.ogg"
+    },
+    {
+      "id": "amb_drain_tunnel",
+      "output": "assets/generated/approved/audio/ambience/amb_drain_tunnel.ogg"
+    },
+    {
+      "id": "sfx_weapon_pistol_shot_01",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_pistol_shot_01.ogg"
+    },
+    {
+      "id": "sfx_weapon_pistol_shot_02",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_pistol_shot_02.ogg"
+    },
+    {
+      "id": "sfx_weapon_smg_shot_01",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_smg_shot_01.ogg"
+    },
+    {
+      "id": "sfx_weapon_smg_shot_02",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_smg_shot_02.ogg"
+    },
+    {
+      "id": "sfx_weapon_shotgun_shot_01",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_shotgun_shot_01.ogg"
+    },
+    {
+      "id": "sfx_weapon_shotgun_shot_02",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_shotgun_shot_02.ogg"
+    },
+    {
+      "id": "sfx_weapon_rifle_shot_01",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_rifle_shot_01.ogg"
+    },
+    {
+      "id": "sfx_weapon_rifle_shot_02",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_rifle_shot_02.ogg"
+    },
+    {
+      "id": "sfx_weapon_pistol_reload",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_pistol_reload.ogg"
+    },
+    {
+      "id": "sfx_weapon_smg_reload",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_smg_reload.ogg"
+    },
+    {
+      "id": "sfx_weapon_shotgun_reload",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_shotgun_reload.ogg"
+    },
+    {
+      "id": "sfx_weapon_rifle_reload",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_rifle_reload.ogg"
+    },
+    {
+      "id": "sfx_weapon_pistol_mechanical",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_pistol_mechanical.ogg"
+    },
+    {
+      "id": "sfx_weapon_smg_mechanical",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_smg_mechanical.ogg"
+    },
+    {
+      "id": "sfx_weapon_shotgun_mechanical",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_shotgun_mechanical.ogg"
+    },
+    {
+      "id": "sfx_weapon_rifle_mechanical",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_rifle_mechanical.ogg"
+    },
+    {
+      "id": "sfx_weapon_empty",
+      "output": "assets/generated/approved/audio/sfx/sfx_weapon_empty.ogg"
+    },
+    {
+      "id": "sfx_footstep_metal_01",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_metal_01.ogg"
+    },
+    {
+      "id": "sfx_footstep_metal_02",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_metal_02.ogg"
+    },
+    {
+      "id": "sfx_footstep_metal_03",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_metal_03.ogg"
+    },
+    {
+      "id": "sfx_footstep_metal_04",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_metal_04.ogg"
+    },
+    {
+      "id": "sfx_footstep_concrete_01",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_concrete_01.ogg"
+    },
+    {
+      "id": "sfx_footstep_concrete_02",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_concrete_02.ogg"
+    },
+    {
+      "id": "sfx_footstep_concrete_03",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_concrete_03.ogg"
+    },
+    {
+      "id": "sfx_footstep_concrete_04",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_concrete_04.ogg"
+    },
+    {
+      "id": "sfx_footstep_dirt_01",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_dirt_01.ogg"
+    },
+    {
+      "id": "sfx_footstep_dirt_02",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_dirt_02.ogg"
+    },
+    {
+      "id": "sfx_footstep_dirt_03",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_dirt_03.ogg"
+    },
+    {
+      "id": "sfx_footstep_dirt_04",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_dirt_04.ogg"
+    },
+    {
+      "id": "sfx_footstep_wood_01",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_wood_01.ogg"
+    },
+    {
+      "id": "sfx_footstep_wood_02",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_wood_02.ogg"
+    },
+    {
+      "id": "sfx_footstep_wood_03",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_wood_03.ogg"
+    },
+    {
+      "id": "sfx_footstep_wood_04",
+      "output": "assets/generated/approved/audio/sfx/sfx_footstep_wood_04.ogg"
+    },
+    {
+      "id": "sfx_hit_actor_01",
+      "output": "assets/generated/approved/audio/sfx/sfx_hit_actor_01.ogg"
+    },
+    {
+      "id": "sfx_hit_actor_02",
+      "output": "assets/generated/approved/audio/sfx/sfx_hit_actor_02.ogg"
+    },
+    {
+      "id": "sfx_hit_actor_03",
+      "output": "assets/generated/approved/audio/sfx/sfx_hit_actor_03.ogg"
+    },
+    {
+      "id": "sfx_hit_armor_01",
+      "output": "assets/generated/approved/audio/sfx/sfx_hit_armor_01.ogg"
+    },
+    {
+      "id": "sfx_hit_armor_02",
+      "output": "assets/generated/approved/audio/sfx/sfx_hit_armor_02.ogg"
+    },
+    {
+      "id": "sfx_hit_ricochet_01",
+      "output": "assets/generated/approved/audio/sfx/sfx_hit_ricochet_01.ogg"
+    },
+    {
+      "id": "sfx_hit_ricochet_02",
+      "output": "assets/generated/approved/audio/sfx/sfx_hit_ricochet_02.ogg"
+    },
+    {
+      "id": "sfx_hit_ricochet_03",
+      "output": "assets/generated/approved/audio/sfx/sfx_hit_ricochet_03.ogg"
+    },
+    {
+      "id": "sfx_melee_hit",
+      "output": "assets/generated/approved/audio/sfx/sfx_melee_hit.ogg"
+    },
+    {
+      "id": "sfx_player_hurt",
+      "output": "assets/generated/approved/audio/sfx/sfx_player_hurt.ogg"
+    },
+    {
+      "id": "sfx_enemy_rummager_alert",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_rummager_alert.ogg"
+    },
+    {
+      "id": "sfx_enemy_rummager_hurt",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_rummager_hurt.ogg"
+    },
+    {
+      "id": "sfx_enemy_rummager_death",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_rummager_death.ogg"
+    },
+    {
+      "id": "sfx_enemy_gunner_alert",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_gunner_alert.ogg"
+    },
+    {
+      "id": "sfx_enemy_gunner_hurt",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_gunner_hurt.ogg"
+    },
+    {
+      "id": "sfx_enemy_gunner_death",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_gunner_death.ogg"
+    },
+    {
+      "id": "sfx_enemy_guard_alert",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_guard_alert.ogg"
+    },
+    {
+      "id": "sfx_enemy_guard_hurt",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_guard_hurt.ogg"
+    },
+    {
+      "id": "sfx_enemy_guard_death",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_guard_death.ogg"
+    },
+    {
+      "id": "sfx_enemy_hound_alert",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_hound_alert.ogg"
+    },
+    {
+      "id": "sfx_enemy_hound_hurt",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_hound_hurt.ogg"
+    },
+    {
+      "id": "sfx_enemy_hound_death",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_hound_death.ogg"
+    },
+    {
+      "id": "sfx_enemy_foreman_alert",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_foreman_alert.ogg"
+    },
+    {
+      "id": "sfx_enemy_foreman_hurt",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_foreman_hurt.ogg"
+    },
+    {
+      "id": "sfx_enemy_foreman_death",
+      "output": "assets/generated/approved/audio/sfx/sfx_enemy_foreman_death.ogg"
+    },
+    {
+      "id": "sfx_container_toolbox_open",
+      "output": "assets/generated/approved/audio/sfx/sfx_container_toolbox_open.ogg"
+    },
+    {
+      "id": "sfx_container_toolbox_close",
+      "output": "assets/generated/approved/audio/sfx/sfx_container_toolbox_close.ogg"
+    },
+    {
+      "id": "sfx_container_medbox_open",
+      "output": "assets/generated/approved/audio/sfx/sfx_container_medbox_open.ogg"
+    },
+    {
+      "id": "sfx_container_medbox_close",
+      "output": "assets/generated/approved/audio/sfx/sfx_container_medbox_close.ogg"
+    },
+    {
+      "id": "sfx_container_locker_open",
+      "output": "assets/generated/approved/audio/sfx/sfx_container_locker_open.ogg"
+    },
+    {
+      "id": "sfx_container_locker_close",
+      "output": "assets/generated/approved/audio/sfx/sfx_container_locker_close.ogg"
+    },
+    {
+      "id": "sfx_container_crate_open",
+      "output": "assets/generated/approved/audio/sfx/sfx_container_crate_open.ogg"
+    },
+    {
+      "id": "sfx_container_crate_close",
+      "output": "assets/generated/approved/audio/sfx/sfx_container_crate_close.ogg"
+    },
+    {
+      "id": "sfx_container_elite_open",
+      "output": "assets/generated/approved/audio/sfx/sfx_container_elite_open.ogg"
+    },
+    {
+      "id": "sfx_container_elite_close",
+      "output": "assets/generated/approved/audio/sfx/sfx_container_elite_close.ogg"
+    },
+    {
+      "id": "sfx_pickup_01",
+      "output": "assets/generated/approved/audio/sfx/sfx_pickup_01.ogg"
+    },
+    {
+      "id": "sfx_pickup_02",
+      "output": "assets/generated/approved/audio/sfx/sfx_pickup_02.ogg"
+    },
+    {
+      "id": "sfx_pickup_03",
+      "output": "assets/generated/approved/audio/sfx/sfx_pickup_03.ogg"
+    },
+    {
+      "id": "sfx_extract_start",
+      "output": "assets/generated/approved/audio/sfx/sfx_extract_start.ogg"
+    },
+    {
+      "id": "sfx_extract_success",
+      "output": "assets/generated/approved/audio/sfx/sfx_extract_success.ogg"
+    },
+    {
+      "id": "sfx_extract_failure",
+      "output": "assets/generated/approved/audio/sfx/sfx_extract_failure.ogg"
+    },
+    {
+      "id": "sfx_craft",
+      "output": "assets/generated/approved/audio/sfx/sfx_craft.ogg"
+    },
+    {
+      "id": "sfx_heal",
+      "output": "assets/generated/approved/audio/sfx/sfx_heal.ogg"
+    },
+    {
+      "id": "sfx_ui_hover",
+      "output": "assets/generated/approved/audio/sfx/sfx_ui_hover.ogg"
+    },
+    {
+      "id": "sfx_ui_confirm",
+      "output": "assets/generated/approved/audio/sfx/sfx_ui_confirm.ogg"
+    },
+    {
+      "id": "sfx_ui_back",
+      "output": "assets/generated/approved/audio/sfx/sfx_ui_back.ogg"
+    },
+    {
+      "id": "sfx_ui_denied",
+      "output": "assets/generated/approved/audio/sfx/sfx_ui_denied.ogg"
+    },
+    {
+      "id": "sfx_ui_move",
+      "output": "assets/generated/approved/audio/sfx/sfx_ui_move.ogg"
+    },
+    {
+      "id": "sfx_ui_split",
+      "output": "assets/generated/approved/audio/sfx/sfx_ui_split.ogg"
+    },
+    {
+      "id": "sfx_ui_task",
+      "output": "assets/generated/approved/audio/sfx/sfx_ui_task.ogg"
+    },
+    {
+      "id": "sfx_ui_warning",
+      "output": "assets/generated/approved/audio/sfx/sfx_ui_warning.ogg"
+    },
+    {
+      "id": "sfx_ui_result",
+      "output": "assets/generated/approved/audio/sfx/sfx_ui_result.ogg"
+    }
+  ]
+}

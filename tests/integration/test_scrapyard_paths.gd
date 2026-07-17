@@ -45,11 +45,22 @@ func run(context) -> void:
 		context.assert_true(navigation_region != null, "scrapyard scene includes runtime navigation region")
 		var generated_navigation: NavigationMesh = seed_layout.build_navigation_mesh(layout, 0)
 		context.assert_true(generated_navigation.get_polygon_count() > 100, "scrapyard navigation mesh carves buildings into many walkable polygons")
+		for marker: Array in layout.get("container_markers", []):
+			context.assert_true(
+				_mesh_contains_xz(generated_navigation, Vector2(float(marker[0]), float(marker[1]))),
+				"container marker %s is on player-reachable navigation" % str(marker)
+			)
 		context.assert_false(
 			_mesh_contains_xz(generated_navigation, Vector2(-23.0, 16.8)),
 			"navigation mesh excludes the checkpoint left barrier collision"
 		)
 		context.assert_true(instance.has_method("seeded_spawn_plan"), "scrapyard controller exposes its shared seeded marker plan")
+		context.assert_true(instance.has_method("enemy_prototype_id"), "scrapyard exposes deterministic enemy prototype assignment")
+		if instance.has_method("enemy_prototype_id"):
+			var prototype_ids: Dictionary = {}
+			for enemy_index: int in range(8):
+				prototype_ids[instance.enemy_prototype_id(enemy_index)] = true
+			context.assert_equal(prototype_ids.size(), 5, "eight active enemies include all five release prototypes")
 		if instance.has_method("seeded_spawn_plan"):
 			var runtime_seed_zero: Dictionary = instance.seeded_spawn_plan(0)
 			var runtime_seed_one: Dictionary = instance.seeded_spawn_plan(1)

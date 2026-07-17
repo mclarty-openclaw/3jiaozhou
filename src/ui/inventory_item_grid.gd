@@ -37,14 +37,16 @@ func bind_items(items: Array) -> void:
 					occupied_cells[cell] = String(item.get("instance_id", ""))
 		var origin_cell = _cell_at(position)
 		if origin_cell != null:
+			var definition_id := String(item.get("definition_id", "未知物品"))
 			origin_cell.set_item(
 				String(item.get("instance_id", "")),
-				"%s\n×%d" % [String(item.get("definition_id", "未知物品")), maxi(1, int(item.get("stack_count", 1)))]
+				definition_id,
+				"%s\n×%d" % [definition_id, maxi(1, int(item.get("stack_count", 1)))]
 			)
 	for cell_position: Vector2i in occupied_cells:
 		var cell = _cell_at(cell_position)
 		if cell != null and cell.instance_id.is_empty():
-			cell.set_item(String(occupied_cells[cell_position]), "·")
+			cell.set_item(String(occupied_cells[cell_position]), "", "·")
 
 
 func instance_at(position: Vector2i) -> String:

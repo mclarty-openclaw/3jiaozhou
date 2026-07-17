@@ -51,5 +51,7 @@ func run(context) -> void:
 	context.assert_true(brain.receive_noise(Vector3.ZERO, noise), "heard noise is forwarded to enemy brain")
 	context.assert_equal(brain.state, &"INVESTIGATE", "heard noise triggers investigation")
 	context.assert_equal(brain.last_known_position, noise.position, "brain stores noise position, not permanent actor tracking")
+	brain.hearing_radius = 2.0
+	context.assert_false(brain.receive_noise(Vector3.ZERO, noise), "prototype hearing radius limits otherwise loud noise")
 	brain.free()
 	context.complete_suite()

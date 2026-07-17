@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"valuable_figure"
+display_name = "陶瓷摆件"
+category = &"valuable"
+grid_size = Vector2i(1, 2)
+unit_weight = 0.70
+stack_limit = 1
+base_value = 190

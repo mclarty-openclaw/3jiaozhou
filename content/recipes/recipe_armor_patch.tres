@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"recipe_armor_patch"
+display_name = "护甲补片"
+workbench_level = 1
+inputs = [{"item_id": &"mat_scrap", "count": 2}, {"item_id": &"mat_cloth", "count": 1}]
+outputs = [{"item_id": &"med_armor_patch", "count": 1}]

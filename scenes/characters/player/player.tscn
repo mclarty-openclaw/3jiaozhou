@@ -1,7 +1,14 @@
-[gd_scene load_steps=30 format=3]
+[gd_scene load_steps=37 format=3]
 
 [ext_resource type="Script" path="res://src/gameplay/characters/player_motor.gd" id="1_motor"]
 [ext_resource type="Script" path="res://src/gameplay/characters/player_input_source.gd" id="2_input"]
+[ext_resource type="AudioStream" path="res://assets/generated/approved/audio/sfx/sfx_weapon_pistol_shot_01.ogg" id="3_shot"]
+[ext_resource type="AudioStream" path="res://assets/generated/approved/audio/sfx/sfx_weapon_pistol_reload.ogg" id="4_reload"]
+[ext_resource type="PackedScene" path="res://assets/generated/approved/models/character_model/char_player_graytail.tscn" id="5_approved_character"]
+[ext_resource type="PackedScene" path="res://assets/generated/approved/models/world_model/model_weapon_pistol.tscn" id="6_model_pistol"]
+[ext_resource type="PackedScene" path="res://assets/generated/approved/models/world_model/model_weapon_smg.tscn" id="7_model_smg"]
+[ext_resource type="PackedScene" path="res://assets/generated/approved/models/world_model/model_weapon_shotgun.tscn" id="8_model_shotgun"]
+[ext_resource type="PackedScene" path="res://assets/generated/approved/models/world_model/model_weapon_rifle.tscn" id="9_model_rifle"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_fox"]
 albedo_color = Color(0.839, 0.506, 0.239, 1)
@@ -151,6 +158,8 @@ script = ExtResource("1_motor")
 
 [node name="Visual" type="Node3D" parent="."]
 
+[node name="ApprovedCharacterLOD" parent="." instance=ExtResource("5_approved_character")]
+
 [node name="Torso" type="MeshInstance3D" parent="Visual"]
 position = Vector3(0, 1.0, 0)
 mesh = SubResource("Mesh_torso")
@@ -265,6 +274,7 @@ material_override = SubResource("Mat_fox_light")
 position = Vector3(0.32, 1.12, 0.36)
 
 [node name="WeaponPistol" type="Node3D" parent="WeaponMount"]
+visible = false
 
 [node name="Body" type="MeshInstance3D" parent="WeaponMount/WeaponPistol"]
 mesh = SubResource("Mesh_pistol_body")
@@ -288,6 +298,29 @@ visible = false
 mesh = SubResource("Mesh_muzzle_flash")
 material_override = SubResource("Mat_amber")
 
+[node name="ApprovedPistol" parent="WeaponMount" instance=ExtResource("6_model_pistol")]
+position = Vector3(0, -0.08, -0.08)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(0.28, 0.28, 0.28)
+
+[node name="ApprovedSMG" parent="WeaponMount" instance=ExtResource("7_model_smg")]
+position = Vector3(0, -0.08, -0.08)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(0.28, 0.28, 0.28)
+visible = false
+
+[node name="ApprovedShotgun" parent="WeaponMount" instance=ExtResource("8_model_shotgun")]
+position = Vector3(0, -0.08, -0.08)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(0.25, 0.25, 0.25)
+visible = false
+
+[node name="ApprovedRifle" parent="WeaponMount" instance=ExtResource("9_model_rifle")]
+position = Vector3(0, -0.08, -0.08)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(0.25, 0.25, 0.25)
+visible = false
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 position = Vector3(0, 0.78, 0)
 shape = SubResource("CapsuleShape_player")
@@ -300,3 +333,18 @@ material_override = SubResource("Mat_marker")
 
 [node name="PlayerInputSource" type="Node" parent="."]
 script = ExtResource("2_input")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Visual")
+
+[node name="ShotSFX" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_shot")
+volume_db = -5.0
+max_distance = 28.0
+bus = &"SFX"
+
+[node name="ReloadSFX" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_reload")
+volume_db = -7.0
+max_distance = 18.0
+bus = &"SFX"

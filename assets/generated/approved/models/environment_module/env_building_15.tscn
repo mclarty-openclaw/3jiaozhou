@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat"]
+albedo_color = Color(0.8510, 0.6039, 0.3059, 1)
+roughness = 0.86
+metallic = 0.18
+
+[sub_resource type="StandardMaterial3D" id="Accent"]
+albedo_color = Color(0.6039, 0.5412, 0.4078, 1)
+roughness = 0.72
+metallic = 0.32
+
+[sub_resource type="BoxMesh" id="Body0"]
+size = Vector3(0.81, 0.96, 1.15)
+
+[sub_resource type="CylinderMesh" id="Accent0"]
+top_radius = 0.18
+bottom_radius = 0.23
+height = 0.46
+radial_segments = 6
+
+[sub_resource type="BoxMesh" id="Body1"]
+size = Vector3(0.76, 0.90, 1.08)
+
+[sub_resource type="BoxMesh" id="Body2"]
+size = Vector3(0.71, 0.84, 1.01)
+
+[node name="env_building_15" type="Node3D"]
+
+[node name="LOD0Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.48, 0)
+mesh = SubResource("Body0")
+material_override = SubResource("Mat")
+visibility_range_end = 18.0
+
+[node name="LOD0Accent" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.69, 0.60)
+rotation_degrees = Vector3(90, 0, 3)
+mesh = SubResource("Accent0")
+material_override = SubResource("Accent")
+visibility_range_end = 18.0
+
+[node name="LOD1Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.48, 0)
+mesh = SubResource("Body1")
+material_override = SubResource("Mat")
+visibility_range_begin = 16.0
+visibility_range_end = 36.0

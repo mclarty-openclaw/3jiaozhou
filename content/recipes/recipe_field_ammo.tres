@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"recipe_field_ammo"
+display_name = "轻型弹药"
+workbench_level = 1
+inputs = [{"item_id": &"mat_scrap", "count": 3}, {"item_id": &"mat_spring", "count": 1}]
+outputs = [{"item_id": &"ammo_light", "count": 12}]

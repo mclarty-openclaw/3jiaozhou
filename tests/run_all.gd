@@ -5,6 +5,8 @@ const TestContextScript = preload("res://tests/support/test_context.gd")
 const SUITES := [
 	"res://tests/unit/test_smoke.gd",
 	"res://tests/unit/test_content_registry.gd",
+	"res://tests/unit/test_tutorial_flow.gd",
+	"res://tests/unit/test_asset_resources.gd",
 	"res://tests/unit/test_player_intent.gd",
 	"res://tests/unit/test_isometric_camera.gd",
 	"res://tests/unit/test_player_visual.gd",
@@ -27,6 +29,7 @@ const SUITES := [
 	"res://tests/integration/test_scrapyard_paths.gd",
 	"res://tests/integration/test_inventory_presenter.gd",
 	"res://tests/integration/test_atomic_save.gd",
+	"res://tests/integration/test_first_sortie.gd",
 ]
 
 

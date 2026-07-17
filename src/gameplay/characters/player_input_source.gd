@@ -7,6 +7,15 @@ const IntentScript = preload("res://src/authority/player_intent.gd")
 @export_flags_3d_physics var ground_collision_mask := 2
 @export_flags_3d_physics var attack_collision_mask := 4
 
+var last_pointer_position := Vector2.ZERO
+var has_pointer_event := false
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouse:
+		last_pointer_position = event.position
+		has_pointer_event = true
+
 
 func build_intent(
 	move_input: Vector2,
@@ -21,7 +30,7 @@ func build_intent(
 func read_live_intent(camera: Camera3D) -> Variant:
 	if not enabled or camera == null:
 		return IntentScript.create(Vector2.ZERO, Vector3.ZERO)
-	var mouse_position := get_viewport().get_mouse_position()
+	var mouse_position := last_pointer_position if has_pointer_event else get_viewport().get_mouse_position()
 	var ray_origin := camera.project_ray_origin(mouse_position)
 	var ray_direction := camera.project_ray_normal(mouse_position)
 	var aim_position := project_to_ground(ray_origin, ray_direction, 0.0)

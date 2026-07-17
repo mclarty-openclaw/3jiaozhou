@@ -7,6 +7,7 @@ script = ExtResource("1")
 id = &"mat_scrap"
 display_name = "废金属"
 category = &"material"
+grid_size = Vector2i(1, 1)
+unit_weight = 0.30
 stack_limit = 20
 base_value = 12
-

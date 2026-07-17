@@ -8,7 +8,8 @@ id = &"weapon_pistol"
 display_name = "旧式手枪"
 ammo_type = &"ammo_light"
 damage = 24.0
+pellets = 1
 rounds_per_minute = 360.0
 magazine_size = 12
 effective_range = 18.0
-
+spread_degrees = 1.2

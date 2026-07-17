@@ -1,6 +1,8 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://src/ui/hud_presenter.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/ui/portrait_player.png" id="2_portrait"]
+[ext_resource type="Texture2D" path="res://assets/generated/approved/ui/ui_minimap_scrapyard.svg" id="3_minimap"]
 
 [sub_resource type="StyleBoxFlat" id="Panel"]
 bg_color = Color(0.025, 0.035, 0.034, 0.88)
@@ -65,6 +67,31 @@ layout_mode = 2
 text = "15:00\n寻找撤离点"
 horizontal_alignment = 2
 label_settings = SubResource("Text")
+
+[node name="PlayerPortrait" type="TextureRect" parent="SafeArea"]
+layout_mode = 0
+offset_top = 82.0
+offset_right = 76.0
+offset_bottom = 158.0
+mouse_filter = 2
+texture = ExtResource("2_portrait")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Minimap" type="TextureRect" parent="SafeArea"]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -188.0
+offset_top = 86.0
+offset_right = -4.0
+offset_bottom = 270.0
+grow_horizontal = 0
+mouse_filter = 2
+modulate = Color(1, 1, 1, 0.84)
+texture = ExtResource("3_minimap")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="BottomCenter" type="PanelContainer" parent="SafeArea"]
 layout_mode = 0

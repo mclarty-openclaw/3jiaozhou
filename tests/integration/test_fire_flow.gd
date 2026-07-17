@@ -94,6 +94,21 @@ func run(context) -> void:
 	context.assert_true(target.health_state.is_dead, "target presentation reflects shared death state")
 	context.assert_equal(target.collision_layer, 0, "dead target stops receiving hit scan collisions")
 	target.free()
+
+	var shotgun = runtime_script.new()
+	shotgun.configure({"magazine_size": 6, "rounds_per_minute": 75.0, "ammo": 1, "damage": 10.0, "pellets": 8})
+	var shotgun_authority = authority_script.new()
+	shotgun_authority.register_actor("shotgunner", shotgun)
+	var durable_target = target_script.new()
+	durable_target.health_state.configure(200.0, 0.0)
+	queried_target = durable_target
+	var shotgun_result: Dictionary = shotgun_authority.request_fire(
+		"shotgunner", 0.0, Vector3.FORWARD, 101, Callable(self, "_query_target")
+	)
+	context.assert_equal(durable_target.hit_count, 8, "shotgun resolves every authored pellet")
+	context.assert_approx(durable_target.health_state.health, 120.0, "shotgun applies per-pellet damage")
+	context.assert_equal(shotgun_result.events.size(), 9, "shotgun emits one fire event plus eight hit events")
+	durable_target.free()
 	enemy.free()
 	ground.free()
 	context.complete_suite()

@@ -6,6 +6,7 @@ const NoiseEventScript = preload("res://src/gameplay/ai/noise_event.gd")
 const HealthStateScript = preload("res://src/combat/health_state.gd")
 const WeaponRuntimeScript = preload("res://src/combat/weapon_runtime.gd")
 const LocalAuthorityScript = preload("res://src/authority/local_raid_authority.gd")
+const AnimationCatalogScript = preload("res://src/gameplay/animation/animation_catalog.gd")
 
 const PATROL := &"PATROL"
 const INVESTIGATE := &"INVESTIGATE"
@@ -23,6 +24,11 @@ signal combat_noise(source_position: Vector3)
 @export var sight_distance := 12.0
 @export var field_of_view_degrees := 100.0
 @export var perception_interval := 0.15
+@export var hearing_radius := 12.0
+@export var attack_mode: StringName = &"ranged"
+@export var melee_damage := 0.0
+@export var melee_range := 0.0
+@export var melee_cooldown := 1.0
 
 var state: StringName = PATROL
 var state_elapsed := 0.0
@@ -35,8 +41,12 @@ var weapon = WeaponRuntimeScript.new()
 var combat_authority = LocalAuthorityScript.new()
 var combat_actor_id := ""
 var raid_active := true
+var last_melee_time := -1000000.0
+var action_animation_remaining := 0.0
 
 @onready var navigation_agent: NavigationAgent3D = get_node_or_null("NavigationAgent3D")
+@onready var animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer")
+@onready var voice_sfx: AudioStreamPlayer3D = get_node_or_null("VoiceSFX")
 
 
 func _init() -> void:
@@ -59,7 +69,68 @@ func _init() -> void:
 
 func _ready() -> void:
 	add_to_group("enemy_ai")
+	if get_node_or_null("ApprovedPrototypeVisual") == null:
+		configure_prototype(prototype_id)
+	AnimationCatalogScript.configure(animation_player)
+	AnimationCatalogScript.play(animation_player, _idle_animation())
 	target_actor = get_tree().get_first_node_in_group("player_actor") as Node3D
+
+
+func configure_prototype(new_prototype_id: StringName) -> bool:
+	var definition_path := "res://content/enemies/%s.tres" % String(new_prototype_id)
+	if not ResourceLoader.exists(definition_path):
+		return false
+	var definition := load(definition_path)
+	if definition == null:
+		return false
+	var weapon_path := "res://content/weapons/%s.tres" % String(definition.weapon_id)
+	if not ResourceLoader.exists(weapon_path):
+		return false
+	var weapon_definition := load(weapon_path)
+	if weapon_definition == null:
+		return false
+	prototype_id = new_prototype_id
+	move_speed = float(definition.move_speed)
+	hearing_radius = float(definition.hearing_radius)
+	sight_distance = float(definition.sight_range)
+	attack_mode = definition.attack_mode
+	melee_damage = float(definition.melee_damage)
+	melee_range = float(definition.melee_range)
+	health_state.configure(float(definition.max_health), float(definition.armor))
+	weapon.configure({
+		"definition_id": definition.weapon_id,
+		"magazine_size": weapon_definition.magazine_size,
+		"rounds_per_minute": weapon_definition.rounds_per_minute,
+		"ammo": weapon_definition.magazine_size,
+		"damage": weapon_definition.damage,
+		"pellets": weapon_definition.pellets,
+		"effective_range": weapon_definition.effective_range,
+		"base_spread": weapon_definition.spread_degrees,
+		"spread_per_shot": 0.25,
+		"max_spread": weapon_definition.spread_degrees + 2.0,
+		"spread_recovery": 2.0,
+		"spread_recovery_delay": 0.3,
+	})
+	combat_authority.register_actor(combat_actor_id, weapon, int(weapon_definition.magazine_size) * 3)
+	_apply_prototype_visual()
+	return true
+
+
+func _apply_prototype_visual() -> void:
+	var model_path := "res://assets/generated/approved/models/character_model/%s.tscn" % String(prototype_id)
+	if not ResourceLoader.exists(model_path):
+		return
+	var existing := get_node_or_null("ApprovedPrototypeVisual")
+	if existing != null:
+		remove_child(existing)
+		existing.free()
+	for node_name: String in ["Body", "Head", "EarLeft", "EarRight", "Vest", "Weapon"]:
+		var legacy_visual := get_node_or_null(node_name) as Node3D
+		if legacy_visual != null:
+			legacy_visual.visible = false
+	var model := (load(model_path) as PackedScene).instantiate() as Node3D
+	model.name = "ApprovedPrototypeVisual"
+	add_child(model)
 
 
 func configure(new_search_duration: float, new_return_duration: float) -> void:
@@ -80,7 +151,9 @@ func investigate(position: Vector3) -> bool:
 
 
 func receive_noise(observer_position: Vector3, noise: RefCounted) -> bool:
-	if state == DEAD or not PerceptionSensorScript.can_hear(observer_position, noise):
+	if state == DEAD or noise == null:
+		return false
+	if observer_position.distance_to(noise.position) > hearing_radius or not PerceptionSensorScript.can_hear(observer_position, noise):
 		return false
 	return investigate(noise.position)
 
@@ -90,6 +163,8 @@ func acquire_target(position: Vector3) -> bool:
 		return false
 	last_known_position = position
 	has_last_known_position = true
+	if state != ENGAGE:
+		_play_voice("alert")
 	_set_state(ENGAGE)
 	return true
 
@@ -156,12 +231,24 @@ func die() -> void:
 	velocity = Vector3.ZERO
 	collision_layer = 0
 	combat_authority.set_actor_alive(combat_actor_id, false)
+	AnimationCatalogScript.play(animation_player, &"anim_hound_death" if prototype_id == &"enemy_hound" else &"anim_biped_death_b")
+	_play_voice("death")
+	if is_inside_tree():
+		get_tree().call_group("gameplay_vfx", "burst", &"vfx_death", global_position + Vector3.UP)
 	_set_state(DEAD)
 
 
 func receive_damage_result(_hit_event: Dictionary, damage_result: Dictionary) -> void:
 	if damage_result.get("killed", false):
 		die()
+	else:
+		action_animation_remaining = AnimationCatalogScript.play_action(
+			animation_player,
+			&"anim_hound_hit" if prototype_id == &"enemy_hound" else &"anim_biped_hit"
+		)
+		_play_voice("hurt")
+		if is_inside_tree():
+			get_tree().call_group("gameplay_vfx", "burst", &"vfx_hit_actor", global_position + Vector3.UP)
 
 
 func request_attack(now_seconds: float, direction: Vector3, hit_query: Callable) -> Dictionary:
@@ -169,6 +256,8 @@ func request_attack(now_seconds: float, direction: Vector3, hit_query: Callable)
 		return {"accepted": false, "reason": &"raid_inactive", "events": []}
 	if state != ENGAGE:
 		return {"accepted": false, "reason": &"not_engaged", "events": []}
+	if attack_mode != &"ranged":
+		return {"accepted": false, "reason": &"wrong_attack_mode", "events": []}
 	var result: Dictionary = combat_authority.request_fire(
 		combat_actor_id,
 		now_seconds,
@@ -177,8 +266,42 @@ func request_attack(now_seconds: float, direction: Vector3, hit_query: Callable)
 		hit_query
 	)
 	if not result.accepted and result.reason == &"empty":
-		combat_authority.request_reload(combat_actor_id)
+		var reload_result: Dictionary = combat_authority.request_reload(combat_actor_id)
+		if reload_result.accepted and int(reload_result.consumed) > 0:
+			action_animation_remaining = AnimationCatalogScript.play_action(
+				animation_player,
+				StringName("anim_biped_reload_%s" % String(weapon.definition_id).trim_prefix("weapon_"))
+			)
 	elif result.accepted:
+		action_animation_remaining = AnimationCatalogScript.play_action_if_unlocked(
+			animation_player,
+			StringName("anim_biped_fire_%s" % String(weapon.definition_id).trim_prefix("weapon_")),
+			action_animation_remaining
+		)
+		combat_noise.emit(global_position if is_inside_tree() else position)
+	return result
+
+
+func request_melee_attack(now_seconds: float, target: Object, distance: float) -> Dictionary:
+	if not raid_active:
+		return {"accepted": false, "reason": &"raid_inactive", "events": []}
+	if attack_mode != &"melee":
+		return {"accepted": false, "reason": &"wrong_attack_mode", "events": []}
+	if now_seconds - last_melee_time + 0.000001 < melee_cooldown:
+		return {"accepted": false, "reason": &"rate_limited", "events": []}
+	var result: Dictionary = combat_authority.request_melee(
+		combat_actor_id,
+		target,
+		melee_damage,
+		distance,
+		melee_range
+	)
+	if result.accepted:
+		last_melee_time = now_seconds
+		action_animation_remaining = AnimationCatalogScript.play_action(
+			animation_player,
+			&"anim_hound_bite" if prototype_id == &"enemy_hound" else &"anim_biped_interact"
+		)
 		combat_noise.emit(global_position if is_inside_tree() else position)
 	return result
 
@@ -188,6 +311,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector3.ZERO
 		return
 	weapon.advance(delta)
+	action_animation_remaining = AnimationCatalogScript.advance_action_lock(action_animation_remaining, delta)
 	advance_state(delta)
 	_update_runtime_perception(delta)
 	if state in [INVESTIGATE, ENGAGE, SEARCH, RETURN] and has_last_known_position:
@@ -202,8 +326,12 @@ func _physics_process(delta: float) -> void:
 			velocity = offset.normalized() * move_speed
 			move_and_slide()
 			rotation.y = atan2(velocity.x, velocity.z)
+			if action_animation_remaining <= 0.0:
+				AnimationCatalogScript.play(animation_player, &"anim_hound_run" if prototype_id == &"enemy_hound" else &"anim_biped_run")
 		else:
 			velocity = Vector3.ZERO
+			if action_animation_remaining <= 0.0:
+				AnimationCatalogScript.play(animation_player, _idle_animation())
 			arrive_at_destination()
 
 
@@ -227,17 +355,17 @@ func _update_runtime_perception(delta: float) -> void:
 	var clear_sight: bool = collider == target_actor
 	var visible := observe_target(global_position, -global_transform.basis.z, target_actor.global_position, clear_sight)
 	if visible:
-		var direction := (target_position - origin).normalized()
-		request_attack(
-			Time.get_ticks_msec() / 1000.0,
-			direction,
-			Callable(self, "_query_target_hit")
-		)
+		var now_seconds := Time.get_ticks_msec() / 1000.0
+		if attack_mode == &"melee":
+			request_melee_attack(now_seconds, target_actor, global_position.distance_to(target_actor.global_position))
+		else:
+			var direction := (target_position - origin).normalized()
+			request_attack(now_seconds, direction, Callable(self, "_query_target_hit"))
 
 
 func _query_target_hit(direction: Vector3) -> Dictionary:
 	var origin := global_position + Vector3.UP * 1.15
-	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * sight_distance, 1)
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * weapon.effective_range, 1)
 	query.exclude = [get_rid()]
 	return get_world_3d().direct_space_state.intersect_ray(query)
 
@@ -247,6 +375,20 @@ func set_raid_active(active: bool) -> void:
 	if not active:
 		velocity = Vector3.ZERO
 		combat_authority.set_actor_alive(combat_actor_id, false)
+
+
+func _idle_animation() -> StringName:
+	if prototype_id == &"enemy_hound":
+		return &"anim_hound_idle"
+	return &"anim_biped_idle_unarmed" if attack_mode == &"melee" else &"anim_biped_idle_longgun"
+
+
+func _play_voice(event_name: String) -> void:
+	var player := get_node_or_null("VoiceSFX") as AudioStreamPlayer3D
+	var path := "res://assets/generated/approved/audio/sfx/sfx_%s_%s.ogg" % [String(prototype_id), event_name]
+	if player != null and is_inside_tree() and ResourceLoader.exists(path):
+		player.stream = load(path)
+		player.play()
 
 
 func _set_state(next_state: StringName) -> void:

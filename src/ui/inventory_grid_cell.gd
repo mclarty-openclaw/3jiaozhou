@@ -13,18 +13,22 @@ func configure(position: Vector2i) -> void:
 	cell_position = position
 	custom_minimum_size = Vector2(76.0, 68.0)
 	text = ""
+	expand_icon = true
 	focus_mode = Control.FOCUS_ALL
 	tooltip_text = "格子 %d,%d" % [position.x + 1, position.y + 1]
 
 
-func set_item(new_instance_id: String, display_text: String) -> void:
+func set_item(new_instance_id: String, definition_id: String, display_text: String) -> void:
 	instance_id = new_instance_id
 	text = display_text
+	var icon_path := "res://assets/generated/approved/ui/icon_item_%s.svg" % definition_id
+	icon = load(icon_path) if ResourceLoader.exists(icon_path) else null
 
 
 func clear_item() -> void:
 	instance_id = ""
 	text = ""
+	icon = null
 
 
 func _gui_input(event: InputEvent) -> void:

@@ -5,6 +5,8 @@ var definition_id: StringName = &""
 var magazine_size := 1
 var rounds_per_minute := 60.0
 var damage := 0.0
+var pellets := 1
+var effective_range := 10.0
 var current_ammo := 0
 var base_spread := 0.0
 var spread_per_shot := 0.0
@@ -22,6 +24,8 @@ func configure(values: Dictionary) -> void:
 	magazine_size = maxi(1, int(values.get("magazine_size", 1)))
 	rounds_per_minute = maxf(1.0, float(values.get("rounds_per_minute", 60.0)))
 	damage = maxf(0.0, float(values.get("damage", 0.0)))
+	pellets = maxi(1, int(values.get("pellets", 1)))
+	effective_range = maxf(0.1, float(values.get("effective_range", 10.0)))
 	current_ammo = clampi(int(values.get("ammo", magazine_size)), 0, magazine_size)
 	base_spread = maxf(0.0, float(values.get("base_spread", 0.0)))
 	spread_per_shot = maxf(0.0, float(values.get("spread_per_shot", 0.0)))

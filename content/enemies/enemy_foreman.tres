@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/enemy_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"enemy_foreman"
+display_name = "场主"
+weapon_id = &"weapon_shotgun"
+max_health = 180.0
+armor = 45.0
+move_speed = 2.4
+hearing_radius = 18.0
+sight_range = 23.0
+attack_mode = &"ranged"
+melee_damage = 0.0
+melee_range = 0.00

@@ -7,6 +7,7 @@ const GROUPS := {
 	"weapons": "res://content/weapons",
 	"enemies": "res://content/enemies",
 	"loot_tables": "res://content/loot_tables",
+	"recipes": "res://content/recipes",
 }
 
 
@@ -21,12 +22,13 @@ func _init() -> void:
 		groups.weapons,
 		groups.enemies,
 		groups.loot_tables,
+		groups.recipes,
 		release_mode
 	)
 	registry.free()
 	if errors.is_empty():
-		print("CONTENT PASS: %d items, %d weapons, %d enemies, %d loot tables" % [
-			groups.items.size(), groups.weapons.size(), groups.enemies.size(), groups.loot_tables.size()
+		print("CONTENT PASS: %d items, %d weapons, %d enemies, %d loot tables, %d recipes" % [
+			groups.items.size(), groups.weapons.size(), groups.enemies.size(), groups.loot_tables.size(), groups.recipes.size()
 		])
 		quit(0)
 		return

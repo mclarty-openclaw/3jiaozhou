@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RecipeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/recipe_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"recipe_bandage"
+display_name = "绷带"
+workbench_level = 1
+inputs = [{"item_id": &"mat_cloth", "count": 2}, {"item_id": &"mat_tape", "count": 1}]
+outputs = [{"item_id": &"med_bandage", "count": 1}]

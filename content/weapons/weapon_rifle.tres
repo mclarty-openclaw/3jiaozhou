@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/weapon_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"weapon_rifle"
+display_name = "半自动步枪"
+ammo_type = &"ammo_rifle"
+damage = 34.0
+pellets = 1
+rounds_per_minute = 280.0
+magazine_size = 10
+effective_range = 26.0
+spread_degrees = 0.8

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "reviewer": "implementation_review",
+  "core_visuals": {
+    "portrait_player": "visually inspected for subject, composition, text and originality",
+    "portrait_enemy_rummager": "visually inspected for subject, composition, text and originality",
+    "portrait_enemy_gunner": "visually inspected for subject, composition, text and originality",
+    "portrait_enemy_guard": "visually inspected for subject, composition, text and originality",
+    "portrait_enemy_hound": "visually inspected for subject, composition, text and originality",
+    "portrait_enemy_foreman": "visually inspected for subject, composition, text and originality",
+    "img_keyart_base_dusk": "visually inspected for subject, composition, text and originality",
+    "img_keyart_scrapyard_raid": "visually inspected for subject, composition, text and originality",
+    "img_keyart_raid_result": "visually inspected for subject, composition, text and originality"
+  },
+  "procedural_assets": "validated by Godot import, budget validation, unique hashes and runtime scene checks",
+  "audio": "validated for duration, channels, sample rate, non-empty output and loop-safe generated endpoints",
+  "runtime_capture": "assets/generated/approved/review/scrapyard_runtime.png",
+  "first_sortie_report": "assets/generated/approved/review/first_sortie_10_runs.json",
+  "release_asset_count": 323
+}

@@ -77,12 +77,52 @@ func request_fire(
 			"shot_index": fire_result.shot_index,
 		}]
 	if hit_query.is_valid():
-		_resolve_hit(actor_id, weapon.damage, direction, hit_query, events)
+		for pellet_index: int in range(weapon.pellets):
+			var pellet_direction := FireSolutionScript.calculate_direction(
+				aim_direction,
+				float(fire_result.spread),
+				battle_seed,
+				int(fire_result.shot_index) * 31 + pellet_index
+			)
+			_resolve_hit(actor_id, weapon.damage, pellet_direction, hit_query, events)
 	return {
 		"accepted": true,
 		"reason": &"ok",
 		"events": events,
 	}
+
+
+func request_melee(
+	actor_id: String,
+	target: Object,
+	damage: float,
+	distance: float,
+	maximum_range: float
+) -> Dictionary:
+	if not actor_weapons.has(actor_id):
+		return _rejected(&"unknown_actor")
+	if not actor_alive.get(actor_id, false):
+		return _rejected(&"actor_dead")
+	if target == null or distance > maximum_range or distance < 0.0:
+		return _rejected(&"out_of_range")
+	var health_state: RefCounted = target.get("health_state")
+	if health_state == null:
+		return _rejected(&"invalid_target")
+	var damage_result: Dictionary = DamageServiceScript.apply_damage(health_state, damage, 0.0)
+	if not damage_result.accepted:
+		return _rejected(&"invalid_target")
+	var hit_event := {
+		"type": &"melee_hit",
+		"actor_id": actor_id,
+		"damage": damage,
+		"health_damage": damage_result.health_damage,
+		"killed": damage_result.killed,
+		"direction": Vector3.ZERO,
+		"position": target.global_position if target is Node3D and target.is_inside_tree() else Vector3.ZERO,
+	}
+	if target.has_method("receive_damage_result"):
+		target.receive_damage_result(hit_event, damage_result)
+	return {"accepted": true, "reason": &"ok", "events": [hit_event]}
 
 
 func _resolve_hit(

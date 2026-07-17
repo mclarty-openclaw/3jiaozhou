@@ -3,6 +3,7 @@ build/*
 !build/.gitkeep
 *.tmp
 *.log
+*.import
 __pycache__/
 *.py[cod]
 .DS_Store

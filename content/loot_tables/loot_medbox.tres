@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LootTableDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/loot_table_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"loot_medbox"
+min_rolls = 1
+max_rolls = 3
+entries = [{"item_id": &"med_bandage", "weight": 5.0, "min_count": 1, "max_count": 2}, {"item_id": &"med_smallkit", "weight": 2.0, "min_count": 1, "max_count": 1}, {"item_id": &"med_armor_patch", "weight": 2.0, "min_count": 1, "max_count": 1}, {"item_id": &"mat_chemical", "weight": 2.0, "min_count": 1, "max_count": 2}]

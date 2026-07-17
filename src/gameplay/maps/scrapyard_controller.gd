@@ -8,6 +8,28 @@ const SeedLayoutScript = preload("res://src/domain/map/scrapyard_seed_layout.gd"
 const DirectionIndicatorScript = preload("res://src/ui/audio_direction_indicator.gd")
 const GridInventoryScript = preload("res://src/domain/inventory/grid_inventory.gd")
 const ItemInstanceScript = preload("res://src/domain/inventory/item_instance.gd")
+const TutorialFlowScript = preload("res://src/gameplay/tutorial/tutorial_flow.gd")
+const APPROVED_DECORATION_PATHS := [
+	"res://assets/generated/approved/models/environment_module/env_cover_01.tscn",
+	"res://assets/generated/approved/models/environment_module/env_cover_02.tscn",
+	"res://assets/generated/approved/models/environment_module/env_cover_03.tscn",
+	"res://assets/generated/approved/models/environment_module/env_cover_04.tscn",
+	"res://assets/generated/approved/models/environment_module/env_cover_05.tscn",
+	"res://assets/generated/approved/models/environment_module/env_cover_06.tscn",
+	"res://assets/generated/approved/models/environment_module/env_cover_07.tscn",
+	"res://assets/generated/approved/models/environment_module/env_cover_08.tscn",
+	"res://assets/generated/approved/models/environment_module/env_cover_09.tscn",
+	"res://assets/generated/approved/models/environment_module/env_cover_10.tscn",
+	"res://assets/generated/approved/models/environment_module/env_cover_11.tscn",
+	"res://assets/generated/approved/models/environment_module/env_cover_12.tscn",
+]
+const ENEMY_PROTOTYPE_IDS := [
+	&"enemy_rummager",
+	&"enemy_gunner",
+	&"enemy_guard",
+	&"enemy_hound",
+	&"enemy_foreman",
+]
 
 @export var raid_seed := 230331
 
@@ -23,6 +45,8 @@ var backpack_inventory = GridInventoryScript.new()
 var raid_session: Node
 var checkpoint_elapsed := 0.0
 var resumed_elapsed := 0.0
+var tutorial = TutorialFlowScript.new()
+var tutorial_start_position := Vector3.ZERO
 
 @onready var fixed_geometry: Node3D = $FixedGeometry
 @onready var dynamic_actors: Node3D = $DynamicActors
@@ -34,10 +58,17 @@ var resumed_elapsed := 0.0
 @onready var hud = $HUD
 @onready var inventory_screen = $InventoryScreen
 @onready var raid_result_screen = $RaidResultScreen
+@onready var pickup_sfx: AudioStreamPlayer = $PickupSFX
+@onready var extraction_start_sfx: AudioStreamPlayer = $ExtractionStartSFX
+@onready var extraction_success_sfx: AudioStreamPlayer = $ExtractionSuccessSFX
+@onready var extraction_failure_sfx: AudioStreamPlayer = $ExtractionFailureSFX
+@onready var combat_music: AudioStreamPlayer = $CombatMusic
 
 
 func _ready() -> void:
 	raid_session = get_tree().get_first_node_in_group("app_state_machine")
+	if raid_session != null and raid_session.has_method("is_tutorial_complete"):
+		tutorial.restore_completed(raid_session.is_tutorial_complete())
 	_restore_or_create_snapshot()
 	_create_materials()
 	_build_paths()
@@ -52,9 +83,10 @@ func _ready() -> void:
 	raid_result_screen.return_requested.connect(_on_return_to_base_requested)
 	raid_result_screen.retry_requested.connect(_on_retry_settlement_requested)
 	extraction_west.configure(raid_state, 10.0)
-	extraction_tunnel.configure(raid_state, 6.0, &"quest_fuse")
+	extraction_tunnel.configure(raid_state, 6.0, &"mat_fuse")
 	backpack_inventory = _build_backpack_inventory(carried_items)
 	inventory_screen.configure(backpack_inventory, backpack_inventory)
+	tutorial_start_position = player.global_position
 	_update_status()
 
 
@@ -88,6 +120,9 @@ func _process(delta: float) -> void:
 		return
 	_handle_container_interaction(delta)
 	_handle_extraction(delta)
+	_update_combat_music()
+	if not tutorial.is_complete() and player.global_position.distance_to(tutorial_start_position) >= 2.0:
+		tutorial.record_event(&"movement_completed")
 	checkpoint_elapsed += delta
 	if checkpoint_elapsed >= 5.0:
 		checkpoint_elapsed = 0.0
@@ -134,6 +169,10 @@ func seeded_spawn_plan(seed: int = raid_seed) -> Dictionary:
 	}
 
 
+func enemy_prototype_id(index: int) -> StringName:
+	return ENEMY_PROTOTYPE_IDS[posmod(index, ENEMY_PROTOTYPE_IDS.size())]
+
+
 func _handle_container_interaction(delta: float) -> void:
 	var interacting := Input.is_action_pressed("interact")
 	if not interacting:
@@ -160,6 +199,9 @@ func _handle_container_interaction(delta: float) -> void:
 		if transfer.accepted:
 			active_container.take_all_items()
 			last_feedback = "获得 %d 组物资" % pending_items.size()
+			pickup_sfx.play()
+			get_tree().call_group("gameplay_vfx", "burst", &"vfx_pickup", active_container.global_position + Vector3.UP)
+			tutorial.record_event(&"loot_collected")
 		else:
 			last_feedback = _reason_text(transfer.reason)
 		active_container.close()
@@ -179,20 +221,28 @@ func _handle_extraction(delta: float) -> void:
 		active_zone = null
 		return
 	if not active_zone.active:
-		var has_fuse := _has_item(&"quest_fuse")
+		var has_fuse := _has_item(&"mat_fuse")
 		var begin: Dictionary = active_zone.begin(not player.health_state.is_dead, has_fuse)
 		if not begin.accepted:
 			last_feedback = _reason_text(begin.reason)
+			extraction_failure_sfx.play()
 			active_zone = null
 			return
+		extraction_start_sfx.play()
+		get_tree().call_group("gameplay_vfx", "burst", &"vfx_extract", active_zone.global_position + Vector3.UP * 0.2)
 	var result: Dictionary = active_zone.advance(delta, true)
 	if result.state == &"extracting":
 		last_feedback = "撤离中 %d%%" % roundi(float(result.progress) * 100.0)
 	elif result.state == &"complete":
 		last_feedback = "撤离成功，带出 %d 组物资" % carried_items.size()
+		extraction_success_sfx.play()
+		get_tree().call_group("gameplay_vfx", "burst", &"vfx_sparks", active_zone.global_position + Vector3.UP)
+		if tutorial.record_event(&"extraction_completed") and raid_session != null:
+			raid_session.complete_tutorial()
 		player.set_physics_process(false)
 	elif result.state == &"failed":
 		last_feedback = "撤离失败"
+		extraction_failure_sfx.play()
 
 
 func _nearest_container():
@@ -215,6 +265,15 @@ func _nearby_extraction_zone():
 	return null
 
 
+func _update_combat_music() -> void:
+	var engaged := false
+	for enemy in dynamic_actors.get_children():
+		if enemy.get("state") == &"ENGAGE":
+			engaged = true
+			break
+	combat_music.volume_db = move_toward(combat_music.volume_db, -20.0 if engaged else -80.0, 1.5)
+
+
 func _has_item(definition_id: StringName) -> bool:
 	for item: Dictionary in carried_items:
 		if item.get("definition_id", &"") == definition_id:
@@ -232,8 +291,8 @@ func _update_status() -> void:
 		"reserve": player.reserve_ammo,
 		"weight": _carried_weight(),
 		"time": floori(maxf(0.0, raid_state.duration - raid_state.elapsed)),
-		"objective": "撤往西门，或携保险丝进入排水隧道",
-		"prompt": last_feedback,
+		"objective": "1–4 切换武器 · 撤往西门，或携保险丝进入排水隧道",
+		"prompt": tutorial.current_prompt() if not tutorial.is_complete() else last_feedback,
 	})
 
 
@@ -406,10 +465,10 @@ func _create_materials() -> void:
 
 func _build_paths() -> void:
 	var paths := [
-		[Vector3(0, 0.12, -16), Vector3(0, 0.08, 34)],
-		[Vector3(-15, 0.13, 0), Vector3(30, 0.08, 0)],
-		[Vector3(15, 0.13, 9), Vector3(30, 0.08, 0)],
-		[Vector3(-15, 0.13, 10), Vector3(30, 0.08, 0)],
+		[Vector3(0, 0.12, -6), Vector3(5, 0.08, 38)],
+		[Vector3(-15, 0.13, 0), Vector3(30, 0.08, 5)],
+		[Vector3(15, 0.13, 9), Vector3(30, 0.08, 4)],
+		[Vector3(-15, 0.13, 10), Vector3(30, 0.08, 4)],
 	]
 	for index: int in range(paths.size()):
 		_add_visual_box(
@@ -432,6 +491,7 @@ func _build_points_of_interest() -> void:
 
 func _build_warehouse(center: Vector3) -> void:
 	var poi := _poi_root("Warehouse", center, "旧仓库")
+	_add_approved_landmark(poi, "landmark_warehouse")
 	_add_box(poi, "BackWall", Vector3(0, 2.1, -4), Vector3(12, 4.2, 0.45), materials.rust_dark)
 	_add_box(poi, "LeftWall", Vector3(-6, 2.1, 0), Vector3(0.45, 4.2, 8), materials.rust)
 	_add_box(poi, "RightWall", Vector3(6, 2.1, 0), Vector3(0.45, 4.2, 8), materials.rust)
@@ -442,6 +502,7 @@ func _build_warehouse(center: Vector3) -> void:
 
 func _build_clinic(center: Vector3) -> void:
 	var poi := _poi_root("Clinic", center, "废弃诊所")
+	_add_approved_landmark(poi, "landmark_clinic")
 	_add_box(poi, "Body", Vector3(0, 1.5, 0), Vector3(8, 3, 6), materials.cream)
 	_add_box(poi, "Entrance", Vector3(0, 1.1, 3.05), Vector3(2.4, 2.2, 0.35), materials.teal, false)
 	_add_box(poi, "Roof", Vector3(0, 3.2, 0), Vector3(8.5, 0.35, 6.5), materials.steel, false)
@@ -450,6 +511,7 @@ func _build_clinic(center: Vector3) -> void:
 
 func _build_garage(center: Vector3) -> void:
 	var poi := _poi_root("Garage", center, "拆车车库")
+	_add_approved_landmark(poi, "landmark_garage")
 	_add_box(poi, "Back", Vector3(0, 1.7, -3.5), Vector3(10, 3.4, 0.4), materials.charcoal)
 	_add_box(poi, "Left", Vector3(-5, 1.7, 0), Vector3(0.4, 3.4, 7), materials.rust)
 	_add_box(poi, "Right", Vector3(5, 1.7, 0), Vector3(0.4, 3.4, 7), materials.rust)
@@ -460,6 +522,7 @@ func _build_garage(center: Vector3) -> void:
 
 func _build_water_tower(center: Vector3) -> void:
 	var poi := _poi_root("WaterTower", center, "水塔")
+	_add_approved_landmark(poi, "landmark_watertower")
 	for x: float in [-1.7, 1.7]:
 		for z: float in [-1.7, 1.7]:
 			_add_box(poi, "Leg_%s_%s" % [x, z], Vector3(x, 2.0, z), Vector3(0.32, 4, 0.32), materials.steel)
@@ -479,6 +542,7 @@ func _build_water_tower(center: Vector3) -> void:
 
 func _build_checkpoint(center: Vector3) -> void:
 	var poi := _poi_root("Checkpoint", center, "检查站")
+	_add_approved_landmark(poi, "landmark_checkpoint")
 	_add_box(poi, "Cabin", Vector3(0, 1.3, 0), Vector3(4.4, 2.6, 4), materials.steel)
 	_add_box(poi, "Window", Vector3(0, 1.6, 2.05), Vector3(2.2, 0.75, 0.15), materials.teal, false)
 	_add_box(poi, "BarrierLeft", Vector3(-4.7, 0.65, 1.8), Vector3(5.2, 0.35, 0.4), materials.amber)
@@ -488,6 +552,7 @@ func _build_checkpoint(center: Vector3) -> void:
 
 func _build_scrap_pit(center: Vector3) -> void:
 	var poi := _poi_root("ScrapPit", center, "废铁坑")
+	_add_approved_landmark(poi, "landmark_scrappit")
 	for index: int in range(10):
 		var angle := TAU * index / 10.0
 		var radius := 3.5 + float(index % 3) * 0.45
@@ -513,20 +578,22 @@ func _build_seeded_decorations() -> void:
 		var height: float = decoration.height
 		var footprint: Array = decoration.size
 		var size := Vector3(float(footprint[0]), height, float(footprint[1]))
-		_add_box(
+		_add_approved_decoration(
 			fixed_geometry,
 			"Decor%02d" % int(decoration.slot_index),
-			Vector3(float(slot[0]), height * 0.5, float(slot[1])),
+			Vector3(float(slot[0]), 0.0, float(slot[1])),
 			size,
-			materials.rust_dark if int(decoration.variant) == 0 else materials.steel
+			APPROVED_DECORATION_PATHS[int(decoration.slot_index) % APPROVED_DECORATION_PATHS.size()],
+			int(decoration.variant) * PI * 0.5
 		)
 
 
 func _spawn_containers() -> void:
 	var markers: Array = seeded_spawn_plan().container_markers
-	var table := load("res://content/loot_tables/loot_tools.tres")
+	var table_ids := ["loot_tools", "loot_medbox", "loot_locker", "loot_crate", "loot_elite"]
 	for index: int in range(markers.size()):
 		var marker: Array = markers[index]
+		var table := load("res://content/loot_tables/%s.tres" % table_ids[index % table_ids.size()])
 		var container = ContainerScene.instantiate()
 		container.name = "Container%02d" % index
 		container.position = Vector3(float(marker[0]), 0.1, float(marker[1]))
@@ -542,6 +609,7 @@ func _spawn_enemies() -> void:
 		enemy.name = "Enemy%02d" % index
 		enemy.position = Vector3(float(marker[0]), 0.1, float(marker[1]))
 		enemy.rotation.y = index * 0.7
+		enemy.configure_prototype(enemy_prototype_id(index))
 		enemy.combat_noise.connect(_on_enemy_combat_noise)
 		dynamic_actors.add_child(enemy)
 
@@ -616,6 +684,46 @@ func _add_visual_box(
 	mesh_instance.material_override = material
 	parent.add_child(mesh_instance)
 	return mesh_instance
+
+
+func _add_approved_decoration(
+	parent: Node3D,
+	node_name: String,
+	position: Vector3,
+	size: Vector3,
+	resource_path: String,
+	rotation_y: float
+) -> Node3D:
+	var body := StaticBody3D.new()
+	body.name = node_name
+	body.position = position
+	body.rotation.y = rotation_y
+	body.collision_layer = 1
+	var packed := load(resource_path) as PackedScene
+	if packed != null:
+		var visual := packed.instantiate() as Node3D
+		visual.name = "ApprovedVisual"
+		visual.scale = Vector3(size.x / 1.4, size.y / 1.4, size.z)
+		body.add_child(visual)
+	var collision := CollisionShape3D.new()
+	collision.position.y = size.y * 0.5
+	var shape := BoxShape3D.new()
+	shape.size = size
+	collision.shape = shape
+	body.add_child(collision)
+	parent.add_child(body)
+	return body
+
+
+func _add_approved_landmark(parent: Node3D, asset_id: String) -> void:
+	var path := "res://assets/generated/approved/models/environment_module/%s.tscn" % asset_id
+	var packed := load(path) as PackedScene
+	if packed == null:
+		return
+	var visual := packed.instantiate() as Node3D
+	visual.name = "ApprovedLandmark"
+	visual.scale = Vector3(2.2, 2.2, 2.2)
+	parent.add_child(visual)
 
 
 func _material(color: Color, roughness: float, metallic := 0.0) -> StandardMaterial3D:

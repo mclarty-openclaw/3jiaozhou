@@ -1,0 +1,44 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/vfx/gameplay_vfx.gd" id="1_script"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_bleed.tres" id="2_bleed"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_death.tres" id="3_death"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_dust.tres" id="4_dust"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_extract.tres" id="5_extract"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_heal.tres" id="6_heal"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_hit_actor.tres" id="7_hit_actor"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_hit_armor.tres" id="8_hit_armor"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_hit_concrete.tres" id="9_hit_concrete"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_hit_dirt.tres" id="10_hit_dirt"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_hit_metal.tres" id="11_hit_metal"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_muzzle_pistol.tres" id="12_muzzle_pistol"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_muzzle_rifle.tres" id="13_muzzle_rifle"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_muzzle_shotgun.tres" id="14_muzzle_shotgun"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_muzzle_smg.tres" id="15_muzzle_smg"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_pickup.tres" id="16_pickup"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_search.tres" id="17_search"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_sparks.tres" id="18_sparks"]
+[ext_resource type="ParticleProcessMaterial" path="res://assets/generated/approved/vfx/vfx_steam.tres" id="19_steam"]
+
+[node name="GameplayVfx" type="Node3D"]
+script = ExtResource("1_script")
+effects = {
+&"vfx_bleed": ExtResource("2_bleed"),
+&"vfx_death": ExtResource("3_death"),
+&"vfx_dust": ExtResource("4_dust"),
+&"vfx_extract": ExtResource("5_extract"),
+&"vfx_heal": ExtResource("6_heal"),
+&"vfx_hit_actor": ExtResource("7_hit_actor"),
+&"vfx_hit_armor": ExtResource("8_hit_armor"),
+&"vfx_hit_concrete": ExtResource("9_hit_concrete"),
+&"vfx_hit_dirt": ExtResource("10_hit_dirt"),
+&"vfx_hit_metal": ExtResource("11_hit_metal"),
+&"vfx_muzzle_pistol": ExtResource("12_muzzle_pistol"),
+&"vfx_muzzle_rifle": ExtResource("13_muzzle_rifle"),
+&"vfx_muzzle_shotgun": ExtResource("14_muzzle_shotgun"),
+&"vfx_muzzle_smg": ExtResource("15_muzzle_smg"),
+&"vfx_pickup": ExtResource("16_pickup"),
+&"vfx_search": ExtResource("17_search"),
+&"vfx_sparks": ExtResource("18_sparks"),
+&"vfx_steam": ExtResource("19_steam")
+}

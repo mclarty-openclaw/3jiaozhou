@@ -14,6 +14,15 @@ func run(context) -> void:
 	context.assert_true(player.has_node("Visual/ArmorVest"), "player has a scavenger armor silhouette")
 	context.assert_true(player.has_node("Visual/Backpack"), "player has extraction gear")
 	context.assert_true(player.has_node("WeaponMount/WeaponPistol"), "player carries a modeled pistol")
+	context.assert_true(player.has_node("ApprovedCharacterLOD"), "player scene uses the approved character model as its far LOD")
+	for weapon_id: String in ["Pistol", "SMG", "Shotgun", "Rifle"]:
+		context.assert_true(player.has_node("WeaponMount/Approved%s" % weapon_id), "player includes approved %s world model" % weapon_id)
+	context.assert_true(player.has_node("AnimationPlayer"), "player has runtime animation playback")
+	context.assert_true(player.has_method("equip_weapon"), "player can equip every release weapon")
+	if player.has_method("equip_weapon"):
+		for weapon_id: StringName in [&"weapon_pistol", &"weapon_smg", &"weapon_shotgun", &"weapon_rifle"]:
+			context.assert_true(player.equip_weapon(weapon_id), "player can equip %s" % weapon_id)
+			context.assert_equal(player.weapon.definition_id, weapon_id, "equipped weapon uses release definition")
 	context.assert_true(player.has_node("WeaponMount/MuzzleFlash"), "player weapon has muzzle feedback")
 	context.assert_true(player.has_node("ClickMarker"), "click movement has destination feedback")
 	context.assert_true(player.get_node_or_null("Body") == null, "placeholder capsule body is removed")

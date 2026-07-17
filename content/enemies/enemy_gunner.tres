@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EnemyDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/enemy_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"enemy_gunner"
+display_name = "游荡枪手"
+weapon_id = &"weapon_smg"
+max_health = 58.0
+armor = 5.0
+move_speed = 3.0
+hearing_radius = 15.0
+sight_range = 20.0
+attack_mode = &"ranged"
+melee_damage = 0.0
+melee_range = 0.00

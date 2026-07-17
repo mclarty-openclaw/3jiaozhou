@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"weapon_smg"
+display_name = "短管冲锋枪"
+category = &"weapon"
+grid_size = Vector2i(2, 1)
+unit_weight = 2.20
+stack_limit = 1
+base_value = 320

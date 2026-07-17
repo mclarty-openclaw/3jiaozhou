@@ -64,6 +64,10 @@ func run(context) -> void:
 		context.assert_true(repository.save_profile(session_profile).accepted, "session profile fixture saves")
 		var session = state_script.new()
 		session.configure_storage(repository, session_profile)
+		context.assert_false(session.is_tutorial_complete(), "new profile starts with contextual tutorial")
+		context.assert_true(session.complete_tutorial().accepted, "tutorial completion saves through the profile repository")
+		context.assert_true(session.is_tutorial_complete(), "session exposes saved tutorial completion")
+		context.assert_equal(repository.load_profile().data.tasks.tutorial, 1, "tutorial completion persists across sessions")
 		var created: Dictionary = session.get_or_create_raid_snapshot(230331)
 		context.assert_true(created.accepted, "new raid creates recoverable snapshot")
 		var risk_item := {"instance_id": "resume-risk", "definition_id": &"valuable_watch", "stack_count": 1, "grid_position": [5, 3]}

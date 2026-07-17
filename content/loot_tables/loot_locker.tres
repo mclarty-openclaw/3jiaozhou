@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LootTableDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/loot_table_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"loot_locker"
+min_rolls = 2
+max_rolls = 4
+entries = [{"item_id": &"ammo_light", "weight": 5.0, "min_count": 8, "max_count": 20}, {"item_id": &"ammo_shell", "weight": 3.0, "min_count": 3, "max_count": 8}, {"item_id": &"ammo_rifle", "weight": 3.0, "min_count": 5, "max_count": 12}, {"item_id": &"valuable_badge", "weight": 1.0, "min_count": 1, "max_count": 1}]

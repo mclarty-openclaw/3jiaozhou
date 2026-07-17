@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/weapon_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"weapon_smg"
+display_name = "短管冲锋枪"
+ammo_type = &"ammo_light"
+damage = 13.0
+pellets = 1
+rounds_per_minute = 720.0
+magazine_size = 24
+effective_range = 15.0
+spread_degrees = 2.1

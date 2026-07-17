@@ -36,6 +36,26 @@ func configure_storage(configured_repository: RefCounted, configured_profile: Di
 	storage_warning = ""
 
 
+func is_tutorial_complete() -> bool:
+	return int(profile.get("tasks", {}).get("tutorial", 0)) > 0
+
+
+func complete_tutorial() -> Dictionary:
+	if repository == null or profile.is_empty():
+		return {"accepted": false, "reason": &"storage_unavailable"}
+	if is_tutorial_complete():
+		return {"accepted": true, "applied": false, "reason": &"already_complete"}
+	var candidate: Dictionary = profile.duplicate(true)
+	var tasks: Dictionary = candidate.get("tasks", {}).duplicate(true)
+	tasks["tutorial"] = 1
+	candidate["tasks"] = tasks
+	var saved: Dictionary = repository.save_profile(candidate)
+	if not saved.accepted:
+		return {"accepted": false, "reason": &"profile_save_failed"}
+	profile = candidate
+	return {"accepted": true, "applied": true, "reason": &"ok"}
+
+
 func load_pending_raid() -> Dictionary:
 	if repository == null:
 		return {"accepted": false, "reason": &"storage_unavailable", "data": {}}

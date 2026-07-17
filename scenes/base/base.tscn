@@ -1,8 +1,14 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://src/gameplay/base/stash_station.gd" id="1_stash"]
 [ext_resource type="Script" path="res://src/gameplay/base/workbench_station.gd" id="2_bench"]
 [ext_resource type="Script" path="res://src/gameplay/base/supply_station.gd" id="3_supply"]
+[ext_resource type="AudioStream" path="res://assets/generated/approved/audio/music/bgm_base_loop.ogg" id="4_music"]
+[ext_resource type="AudioStream" path="res://assets/generated/approved/audio/ambience/amb_base_generator.ogg" id="5_amb"]
+[ext_resource type="PackedScene" path="res://assets/generated/approved/models/environment_module/base_stash_01.tscn" id="6_stash_model"]
+[ext_resource type="PackedScene" path="res://assets/generated/approved/models/environment_module/base_workbench_01.tscn" id="7_workbench_model"]
+[ext_resource type="PackedScene" path="res://assets/generated/approved/models/environment_module/base_supply_01.tscn" id="8_supply_model"]
+[ext_resource type="PackedScene" path="res://assets/generated/approved/models/environment_module/base_deploy_terminal.tscn" id="9_deploy_model"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_floor"]
 albedo_color = Color(0.17, 0.2, 0.19, 1)
@@ -43,6 +49,18 @@ size = Vector3(18, 0.2, 12)
 
 [node name="Base" type="Node3D"]
 
+[node name="BaseMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_music")
+volume_db = -19.0
+autoplay = true
+bus = &"Music"
+
+[node name="GeneratorAmbience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_amb")
+volume_db = -23.0
+autoplay = true
+bus = &"Ambience"
+
 [node name="Floor" type="StaticBody3D" parent="."]
 collision_layer = 3
 
@@ -58,40 +76,59 @@ position = Vector3(-5, 0, -2.5)
 script = ExtResource("1_stash")
 
 [node name="Body" type="MeshInstance3D" parent="StashStation"]
+visible = false
 position = Vector3(0, 0.65, 0)
 mesh = SubResource("Mesh_station")
 material_override = SubResource("Mat_steel")
 
 [node name="Top" type="MeshInstance3D" parent="StashStation"]
+visible = false
 position = Vector3(0, 1.4, 0)
 mesh = SubResource("Mesh_top")
 material_override = SubResource("Mat_teal")
+
+[node name="ApprovedVisual" parent="StashStation" instance=ExtResource("6_stash_model")]
+scale = Vector3(1.3, 1.3, 1.3)
 
 [node name="WorkbenchStation" type="Node3D" parent="."]
 position = Vector3(0, 0, -2.5)
 script = ExtResource("2_bench")
 
 [node name="Body" type="MeshInstance3D" parent="WorkbenchStation"]
+visible = false
 position = Vector3(0, 0.65, 0)
 mesh = SubResource("Mesh_station")
 material_override = SubResource("Mat_rust")
 
 [node name="Top" type="MeshInstance3D" parent="WorkbenchStation"]
+visible = false
 position = Vector3(0, 1.4, 0)
 mesh = SubResource("Mesh_top")
 material_override = SubResource("Mat_steel")
+
+[node name="ApprovedVisual" parent="WorkbenchStation" instance=ExtResource("7_workbench_model")]
+scale = Vector3(1.3, 1.3, 1.3)
 
 [node name="SupplyStation" type="Node3D" parent="."]
 position = Vector3(5, 0, -2.5)
 script = ExtResource("3_supply")
 
 [node name="Tank" type="MeshInstance3D" parent="SupplyStation"]
+visible = false
 position = Vector3(0, 0.9, 0)
 mesh = SubResource("Mesh_tank")
 material_override = SubResource("Mat_teal")
 
+[node name="ApprovedVisual" parent="SupplyStation" instance=ExtResource("8_supply_model")]
+scale = Vector3(1.3, 1.3, 1.3)
+
 [node name="RaidConsole" type="MeshInstance3D" parent="."]
+visible = false
 position = Vector3(0, 0.9, 3.5)
 scale = Vector3(1.2, 1.4, 0.8)
 mesh = SubResource("Mesh_station")
 material_override = SubResource("Mat_steel")
+
+[node name="ApprovedDeployTerminal" parent="." instance=ExtResource("9_deploy_model")]
+position = Vector3(0, 0, 3.5)
+scale = Vector3(1.3, 1.3, 1.3)

@@ -38,6 +38,7 @@ func configure(
 	rolled_items.clear()
 	roll_count = 0
 	contents_taken = false
+	_apply_approved_visual()
 
 
 func begin_search(distance: float, sprinting: bool, actor_dead: bool) -> Dictionary:
@@ -99,3 +100,34 @@ func _open_existing() -> Dictionary:
 	var items := contents()
 	opened.emit(items)
 	return {"state": &"open", "progress": 1.0, "items": items}
+
+
+func _apply_approved_visual() -> void:
+	if loot_table == null:
+		return
+	var suffix_by_table := {
+		&"loot_tools": "toolbox",
+		&"loot_medbox": "medbox",
+		&"loot_locker": "locker",
+		&"loot_crate": "crate",
+		&"loot_elite": "elite",
+	}
+	var table_id: StringName = loot_table.id
+	if not suffix_by_table.has(table_id):
+		return
+	var existing := get_node_or_null("ApprovedVisual")
+	if existing != null:
+		remove_child(existing)
+		existing.free()
+	for node_name: String in ["Body", "Lid", "Latch"]:
+		var legacy := get_node_or_null(node_name) as Node3D
+		if legacy != null:
+			legacy.visible = false
+	var path := "res://assets/generated/approved/models/environment_module/container_%s.tscn" % suffix_by_table[table_id]
+	var packed := load(path) as PackedScene
+	if packed == null:
+		return
+	var visual := packed.instantiate() as Node3D
+	visual.name = "ApprovedVisual"
+	visual.scale = Vector3(0.75, 0.75, 0.75)
+	add_child(visual)

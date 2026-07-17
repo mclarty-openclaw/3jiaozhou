@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LootTableDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/loot_table_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"loot_elite"
+min_rolls = 3
+max_rolls = 5
+entries = [{"item_id": &"med_largekit", "weight": 2.0, "min_count": 1, "max_count": 1}, {"item_id": &"valuable_watch", "weight": 2.0, "min_count": 1, "max_count": 1}, {"item_id": &"valuable_radio", "weight": 2.0, "min_count": 1, "max_count": 1}, {"item_id": &"quest_foreman_badge", "weight": 1.0, "min_count": 1, "max_count": 1}]

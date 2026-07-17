@@ -9,6 +9,15 @@ func run(context) -> void:
 		return
 
 	var registry = registry_script.new()
+	context.assert_equal(
+		ProjectSettings.get_setting("autoload/ContentRegistry", ""),
+		"*res://src/content/content_registry.gd",
+		"content registry is wired as a startup autoload"
+	)
+	context.assert_true(
+		registry.has_method("validate_project_content"),
+		"content registry exposes startup directory validation"
+	)
 	var valid_item = _item("mat_scrap", 20)
 	var valid_weapon = _weapon("weapon_pistol", "ammo_light")
 	var valid_enemy = _enemy("enemy_rummager", "weapon_pistol")
@@ -45,6 +54,14 @@ func run(context) -> void:
 
 	var release_errors: Array[String] = registry.validate_all([], [], [], [], true)
 	context.assert_true(release_errors.size() >= 4, "release validation requires every content category")
+	if registry.has_method("validate_project_content"):
+		context.assert_equal(
+			registry.validate_project_content(true),
+			[],
+			"checked-in project content passes startup release validation"
+		)
+	if registry is Node:
+		registry.free()
 	context.complete_suite()
 
 

@@ -8,6 +8,10 @@ config_version=5
 config/name="荒原小队"
 run/main_scene="res://scenes/bootstrap/bootstrap.tscn"
 
+[autoload]
+
+ContentRegistry="*res://src/content/content_registry.gd"
+
 [display]
 
 window/size/viewport_width=1280
@@ -35,4 +39,3 @@ pause={"deadzone": 0.2, "events": [Object(InputEventKey,"physical_keycode":41943
 renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="mobile"
 textures/default_filters/use_nearest_mipmap_filter=false
-

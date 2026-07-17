@@ -1,5 +1,33 @@
 class_name ContentRegistryService
-extends RefCounted
+extends Node
+
+const CONTENT_GROUPS := {
+	"items": "res://content/items",
+	"weapons": "res://content/weapons",
+	"enemies": "res://content/enemies",
+	"loot_tables": "res://content/loot_tables",
+}
+
+var startup_errors: Array[String] = []
+
+
+func _ready() -> void:
+	startup_errors = validate_project_content(not OS.has_feature("editor"))
+	for error: String in startup_errors:
+		push_error("Content validation: %s" % error)
+
+
+func validate_project_content(release_mode: bool) -> Array[String]:
+	var groups: Dictionary = {}
+	for group_name: String in CONTENT_GROUPS:
+		groups[group_name] = _load_resources(CONTENT_GROUPS[group_name])
+	return validate_all(
+		groups.items,
+		groups.weapons,
+		groups.enemies,
+		groups.loot_tables,
+		release_mode
+	)
 
 
 func validate_all(
@@ -73,3 +101,16 @@ func _validate_id(definition: Resource, kind: String, seen_ids: Dictionary, erro
 		return
 	seen_ids[content_id] = true
 
+
+func _load_resources(directory_path: String) -> Array:
+	var resources: Array = []
+	var directory := DirAccess.open(directory_path)
+	if directory == null:
+		return resources
+	for filename: String in directory.get_files():
+		if filename.get_extension() != "tres":
+			continue
+		var resource := load(directory_path.path_join(filename))
+		if resource != null:
+			resources.append(resource)
+	return resources

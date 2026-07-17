@@ -15,13 +15,15 @@ func _init() -> void:
 	for group_name: String in GROUPS:
 		groups[group_name] = _load_resources(GROUPS[group_name])
 	var release_mode := "--release" in OS.get_cmdline_user_args()
-	var errors: Array[String] = RegistryScript.new().validate_all(
+	var registry := RegistryScript.new()
+	var errors: Array[String] = registry.validate_all(
 		groups.items,
 		groups.weapons,
 		groups.enemies,
 		groups.loot_tables,
 		release_mode
 	)
+	registry.free()
 	if errors.is_empty():
 		print("CONTENT PASS: %d items, %d weapons, %d enemies, %d loot tables" % [
 			groups.items.size(), groups.weapons.size(), groups.enemies.size(), groups.loot_tables.size()
@@ -45,4 +47,3 @@ func _load_resources(directory_path: String) -> Array:
 		if resource != null:
 			resources.append(resource)
 	return resources
-

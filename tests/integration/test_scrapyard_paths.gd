@@ -41,6 +41,7 @@ func run(context) -> void:
 		context.assert_true(instance.get_node_or_null("PlayerSpawn") != null, "scrapyard scene exposes player spawn")
 		context.assert_true(instance.get_node_or_null("ExtractionWest") != null, "scrapyard scene exposes west extraction")
 		context.assert_true(instance.get_node_or_null("ExtractionTunnel") != null, "scrapyard scene exposes tunnel extraction")
+		context.assert_true(instance.get_node_or_null("RemasterEnvironment") != null, "scrapyard uses the concept-art presentation layer")
 		var navigation_region := instance.get_node_or_null("NavigationRegion3D") as NavigationRegion3D
 		context.assert_true(navigation_region != null, "scrapyard scene includes runtime navigation region")
 		var generated_navigation: NavigationMesh = seed_layout.build_navigation_mesh(layout, 0)

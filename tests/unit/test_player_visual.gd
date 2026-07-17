@@ -18,6 +18,8 @@ func run(context) -> void:
 	for weapon_id: String in ["Pistol", "SMG", "Shotgun", "Rifle"]:
 		context.assert_true(player.has_node("WeaponMount/Approved%s" % weapon_id), "player includes approved %s world model" % weapon_id)
 	context.assert_true(player.has_node("AnimationPlayer"), "player has runtime animation playback")
+	context.assert_true(player.has_node("RemasterSprite"), "player renders the approved high-detail remaster sprite")
+	context.assert_true(player.has_method("remaster_texture_for_weapon"), "player switches remaster art with equipped weapon")
 	context.assert_true(player.has_method("equip_weapon"), "player can equip every release weapon")
 	if player.has_method("equip_weapon"):
 		for weapon_id: StringName in [&"weapon_pistol", &"weapon_smg", &"weapon_shotgun", &"weapon_rifle"]:

@@ -14,6 +14,8 @@ func run(context) -> void:
 	var enemy = enemy_scene.instantiate()
 	context.assert_true(enemy.get_node_or_null("NavigationAgent3D") != null, "enemy base includes navigation agent")
 	context.assert_true(enemy.health_state != null, "enemy exposes shared health state")
+	context.assert_true(enemy.has_node("RemasterSprite"), "enemy renders a high-detail prototype-specific sprite")
+	context.assert_true(enemy.has_method("remaster_texture_for_prototype"), "enemy selects remaster art from its prototype")
 	context.assert_true(enemy.has_method("configure_prototype"), "enemy supports release content prototypes")
 	if enemy.has_method("configure_prototype"):
 		context.assert_true(enemy.configure_prototype(&"enemy_foreman"), "enemy loads a checked-in prototype definition")

@@ -1,7 +1,7 @@
 {
 	"average_ammo_consumed": 3.2,
 	"average_backpack_value": 279.6,
-	"average_distance_travelled": 49.371,
+	"average_distance_travelled": 48.866,
 	"completed_runs": 10,
 	"death_reasons": {
 		"combat": 1
@@ -19,7 +19,7 @@
 			"death_reason": "",
 			"distance_travelled": 47.16,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 434,
+			"input_action_frames": 435,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
@@ -65,7 +65,7 @@
 			"death_reason": "",
 			"distance_travelled": 61.64,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 474,
+			"input_action_frames": 475,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
@@ -88,13 +88,13 @@
 			"death_reason": "",
 			"distance_travelled": 47.84,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 434,
+			"input_action_frames": 435,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
 			],
 			"outcome": "SUCCESS",
-			"player_damage_taken": 74.0,
+			"player_damage_taken": 61.0,
 			"run": 4,
 			"seed": 230334,
 			"shots_fired": 4,
@@ -134,7 +134,7 @@
 			"death_reason": "",
 			"distance_travelled": 47.16,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 428,
+			"input_action_frames": 427,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
@@ -178,9 +178,9 @@
 			"combat_hits": 1,
 			"completed": true,
 			"death_reason": "",
-			"distance_travelled": 68.69,
+			"distance_travelled": 63.97,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 439,
+			"input_action_frames": 425,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
@@ -203,7 +203,7 @@
 			"death_reason": "",
 			"distance_travelled": 47.5,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 435,
+			"input_action_frames": 436,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
@@ -224,7 +224,7 @@
 			"combat_hits": 1,
 			"completed": true,
 			"death_reason": "combat",
-			"distance_travelled": 30.96,
+			"distance_travelled": 30.63,
 			"enemies_active_during_combat": true,
 			"input_action_frames": 182,
 			"movement_modes": [

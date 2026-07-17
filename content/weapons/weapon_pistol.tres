@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="WeaponDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/content/weapon_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"weapon_pistol"
+display_name = "旧式手枪"
+ammo_type = &"ammo_light"
+damage = 24.0
+rounds_per_minute = 360.0
+magazine_size = 12
+effective_range = 18.0
+

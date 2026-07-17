@@ -4,7 +4,9 @@ const TestContextScript = preload("res://tests/support/test_context.gd")
 
 const SUITES := [
 	"res://tests/unit/test_smoke.gd",
+	"res://tests/unit/test_content_registry.gd",
 ]
+
 
 
 func _init() -> void:
@@ -18,6 +20,9 @@ func _init() -> void:
 		var suite_script := load(suite_path)
 		if suite_script == null:
 			context.failures.append("cannot load suite: %s" % suite_path)
+			continue
+		if not suite_script.can_instantiate():
+			context.failures.append("suite cannot instantiate: %s" % suite_path)
 			continue
 		var suite = suite_script.new()
 		if not suite.has_method("run"):

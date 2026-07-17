@@ -1,5 +1,7 @@
 extends RefCounted
 
+var queried_target: Object
+
 
 func run(context) -> void:
 	var brain_script := load("res://src/gameplay/ai/enemy_brain.gd")
@@ -11,6 +13,12 @@ func run(context) -> void:
 		return
 	var enemy = enemy_scene.instantiate()
 	context.assert_true(enemy.get_node_or_null("NavigationAgent3D") != null, "enemy base includes navigation agent")
+	context.assert_true(enemy.health_state != null, "enemy exposes shared health state")
+	var damage_service := load("res://src/combat/damage_service.gd")
+	var lethal: Dictionary = damage_service.apply_damage(enemy.health_state, 999.0, 0.0)
+	enemy.receive_damage_result({"damage": 999.0, "actor_id": "player"}, lethal)
+	context.assert_equal(enemy.state, &"DEAD", "authoritative lethal hit drives enemy death state")
+	context.assert_equal(enemy.collision_layer, 0, "dead enemy leaves hit scan collision layer")
 	enemy.free()
 
 	var brain = brain_script.new()
@@ -34,6 +42,18 @@ func run(context) -> void:
 	context.assert_equal(brain.state, &"RETURN", "search timeout returns toward patrol")
 	brain.advance_state(1.0)
 	context.assert_equal(brain.state, &"PATROL", "return completes back at patrol")
+	var target_script := load("res://src/gameplay/characters/target_dummy.gd")
+	var target = target_script.new()
+	queried_target = target
+	brain.acquire_target(Vector3.FORWARD)
+	var attack: Dictionary = brain.request_attack(0.0, Vector3.FORWARD, Callable(self, "_query_target"))
+	context.assert_true(attack.accepted, "engaged enemy fires through local authority")
+	context.assert_approx(target.health_state.health, 52.0, "enemy authoritative shot damages player target")
+	brain.set_raid_active(false)
+	var stopped_attack: Dictionary = brain.request_attack(1.0, Vector3.FORWARD, Callable(self, "_query_target"))
+	context.assert_false(stopped_attack.accepted, "terminal raid stops enemy attacks")
+	context.assert_equal(stopped_attack.reason, &"raid_inactive", "stopped enemy attack has stable reason")
+	target.free()
 
 	brain.die()
 	context.assert_equal(brain.state, &"DEAD", "death enters terminal state")
@@ -43,3 +63,7 @@ func run(context) -> void:
 	context.assert_equal(brain.state, &"DEAD", "dead state cannot transition")
 	brain.free()
 	context.complete_suite()
+
+
+func _query_target(_direction: Vector3) -> Dictionary:
+	return {"collider": queried_target, "position": Vector3.FORWARD}

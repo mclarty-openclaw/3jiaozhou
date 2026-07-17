@@ -3,6 +3,9 @@ extends CharacterBody3D
 
 const PerceptionSensorScript = preload("res://src/gameplay/ai/perception_sensor.gd")
 const NoiseEventScript = preload("res://src/gameplay/ai/noise_event.gd")
+const HealthStateScript = preload("res://src/combat/health_state.gd")
+const WeaponRuntimeScript = preload("res://src/combat/weapon_runtime.gd")
+const LocalAuthorityScript = preload("res://src/authority/local_raid_authority.gd")
 
 const PATROL := &"PATROL"
 const INVESTIGATE := &"INVESTIGATE"
@@ -25,8 +28,31 @@ var last_known_position := Vector3.ZERO
 var has_last_known_position := false
 var perception_elapsed := 0.0
 var target_actor: Node3D
+var health_state = HealthStateScript.new()
+var weapon = WeaponRuntimeScript.new()
+var combat_authority = LocalAuthorityScript.new()
+var combat_actor_id := ""
+var raid_active := true
 
 @onready var navigation_agent: NavigationAgent3D = get_node_or_null("NavigationAgent3D")
+
+
+func _init() -> void:
+	health_state.configure(60.0, 0.0)
+	weapon.configure({
+		"definition_id": &"weapon_pistol",
+		"magazine_size": 12,
+		"rounds_per_minute": 180.0,
+		"ammo": 12,
+		"damage": 8.0,
+		"base_spread": 2.2,
+		"spread_per_shot": 0.25,
+		"max_spread": 4.0,
+		"spread_recovery": 2.0,
+		"spread_recovery_delay": 0.3,
+	})
+	combat_actor_id = "enemy-%d" % get_instance_id()
+	combat_authority.register_actor(combat_actor_id, weapon, 36)
 
 
 func _ready() -> void:
@@ -126,10 +152,38 @@ func die() -> void:
 	if state == DEAD:
 		return
 	velocity = Vector3.ZERO
+	collision_layer = 0
+	combat_authority.set_actor_alive(combat_actor_id, false)
 	_set_state(DEAD)
 
 
+func receive_damage_result(_hit_event: Dictionary, damage_result: Dictionary) -> void:
+	if damage_result.get("killed", false):
+		die()
+
+
+func request_attack(now_seconds: float, direction: Vector3, hit_query: Callable) -> Dictionary:
+	if not raid_active:
+		return {"accepted": false, "reason": &"raid_inactive", "events": []}
+	if state != ENGAGE:
+		return {"accepted": false, "reason": &"not_engaged", "events": []}
+	var result: Dictionary = combat_authority.request_fire(
+		combat_actor_id,
+		now_seconds,
+		direction,
+		230331,
+		hit_query
+	)
+	if not result.accepted and result.reason == &"empty":
+		combat_authority.request_reload(combat_actor_id)
+	return result
+
+
 func _physics_process(delta: float) -> void:
+	if not raid_active:
+		velocity = Vector3.ZERO
+		return
+	weapon.advance(delta)
 	advance_state(delta)
 	_update_runtime_perception(delta)
 	if state in [INVESTIGATE, ENGAGE, SEARCH, RETURN] and has_last_known_position:
@@ -167,7 +221,28 @@ func _update_runtime_perception(delta: float) -> void:
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	var collider = hit.get("collider")
 	var clear_sight: bool = collider == target_actor
-	observe_target(global_position, -global_transform.basis.z, target_actor.global_position, clear_sight)
+	var visible := observe_target(global_position, -global_transform.basis.z, target_actor.global_position, clear_sight)
+	if visible:
+		var direction := (target_position - origin).normalized()
+		request_attack(
+			Time.get_ticks_msec() / 1000.0,
+			direction,
+			Callable(self, "_query_target_hit")
+		)
+
+
+func _query_target_hit(direction: Vector3) -> Dictionary:
+	var origin := global_position + Vector3.UP * 1.15
+	var query := PhysicsRayQueryParameters3D.create(origin, origin + direction * sight_distance, 1)
+	query.exclude = [get_rid()]
+	return get_world_3d().direct_space_state.intersect_ray(query)
+
+
+func set_raid_active(active: bool) -> void:
+	raid_active = active
+	if not active:
+		velocity = Vector3.ZERO
+		combat_authority.set_actor_alive(combat_actor_id, false)
 
 
 func _set_state(next_state: StringName) -> void:

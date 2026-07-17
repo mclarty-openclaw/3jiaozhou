@@ -18,6 +18,7 @@ var has_rolled := false
 var search_elapsed := 0.0
 var rolled_items: Array = []
 var roll_count := 0
+var contents_taken := false
 
 
 func configure(
@@ -36,6 +37,7 @@ func configure(
 	search_elapsed = 0.0
 	rolled_items.clear()
 	roll_count = 0
+	contents_taken = false
 
 
 func begin_search(distance: float, sprinting: bool, actor_dead: bool) -> Dictionary:
@@ -80,6 +82,15 @@ func close() -> void:
 
 func contents() -> Array:
 	return rolled_items.duplicate(true)
+
+
+func take_all_items() -> Array:
+	if contents_taken or not has_rolled:
+		return []
+	contents_taken = true
+	var taken := contents()
+	rolled_items.clear()
+	return taken
 
 
 func _open_existing() -> Dictionary:

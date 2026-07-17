@@ -1,0 +1,97 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/base/stash_station.gd" id="1_stash"]
+[ext_resource type="Script" path="res://src/gameplay/base/workbench_station.gd" id="2_bench"]
+[ext_resource type="Script" path="res://src/gameplay/base/supply_station.gd" id="3_supply"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.17, 0.2, 0.19, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_rust"]
+albedo_color = Color(0.52, 0.18, 0.1, 1)
+metallic = 0.18
+roughness = 0.84
+
+[sub_resource type="StandardMaterial3D" id="Mat_teal"]
+albedo_color = Color(0.08, 0.54, 0.5, 1)
+emission_enabled = true
+emission = Color(0.02, 0.16, 0.14, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_steel"]
+albedo_color = Color(0.31, 0.36, 0.35, 1)
+metallic = 0.4
+roughness = 0.66
+
+[sub_resource type="BoxMesh" id="Mesh_floor"]
+size = Vector3(18, 0.2, 12)
+
+[sub_resource type="BoxMesh" id="Mesh_station"]
+size = Vector3(2.4, 1.3, 1.1)
+
+[sub_resource type="BoxMesh" id="Mesh_top"]
+size = Vector3(2.6, 0.18, 1.3)
+
+[sub_resource type="CylinderMesh" id="Mesh_tank"]
+top_radius = 0.58
+bottom_radius = 0.58
+height = 1.8
+radial_segments = 10
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(18, 0.2, 12)
+
+[node name="Base" type="Node3D"]
+
+[node name="Floor" type="StaticBody3D" parent="."]
+collision_layer = 3
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Mesh_floor")
+material_override = SubResource("Mat_floor")
+
+[node name="Collision" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Shape_floor")
+
+[node name="StashStation" type="Node3D" parent="."]
+position = Vector3(-5, 0, -2.5)
+script = ExtResource("1_stash")
+
+[node name="Body" type="MeshInstance3D" parent="StashStation"]
+position = Vector3(0, 0.65, 0)
+mesh = SubResource("Mesh_station")
+material_override = SubResource("Mat_steel")
+
+[node name="Top" type="MeshInstance3D" parent="StashStation"]
+position = Vector3(0, 1.4, 0)
+mesh = SubResource("Mesh_top")
+material_override = SubResource("Mat_teal")
+
+[node name="WorkbenchStation" type="Node3D" parent="."]
+position = Vector3(0, 0, -2.5)
+script = ExtResource("2_bench")
+
+[node name="Body" type="MeshInstance3D" parent="WorkbenchStation"]
+position = Vector3(0, 0.65, 0)
+mesh = SubResource("Mesh_station")
+material_override = SubResource("Mat_rust")
+
+[node name="Top" type="MeshInstance3D" parent="WorkbenchStation"]
+position = Vector3(0, 1.4, 0)
+mesh = SubResource("Mesh_top")
+material_override = SubResource("Mat_steel")
+
+[node name="SupplyStation" type="Node3D" parent="."]
+position = Vector3(5, 0, -2.5)
+script = ExtResource("3_supply")
+
+[node name="Tank" type="MeshInstance3D" parent="SupplyStation"]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("Mesh_tank")
+material_override = SubResource("Mat_teal")
+
+[node name="RaidConsole" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.9, 3.5)
+scale = Vector3(1.2, 1.4, 0.8)
+mesh = SubResource("Mesh_station")
+material_override = SubResource("Mat_steel")

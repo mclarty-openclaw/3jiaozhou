@@ -17,6 +17,14 @@ func run(context) -> void:
 	context.assert_true(player.has_node("WeaponMount/MuzzleFlash"), "player weapon has muzzle feedback")
 	context.assert_true(player.has_node("ClickMarker"), "click movement has destination feedback")
 	context.assert_true(player.get_node_or_null("Body") == null, "placeholder capsule body is removed")
+	context.assert_true(player.health_state != null, "player exposes shared health state to authoritative damage")
+	var damage_service := load("res://src/combat/damage_service.gd")
+	var damage_result: Dictionary = damage_service.apply_damage(player.health_state, 12.0, 0.0)
+	player.receive_damage_result({"damage": 12.0, "actor_id": "enemy"}, damage_result)
+	context.assert_approx(player.health_state.health, 88.0, "player receives shared damage service results")
+	var lethal_result: Dictionary = damage_service.apply_damage(player.health_state, 999.0, 0.0)
+	player.receive_damage_result({"damage": 999.0, "actor_id": "enemy"}, lethal_result)
+	context.assert_false(player.can_accept_input(), "dead player rejects all movement and combat input")
 	player.free()
 
 	var range_scene := load("res://scenes/testbeds/movement_range.tscn") as PackedScene

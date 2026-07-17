@@ -1,0 +1,157 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/maps/scrapyard_controller.gd" id="1_controller"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://src/gameplay/characters/isometric_camera.gd" id="3_camera"]
+[ext_resource type="Script" path="res://src/gameplay/interaction/extraction_zone.gd" id="4_extract"]
+
+[sub_resource type="Environment" id="Environment_scrapyard"]
+background_mode = 1
+background_color = Color(0.075, 0.09, 0.095, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.73, 0.68, 0.57, 1)
+ambient_light_energy = 0.72
+fog_enabled = true
+fog_light_color = Color(0.37, 0.31, 0.25, 1)
+fog_density = 0.008
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.34, 0.29, 0.22, 1)
+roughness = 0.96
+
+[sub_resource type="StandardMaterial3D" id="Mat_west"]
+transparency = 1
+albedo_color = Color(0.08, 0.75, 0.65, 0.76)
+emission_enabled = true
+emission = Color(0.03, 0.5, 0.43, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_tunnel"]
+transparency = 1
+albedo_color = Color(0.95, 0.48, 0.08, 0.82)
+emission_enabled = true
+emission = Color(0.75, 0.22, 0.02, 1)
+emission_energy_multiplier = 1.7
+
+[sub_resource type="BoxMesh" id="Mesh_ground"]
+size = Vector3(64, 0.2, 48)
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(64, 0.2, 48)
+
+[sub_resource type="TorusMesh" id="Mesh_extract"]
+inner_radius = 2.2
+outer_radius = 2.55
+rings = 32
+ring_segments = 8
+
+[sub_resource type="CylinderShape3D" id="Shape_extract"]
+radius = 2.6
+height = 2.0
+
+[sub_resource type="LabelSettings" id="Label_help"]
+font_size = 19
+font_color = Color(0.93, 0.91, 0.82, 1)
+
+[sub_resource type="StyleBoxFlat" id="Style_help"]
+bg_color = Color(0.03, 0.04, 0.04, 0.84)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_scrapyard"]
+
+[node name="Scrapyard" type="Node3D"]
+script = ExtResource("1_controller")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_scrapyard")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-58, -32, 0)
+light_color = Color(1, 0.88, 0.7, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_scrapyard")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+collision_layer = 3
+collision_mask = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("Mesh_ground")
+material_override = SubResource("Mat_ground")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("Shape_ground")
+
+[node name="FixedGeometry" type="Node3D" parent="."]
+
+[node name="DynamicActors" type="Node3D" parent="."]
+
+[node name="Interactables" type="Node3D" parent="."]
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.1, -21)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector3(0, 0.1, -21)
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 14, -7)
+current = true
+script = ExtResource("3_camera")
+target_path = NodePath("../Player")
+
+[node name="ExtractionWest" type="Area3D" parent="."]
+position = Vector3(-29, 0.1, 0)
+collision_layer = 16
+script = ExtResource("4_extract")
+
+[node name="Ring" type="MeshInstance3D" parent="ExtractionWest"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("Mesh_extract")
+material_override = SubResource("Mat_west")
+
+[node name="Collision" type="CollisionShape3D" parent="ExtractionWest"]
+position = Vector3(0, 1, 0)
+shape = SubResource("Shape_extract")
+
+[node name="ExtractionTunnel" type="Area3D" parent="."]
+position = Vector3(29, 0.1, 0)
+collision_layer = 16
+script = ExtResource("4_extract")
+
+[node name="Ring" type="MeshInstance3D" parent="ExtractionTunnel"]
+position = Vector3(0, 0.12, 0)
+mesh = SubResource("Mesh_extract")
+material_override = SubResource("Mat_tunnel")
+
+[node name="Collision" type="CollisionShape3D" parent="ExtractionTunnel"]
+position = Vector3(0, 1, 0)
+shape = SubResource("Shape_extract")
+
+[node name="Help" type="PanelContainer" parent="."]
+offset_left = 22.0
+offset_top = 20.0
+offset_right = 610.0
+offset_bottom = 68.0
+theme_override_styles/panel = SubResource("Style_help")
+
+[node name="Label" type="Label" parent="Help"]
+text = "WASD / 左键移动 · 左键敌人射击 · R 换弹 · E 搜索 · 抵达撤离圈"
+label_settings = SubResource("Label_help")
+
+[node name="Status" type="PanelContainer" parent="."]
+offset_left = 772.0
+offset_top = 20.0
+offset_right = 1258.0
+offset_bottom = 92.0
+theme_override_styles/panel = SubResource("Style_help")
+
+[node name="Label" type="Label" parent="Status"]
+text = "生命 100  护甲 25  弹匣 12/36  背包 0/24\n进入旧货场，搜索物资并撤离"
+label_settings = SubResource("Label_help")

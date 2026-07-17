@@ -17,4 +17,10 @@ func run(context) -> void:
 		Vector2i(1280, 800),
 		"project has a 16:10 reference viewport"
 	)
+	var bootstrap_scene := load("res://scenes/bootstrap/bootstrap.tscn") as PackedScene
+	context.assert_true(bootstrap_scene != null, "bootstrap scene must load")
+	if bootstrap_scene != null:
+		var bootstrap = bootstrap_scene.instantiate()
+		context.assert_true(bootstrap.has_node("Scrapyard"), "current build boots into complete scrapyard raid loop")
+		bootstrap.free()
 	context.complete_suite()

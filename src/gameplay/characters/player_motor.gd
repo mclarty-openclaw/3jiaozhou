@@ -5,6 +5,9 @@ const IntentScript = preload("res://src/authority/player_intent.gd")
 const WeaponRuntimeScript = preload("res://src/combat/weapon_runtime.gd")
 const LocalAuthorityScript = preload("res://src/authority/local_raid_authority.gd")
 const HitScanScript = preload("res://src/combat/hit_scan_service.gd")
+const HealthStateScript = preload("res://src/combat/health_state.gd")
+
+signal died
 
 @export var walk_speed := 4.5
 @export var sprint_multiplier := 1.5
@@ -22,10 +25,17 @@ var battle_seed := 230331
 var muzzle_flash_remaining := 0.0
 var weapon = WeaponRuntimeScript.new()
 var authority = LocalAuthorityScript.new()
+var health_state = HealthStateScript.new()
+var last_damage := 0.0
+var raid_active := true
 
 @onready var input_source: Node = get_node(input_source_path)
 @onready var click_marker: Node3D = get_node_or_null(click_marker_path)
 @onready var muzzle_flash: GeometryInstance3D = get_node_or_null(muzzle_flash_path)
+
+
+func _init() -> void:
+	health_state.configure(100.0, 25.0)
 
 
 func _ready() -> void:
@@ -46,6 +56,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if not can_accept_input():
+		velocity = Vector3.ZERO
+		return
 	weapon.advance(delta)
 	muzzle_flash_remaining = maxf(0.0, muzzle_flash_remaining - delta)
 	if muzzle_flash != null:
@@ -131,6 +144,25 @@ func _process_combat() -> void:
 		&"player",
 		Time.get_ticks_msec() / 1000.0
 	)
+
+
+func receive_damage_result(hit_event: Dictionary, damage_result: Dictionary) -> void:
+	last_damage = maxf(0.0, float(hit_event.get("damage", 0.0)))
+	if damage_result.get("killed", false):
+		authority.set_actor_alive("player", false)
+		raid_active = false
+		velocity = Vector3.ZERO
+		died.emit()
+
+
+func set_raid_active(active: bool) -> void:
+	raid_active = active
+	if not active:
+		velocity = Vector3.ZERO
+
+
+func can_accept_input() -> bool:
+	return raid_active and not health_state.is_dead
 
 
 func _query_weapon_hit(direction: Vector3) -> Dictionary:

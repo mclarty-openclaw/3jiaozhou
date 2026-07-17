@@ -108,6 +108,7 @@ func _resolve_hit(
 		"damage": damage,
 		"health_damage": damage_result.health_damage,
 		"killed": damage_result.killed,
+		"direction": direction,
 		"position": hit.get("position", Vector3.ZERO),
 	}
 	events.append(hit_event)

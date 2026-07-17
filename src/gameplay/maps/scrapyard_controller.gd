@@ -5,6 +5,9 @@ const EnemyScene = preload("res://scenes/characters/enemies/enemy_base.tscn")
 const ContainerScene = preload("res://scenes/interactables/searchable_container.tscn")
 const RaidStateScript = preload("res://src/domain/raid/raid_state.gd")
 const SeedLayoutScript = preload("res://src/domain/map/scrapyard_seed_layout.gd")
+const DirectionIndicatorScript = preload("res://src/ui/audio_direction_indicator.gd")
+const GridInventoryScript = preload("res://src/domain/inventory/grid_inventory.gd")
+const ItemInstanceScript = preload("res://src/domain/inventory/item_instance.gd")
 
 @export var raid_seed := 230331
 
@@ -15,6 +18,8 @@ var last_feedback := "进入旧货场，搜索物资并撤离"
 var active_container
 var active_zone
 var actors_stopped := false
+var result_shown := false
+var backpack_inventory = GridInventoryScript.new()
 
 @onready var fixed_geometry: Node3D = $FixedGeometry
 @onready var dynamic_actors: Node3D = $DynamicActors
@@ -22,8 +27,10 @@ var actors_stopped := false
 @onready var extraction_west = $ExtractionWest
 @onready var extraction_tunnel = $ExtractionTunnel
 @onready var player = $Player
-@onready var status_label: Label = $Status/Label
 @onready var navigation_region: NavigationRegion3D = $NavigationRegion3D
+@onready var hud = $HUD
+@onready var inventory_screen = $InventoryScreen
+@onready var raid_result_screen = $RaidResultScreen
 
 
 func _ready() -> void:
@@ -35,8 +42,14 @@ func _ready() -> void:
 	_spawn_containers()
 	_spawn_enemies()
 	raid_state.start(900.0)
+	player.damaged_from.connect(_on_player_damaged_from)
+	raid_result_screen.return_requested.connect(_on_return_to_base_requested)
 	extraction_west.configure(raid_state, 10.0)
 	extraction_tunnel.configure(raid_state, 6.0, &"quest_fuse")
+	backpack_inventory = _build_backpack_inventory(carried_items)
+	inventory_screen.configure(backpack_inventory, backpack_inventory)
+	inventory_screen.set_runtime_items(carried_items)
+	_update_status()
 
 
 func _assign_navigation_mesh() -> void:
@@ -50,24 +63,28 @@ func _assign_navigation_mesh() -> void:
 func _process(delta: float) -> void:
 	if raid_state.is_terminal():
 		_stop_raid_actors()
+		_show_raid_result()
 		_update_status()
 		return
 	raid_state.advance_time(delta)
 	if raid_state.is_terminal():
 		last_feedback = "本局时间耗尽"
 		_stop_raid_actors()
+		_show_raid_result()
 		_update_status()
 		return
 	if player.health_state.is_dead:
 		raid_state.die()
 		last_feedback = "灰尾倒下，本局仅保留安全箱物品"
 		_stop_raid_actors()
+		_show_raid_result()
 		_update_status()
 		return
 	_handle_container_interaction(delta)
 	_handle_extraction(delta)
 	if raid_state.is_terminal():
 		_stop_raid_actors()
+		_show_raid_result()
 	_update_status()
 
 
@@ -82,7 +99,16 @@ func add_carried_items(items: Array) -> Dictionary:
 		seen[instance_id] = true
 	if carried_items.size() + items.size() > 24:
 		return {"accepted": false, "reason": &"backpack_full"}
-	carried_items.append_array(items.duplicate(true))
+	var candidate: Array = carried_items.duplicate(true)
+	candidate.append_array(items.duplicate(true))
+	var packed = _build_backpack_inventory(candidate)
+	if packed == null:
+		return {"accepted": false, "reason": &"backpack_full"}
+	carried_items = candidate
+	backpack_inventory = packed
+	if inventory_screen != null:
+		inventory_screen.configure(backpack_inventory, backpack_inventory)
+		inventory_screen.set_runtime_items(carried_items)
 	return {"accepted": true, "reason": &"ok"}
 
 
@@ -187,18 +213,83 @@ func _has_item(definition_id: StringName) -> bool:
 
 
 func _update_status() -> void:
-	if status_label == null:
+	if hud == null:
 		return
-	status_label.text = "生命 %d  护甲 %d  弹匣 %d/%d  背包 %d/24  剩余 %02d:%02d\n%s" % [
-		roundi(player.health_state.health),
-		roundi(player.health_state.armor),
-		player.weapon.current_ammo,
-		player.reserve_ammo,
-		carried_items.size(),
-		floori(maxf(0.0, raid_state.duration - raid_state.elapsed) / 60.0),
-		floori(maxf(0.0, raid_state.duration - raid_state.elapsed)) % 60,
-		last_feedback,
-	]
+	hud.present({
+		"health": roundi(player.health_state.health),
+		"armor": roundi(player.health_state.armor),
+		"ammo": player.weapon.current_ammo,
+		"reserve": player.reserve_ammo,
+		"weight": _carried_weight(),
+		"time": floori(maxf(0.0, raid_state.duration - raid_state.elapsed)),
+		"objective": "撤往西门，或携保险丝进入排水隧道",
+		"prompt": last_feedback,
+	})
+
+
+func _show_raid_result() -> void:
+	if result_shown or raid_result_screen == null:
+		return
+	result_shown = true
+	if inventory_screen.visible:
+		inventory_screen.set_open(false)
+	var retained := carried_items.size() if raid_state.state == &"SUCCESS" else 0
+	raid_result_screen.show_result(
+		raid_state.state,
+		retained,
+		carried_items.size() - retained,
+		floori(raid_state.elapsed)
+	)
+
+
+func _carried_weight() -> float:
+	return backpack_inventory.total_weight() if backpack_inventory != null else 0.0
+
+
+func _build_backpack_inventory(items: Array):
+	var definitions: Dictionary = {}
+	for item: Dictionary in items:
+		var definition_id: StringName = item.get("definition_id", &"")
+		if String(definition_id).is_empty():
+			return null
+		var resource_path := "res://content/items/%s.tres" % String(definition_id)
+		var definition := load(resource_path) if ResourceLoader.exists(resource_path) else null
+		definitions[definition_id] = {
+			"grid_size": definition.grid_size if definition != null else Vector2i.ONE,
+			"unit_weight": definition.unit_weight if definition != null else 0.5,
+			"stack_limit": definition.stack_limit if definition != null else 99,
+		}
+	var inventory = GridInventoryScript.new()
+	inventory.configure(Vector2i(6, 4), definitions, 20.0, 30.0)
+	for item_data: Dictionary in items:
+		var item = ItemInstanceScript.new()
+		item.configure(
+			String(item_data.get("instance_id", "")),
+			item_data.get("definition_id", &""),
+			int(item_data.get("stack_count", 1)),
+			item_data.get("runtime_data", {})
+		)
+		var placed := false
+		if backpack_inventory != null and backpack_inventory.has_instance(item.instance_id):
+			var previous_position: Vector2i = backpack_inventory.get_position(item.instance_id)
+			placed = inventory.add_item(item, previous_position).accepted
+		for y: int in range(inventory.grid_size.y):
+			if placed:
+				break
+			for x: int in range(inventory.grid_size.x):
+				var result: Dictionary = inventory.add_item(item, Vector2i(x, y))
+				if result.accepted:
+					placed = true
+					break
+			if placed:
+				break
+		if not placed:
+			return null
+	return inventory
+
+
+func _on_return_to_base_requested() -> void:
+	get_tree().call_group("app_state_machine", "request_transition", &"BASE")
 
 
 func _reason_text(reason: StringName) -> String:
@@ -377,7 +468,17 @@ func _spawn_enemies() -> void:
 		enemy.name = "Enemy%02d" % index
 		enemy.position = Vector3(float(marker[0]), 0.1, float(marker[1]))
 		enemy.rotation.y = index * 0.7
+		enemy.combat_noise.connect(_on_enemy_combat_noise)
 		dynamic_actors.add_child(enemy)
+
+
+func _on_player_damaged_from(source_direction: Vector3) -> void:
+	hud.show_direction(DirectionIndicatorScript.describe(-player.global_transform.basis.z, source_direction, &"damage"))
+
+
+func _on_enemy_combat_noise(source_position: Vector3) -> void:
+	var source_direction: Vector3 = source_position - player.global_position
+	hud.show_direction(DirectionIndicatorScript.describe(-player.global_transform.basis.z, source_direction, &"sound"))
 
 
 func _poi_root(node_name: String, position: Vector3, display_name: String) -> Node3D:

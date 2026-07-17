@@ -59,6 +59,12 @@ func run(context) -> void:
 			)
 		var loot := [{"instance_id": "loot-a", "definition_id": &"mat_scrap", "stack_count": 2}]
 		context.assert_true(instance.add_carried_items(loot).accepted, "raid controller accepts unique loot")
+		context.assert_true(instance.backpack_inventory.relocate("loot-a", Vector2i(5, 3)).accepted, "runtime backpack can place an item in the sixth column")
+		context.assert_true(
+			instance.add_carried_items([{"instance_id": "loot-b", "definition_id": &"mat_scrap", "stack_count": 1}]).accepted,
+			"runtime backpack accepts later loot"
+		)
+		context.assert_equal(instance.backpack_inventory.get_position("loot-a"), Vector2i(5, 3), "new loot preserves prior transactional placements")
 		var before: String = JSON.stringify(instance.carried_items)
 		context.assert_false(instance.add_carried_items(loot).accepted, "raid controller rejects duplicate instance id")
 		context.assert_equal(JSON.stringify(instance.carried_items), before, "duplicate rejection leaves carried items unchanged")

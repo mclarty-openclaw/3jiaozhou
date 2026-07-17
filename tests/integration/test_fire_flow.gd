@@ -82,6 +82,10 @@ func run(context) -> void:
 	context.assert_true(hit_result.accepted, "authority accepts fire with a world hit query")
 	context.assert_equal(hit_result.events.size(), 2, "authority emits shot and resolved hit exactly once")
 	context.assert_equal(hit_result.events[1].type, &"hit_resolved", "authority emits a resolved hit event")
+	context.assert_true(
+		Vector3(hit_result.events[1].get("direction", Vector3.ZERO)).length() > 0.9,
+		"resolved hit carries shooter-to-target direction for non-color HUD feedback"
+	)
 	context.assert_equal(target.hit_count, 1, "hit scan target receives one hit event")
 	context.assert_approx(target.last_damage, 24.0, "hit target receives authoritative damage value")
 	context.assert_approx(target.health_state.health, 36.0, "target presentation delegates damage to shared health rules")

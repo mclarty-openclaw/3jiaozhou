@@ -21,6 +21,7 @@ func run(context) -> void:
 	context.assert_true(bootstrap_scene != null, "bootstrap scene must load")
 	if bootstrap_scene != null:
 		var bootstrap = bootstrap_scene.instantiate()
-		context.assert_true(bootstrap.has_node("Scrapyard"), "current build boots into complete scrapyard raid loop")
+		context.assert_true(bootstrap.has_node("Stage/Scrapyard"), "current build boots into complete scrapyard raid loop")
+		context.assert_true(bootstrap.has_node("AppStateMachine"), "scene transitions are owned by the app state machine")
 		bootstrap.free()
 	context.complete_suite()

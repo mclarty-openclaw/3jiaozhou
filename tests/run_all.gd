@@ -24,6 +24,7 @@ const SUITES := [
 	"res://tests/integration/test_enemy_perception.gd",
 	"res://tests/integration/test_extraction_zone.gd",
 	"res://tests/integration/test_scrapyard_paths.gd",
+	"res://tests/integration/test_inventory_presenter.gd",
 ]
 
 

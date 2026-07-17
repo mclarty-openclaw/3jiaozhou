@@ -14,6 +14,8 @@ const SEARCH := &"SEARCH"
 const RETURN := &"RETURN"
 const DEAD := &"DEAD"
 
+signal combat_noise(source_position: Vector3)
+
 @export var prototype_id: StringName = &"enemy_gunner"
 @export var move_speed := 2.8
 @export var search_duration := 5.0
@@ -176,6 +178,8 @@ func request_attack(now_seconds: float, direction: Vector3, hit_query: Callable)
 	)
 	if not result.accepted and result.reason == &"empty":
 		combat_authority.request_reload(combat_actor_id)
+	elif result.accepted:
+		combat_noise.emit(global_position if is_inside_tree() else position)
 	return result
 
 

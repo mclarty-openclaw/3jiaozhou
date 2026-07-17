@@ -8,6 +8,7 @@ const HitScanScript = preload("res://src/combat/hit_scan_service.gd")
 const HealthStateScript = preload("res://src/combat/health_state.gd")
 
 signal died
+signal damaged_from(source_direction: Vector3)
 
 @export var walk_speed := 4.5
 @export var sprint_multiplier := 1.5
@@ -148,6 +149,9 @@ func _process_combat() -> void:
 
 func receive_damage_result(hit_event: Dictionary, damage_result: Dictionary) -> void:
 	last_damage = maxf(0.0, float(hit_event.get("damage", 0.0)))
+	var shot_direction: Vector3 = hit_event.get("direction", Vector3.ZERO)
+	if not shot_direction.is_zero_approx():
+		damaged_from.emit(-shot_direction.normalized())
 	if damage_result.get("killed", false):
 		authority.set_actor_alive("player", false)
 		raid_active = false

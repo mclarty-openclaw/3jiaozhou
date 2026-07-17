@@ -1,9 +1,12 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://src/gameplay/maps/scrapyard_controller.gd" id="1_controller"]
 [ext_resource type="PackedScene" path="res://scenes/characters/player/player.tscn" id="2_player"]
 [ext_resource type="Script" path="res://src/gameplay/characters/isometric_camera.gd" id="3_camera"]
 [ext_resource type="Script" path="res://src/gameplay/interaction/extraction_zone.gd" id="4_extract"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory_screen.tscn" id="6_inventory"]
+[ext_resource type="PackedScene" path="res://scenes/ui/raid_result_screen.tscn" id="7_result"]
 
 [sub_resource type="Environment" id="Environment_scrapyard"]
 background_mode = 1
@@ -48,17 +51,6 @@ ring_segments = 8
 [sub_resource type="CylinderShape3D" id="Shape_extract"]
 radius = 2.6
 height = 2.0
-
-[sub_resource type="LabelSettings" id="Label_help"]
-font_size = 19
-font_color = Color(0.93, 0.91, 0.82, 1)
-
-[sub_resource type="StyleBoxFlat" id="Style_help"]
-bg_color = Color(0.03, 0.04, 0.04, 0.84)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_left = 8
-corner_radius_bottom_right = 8
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_scrapyard"]
 
@@ -134,24 +126,8 @@ material_override = SubResource("Mat_tunnel")
 position = Vector3(0, 1, 0)
 shape = SubResource("Shape_extract")
 
-[node name="Help" type="PanelContainer" parent="."]
-offset_left = 22.0
-offset_top = 20.0
-offset_right = 610.0
-offset_bottom = 68.0
-theme_override_styles/panel = SubResource("Style_help")
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
 
-[node name="Label" type="Label" parent="Help"]
-text = "WASD / 左键移动 · 左键敌人射击 · R 换弹 · E 搜索 · 抵达撤离圈"
-label_settings = SubResource("Label_help")
+[node name="InventoryScreen" parent="." instance=ExtResource("6_inventory")]
 
-[node name="Status" type="PanelContainer" parent="."]
-offset_left = 772.0
-offset_top = 20.0
-offset_right = 1258.0
-offset_bottom = 92.0
-theme_override_styles/panel = SubResource("Style_help")
-
-[node name="Label" type="Label" parent="Status"]
-text = "生命 100  护甲 25  弹匣 12/36  背包 0/24\n进入旧货场，搜索物资并撤离"
-label_settings = SubResource("Label_help")
+[node name="RaidResultScreen" parent="." instance=ExtResource("7_result")]

@@ -13,7 +13,14 @@ const SUITES := [
 	"res://tests/unit/test_status_effects.gd",
 	"res://tests/unit/test_grid_inventory.gd",
 	"res://tests/unit/test_inventory_transaction.gd",
+	"res://tests/unit/test_loot_roll_service.gd",
+	"res://tests/unit/test_enemy_state_machine.gd",
+	"res://tests/unit/test_raid_state.gd",
+	"res://tests/unit/test_raid_settlement.gd",
 	"res://tests/integration/test_fire_flow.gd",
+	"res://tests/integration/test_searchable_container.gd",
+	"res://tests/integration/test_enemy_perception.gd",
+	"res://tests/integration/test_extraction_zone.gd",
 ]
 
 

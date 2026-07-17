@@ -29,6 +29,7 @@ var authority = LocalAuthorityScript.new()
 
 
 func _ready() -> void:
+	add_to_group("player_actor")
 	weapon.configure({
 		"definition_id": &"weapon_pistol",
 		"magazine_size": 12,
@@ -122,6 +123,14 @@ func _process_combat() -> void:
 	if not result.accepted:
 		return
 	muzzle_flash_remaining = 0.06
+	get_tree().call_group(
+		"enemy_ai",
+		"on_noise_event",
+		global_position,
+		10.0,
+		&"player",
+		Time.get_ticks_msec() / 1000.0
+	)
 
 
 func _query_weapon_hit(direction: Vector3) -> Dictionary:

@@ -1,0 +1,99 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://src/gameplay/ai/enemy_brain.gd" id="1_brain"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_fur"]
+albedo_color = Color(0.32, 0.25, 0.22, 1)
+roughness = 0.94
+
+[sub_resource type="StandardMaterial3D" id="Mat_cloth"]
+albedo_color = Color(0.43, 0.16, 0.1, 1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="Mat_metal"]
+albedo_color = Color(0.22, 0.29, 0.29, 1)
+metallic = 0.42
+roughness = 0.68
+
+[sub_resource type="CapsuleMesh" id="Mesh_body"]
+radius = 0.38
+height = 1.05
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="Mesh_head"]
+radius = 0.36
+height = 0.64
+radial_segments = 8
+rings = 4
+
+[sub_resource type="PrismMesh" id="Mesh_ear"]
+size = Vector3(0.22, 0.42, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_vest"]
+size = Vector3(0.66, 0.5, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_gun"]
+size = Vector3(0.12, 0.12, 0.55)
+
+[sub_resource type="CylinderMesh" id="Mesh_barrel"]
+top_radius = 0.035
+bottom_radius = 0.045
+height = 0.38
+radial_segments = 6
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.42
+height = 1.55
+
+[node name="EnemyBase" type="CharacterBody3D"]
+collision_layer = 4
+collision_mask = 1
+script = ExtResource("1_brain")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.86, 0)
+mesh = SubResource("Mesh_body")
+material_override = SubResource("Mat_fur")
+
+[node name="Head" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.47, -0.03)
+mesh = SubResource("Mesh_head")
+material_override = SubResource("Mat_fur")
+
+[node name="EarLeft" type="MeshInstance3D" parent="."]
+position = Vector3(-0.2, 1.85, 0)
+mesh = SubResource("Mesh_ear")
+material_override = SubResource("Mat_fur")
+
+[node name="EarRight" type="MeshInstance3D" parent="."]
+position = Vector3(0.2, 1.85, 0)
+mesh = SubResource("Mesh_ear")
+material_override = SubResource("Mat_fur")
+
+[node name="Vest" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.98, -0.31)
+mesh = SubResource("Mesh_vest")
+material_override = SubResource("Mat_cloth")
+
+[node name="Weapon" type="Node3D" parent="."]
+position = Vector3(0.43, 1.03, -0.24)
+
+[node name="Receiver" type="MeshInstance3D" parent="Weapon"]
+mesh = SubResource("Mesh_gun")
+material_override = SubResource("Mat_metal")
+
+[node name="Barrel" type="MeshInstance3D" parent="Weapon"]
+position = Vector3(0, 0, -0.42)
+rotation = Vector3(1.5708, 0, 0)
+mesh = SubResource("Mesh_barrel")
+material_override = SubResource("Mat_metal")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.83, 0)
+shape = SubResource("Shape_body")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_height_offset = 0.0
+target_desired_distance = 0.35
+path_desired_distance = 0.35

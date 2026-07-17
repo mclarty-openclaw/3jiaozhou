@@ -1,0 +1,18 @@
+schema_version: 1
+shared_negative: "no text, no logo, no watermark, no copyrighted costume, no existing game character"
+character_reference: >-
+  Original small-animal wasteland scavenger character, {species_and_role}, low-poly game character concept,
+  clear silhouette for isometric camera, front side back turnaround, practical salvaged equipment,
+  muted sand and rust palette, plain neutral background, no text, no logo, no existing game character or costume.
+environment_keyart: >-
+  Original low-poly abandoned scrapyard battlefield for a 2.5D extraction shooter, fixed high isometric view,
+  readable paths and cover, warehouse water tower clinic and scrap pit, muted dusty palette with teal safety accents,
+  mobile-friendly simple geometry, no characters in foreground, no text, no logo, no reference to an existing game map.
+prop_model: >-
+  Original low-poly {prop}, game-ready single object, clean silhouette, one material, baked color variation,
+  no thin floating pieces, no text, no logo, target under {triangle_budget} triangles, real-world scale {meters} meters.
+sfx: >-
+  {action_and_material}, dry close game sound effect, fast readable transient, no music, no voice,
+  no background ambience, duration under {seconds} seconds, designed for a lighthearted industrial wasteland game.
+music: >-
+  {scene_and_mood}, instrumental, seamless loop, no vocals, no copyrighted melody, sparse arrangement, game background mix.

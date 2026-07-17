@@ -1,37 +1,39 @@
-- id: ref_char_player_graytail_turnaround
-  kind: image_reference
-  purpose: player_modeling_anchor
-  status: approved
-  provider: codex_imagegen
-  provider_model: builtin
-  provider_job_id: exec-37196ba7-cb51-4824-b324-2f068162ec26
-  prompt: "Original playable character Graytail, a small anthropomorphic sand fox wasteland scavenger for a 2.5D isometric extraction shooter; exactly three orthographic full-body views front side back; polished rounded low-poly mobile game character; muted sand rust charcoal canvas and teal palette; no text logo watermark copyrighted costume extra characters or cropped parts."
-  prompt_sha256: 97cc1dcaacbb67fbebdaa212381f4e6539716e7134ab88ff2dd754fca9241c83
-  source_file_sha256: a12a38a5aee9afbf07f928d436c5bc4852d9049b0d81022449b96f9718ab2fa8
-  license_basis: generated_for_project_user_approved
-  generated_at: "2026-07-17T16:39:00+08:00"
-  reviewer: user
-  targets:
-    role: modeling_reference
-    min_width: 1600
-    required_views: [front, side, back]
-  output: assets/generated/approved/references/ref_char_player_graytail_turnaround.png
-
-- id: ref_map_scrapyard_visual_target
-  kind: image_reference
-  purpose: environment_modeling_anchor
-  status: approved
-  provider: codex_imagegen
-  provider_model: builtin
-  provider_job_id: exec-a78a8fd7-e830-4d94-a807-82cb69bc331e
-  prompt: "Original Old Scrapyard battlefield for a 2.5D isometric small-animal wasteland extraction shooter; high isometric full-zone view with warehouse clinic garage water tower checkpoint scrap pit west gate and drainage tunnel; polished readable mobile-friendly low-poly environment; sand rust charcoal steel teal and amber palette; no text UI logo watermark existing game map photorealism or blocked paths."
-  prompt_sha256: 26b4a9d8bb3209e153069ae9e9af67cfe87d213bc17ba94cbc13745a7e13f322
-  source_file_sha256: 2d92598cab15e0ec7dfcfea074632ff20bd3d2d2ba3837ade9be6371c9a84ef0
-  license_basis: generated_for_project_user_approved
-  generated_at: "2026-07-17T16:43:00+08:00"
-  reviewer: user
-  targets:
-    role: environment_visual_target
-    min_width: 1536
-    camera: high_isometric
-  output: assets/generated/approved/references/ref_map_scrapyard_visual_target.png
+schema_version: 1
+project: shihuang_squad
+assets:
+  - id: ref_char_player_graytail_turnaround
+    kind: image_reference
+    family: reference
+    budget_class: reference_2048
+    purpose: player_modeling_anchor
+    status: approved
+    release: false
+    output: assets/generated/approved/references/ref_char_player_graytail_turnaround.png
+    license: {basis: generated_for_project_user_approved, redistributable: true}
+    provenance:
+      provider: codex_imagegen
+      provider_model: builtin
+      provider_job_id: exec-37196ba7-cb51-4824-b324-2f068162ec26
+      prompt_sha256: 97cc1dcaacbb67fbebdaa212381f4e6539716e7134ab88ff2dd754fca9241c83
+      source_sha256: a12a38a5aee9afbf07f928d436c5bc4852d9049b0d81022449b96f9718ab2fa8
+      generated_at: "2026-07-17T16:39:00+08:00"
+      reviewer: user
+    metrics: {width: 1717, height: 916, file_size: 1827477}
+  - id: ref_map_scrapyard_overview
+    kind: image_reference
+    family: reference
+    budget_class: reference_2048
+    purpose: environment_modeling_anchor
+    status: approved
+    release: false
+    output: assets/generated/approved/references/ref_map_scrapyard_visual_target.png
+    license: {basis: generated_for_project_user_approved, redistributable: true}
+    provenance:
+      provider: codex_imagegen
+      provider_model: builtin
+      provider_job_id: exec-a78a8fd7-e830-4d94-a807-82cb69bc331e
+      prompt_sha256: 26b4a9d8bb3209e153069ae9e9af67cfe87d213bc17ba94cbc13745a7e13f322
+      source_sha256: 2d92598cab15e0ec7dfcfea074632ff20bd3d2d2ba3837ade9be6371c9a84ef0
+      generated_at: "2026-07-17T16:43:00+08:00"
+      reviewer: user
+    metrics: {width: 1536, height: 1024, file_size: 3023279}

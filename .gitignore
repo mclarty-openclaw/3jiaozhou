@@ -3,5 +3,6 @@ build/*
 !build/.gitkeep
 *.tmp
 *.log
+__pycache__/
+*.py[cod]
 .DS_Store
-

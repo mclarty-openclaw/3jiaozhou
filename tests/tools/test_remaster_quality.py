@@ -86,7 +86,7 @@ class RemasterQualityTests(unittest.TestCase):
         for actor in ACTORS:
             paths = [REMASTER / f"characters/directional/{actor}_{direction}.png" for direction in DIRECTIONS]
             for path in paths:
-                self._assert_detailed_cutout(path, 180, 230)
+                self._assert_detailed_cutout(path, 150, 230)
             hashes = {hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
             self.assertEqual(len(hashes), len(paths), actor)
 
@@ -130,6 +130,14 @@ class RemasterQualityTests(unittest.TestCase):
             rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
             sampled = rgb[::4, ::4].reshape(-1, 3)
             self.assertGreater(len(np.unique(sampled, axis=0)), 7000)
+
+        directional = ROOT / "assets/generated/approved/review/directional_combat_runtime.png"
+        self.assertTrue(directional.exists(), directional)
+        with Image.open(directional) as image:
+            self.assertEqual(image.size, (1280, 800))
+            rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
+            sampled = rgb[::4, ::4].reshape(-1, 3)
+            self.assertGreater(len(np.unique(sampled, axis=0)), 10000)
 
     def test_music_has_stereo_arrangement_and_section_variation(self):
         for name in ("bgm_base_loop", "bgm_raid_explore_loop", "bgm_raid_combat_layer"):

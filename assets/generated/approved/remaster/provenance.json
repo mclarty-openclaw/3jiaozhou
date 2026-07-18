@@ -6,17 +6,467 @@
     "remaster_landmark_atlas.png": "exec-e60a9302-f8a6-4a8c-b29f-e91f5d250c79",
     "remaster_prop_atlas.png": "exec-f4ac87da-98f2-455a-bfb7-3e8a975c6a6a",
     "remaster_player_atlas.png": "exec-632eec7f-76e5-4cbf-8fd8-a28a6872bae4",
-    "remaster_enemy_atlas.png": "exec-40d5ec44-b642-4373-8b06-683c195ddd4c"
+    "remaster_enemy_atlas.png": "exec-40d5ec44-b642-4373-8b06-683c195ddd4c",
+    "directional/player_pistol_atlas.png": "exec-21005960-23fd-433b-a252-b9ce79b27d81",
+    "directional/player_smg_atlas.png": "exec-61bbd56e-9925-41b8-93aa-5bbe3d821e43",
+    "directional/player_shotgun_atlas.png": "exec-1ec17e15-5964-4c87-b6c2-7e01abe4dc8d",
+    "directional/player_rifle_atlas.png": "exec-8bc8c43d-06d4-4a11-a874-87d6b3cb37e2",
+    "directional/enemy_rummager_atlas.png": "exec-f72594d5-83a8-401e-b54f-5730fdbdaa39",
+    "directional/enemy_gunner_atlas.png": "exec-71fbf0c4-3fa6-4bf1-a509-a4d8ce384f72",
+    "directional/enemy_guard_atlas.png": "exec-7d682a8e-e55f-4c60-8eb9-0b4e83fbb904",
+    "directional/enemy_hound_atlas.png": "exec-d7cea6f1-f203-476c-8515-64b53070fc3a",
+    "directional/enemy_foreman_atlas.png": "exec-484e48d5-cca2-4876-97e3-e5bea0092864"
   },
   "prompt_summaries": {
     "remaster_ground_map.png": "ground-only orthographic scrapyard map with loop roads, tire tracks, oil, gravel and scattered scrap",
     "remaster_landmark_atlas.png": "six isolated isometric scrapyard landmarks on a flat chroma background",
     "remaster_prop_atlas.png": "twelve isolated isometric wreck, crate, fence, machinery and dry-plant props",
     "remaster_player_atlas.png": "four detailed full-body Graytail weapon poses on a flat chroma background",
-    "remaster_enemy_atlas.png": "five distinct full-body animal scavenger enemy prototypes on a flat chroma background"
+    "remaster_enemy_atlas.png": "five distinct full-body animal scavenger enemy prototypes on a flat chroma background",
+    "directional/player_pistol_atlas.png": "Graytail pistol true eight-direction 4x2 character atlas",
+    "directional/player_smg_atlas.png": "Graytail SMG true eight-direction 4x2 character atlas",
+    "directional/player_shotgun_atlas.png": "Graytail shotgun true eight-direction 4x2 character atlas",
+    "directional/player_rifle_atlas.png": "Graytail rifle true eight-direction 4x2 character atlas",
+    "directional/enemy_rummager_atlas.png": "rummager true eight-direction 4x2 character atlas",
+    "directional/enemy_gunner_atlas.png": "gunner true eight-direction 4x2 character atlas",
+    "directional/enemy_guard_atlas.png": "guard true eight-direction 4x2 character atlas",
+    "directional/enemy_hound_atlas.png": "quadruped hound true eight-direction 4x2 character atlas",
+    "directional/enemy_foreman_atlas.png": "foreman true eight-direction 4x2 character atlas"
   },
   "derivation": "grid crop, green-key soft matte, despill, trim and transparent padding",
   "runtime_outputs": [
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_foreman_east.png",
+      "sha256": "142abe1d17c4b0478d2e9beeda9c4d42a5beb31118939a8375bed3b4e6ddb8dc",
+      "width": 284,
+      "height": 426
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_foreman_north.png",
+      "sha256": "f42d7a2e7dc7b39f7291f358e609b909aa514e3b0b27b5bf12ff8c26836d86b8",
+      "width": 315,
+      "height": 405
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_foreman_northeast.png",
+      "sha256": "d5ed3041cb385dba8ded9e1f16e6f05db4aa9d855419e5e547ade1301cc475f0",
+      "width": 305,
+      "height": 417
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_foreman_northwest.png",
+      "sha256": "e33e74a2d2154af7c43964dd485292b507a35e37cd53824adb64463a10c6a92a",
+      "width": 321,
+      "height": 401
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_foreman_south.png",
+      "sha256": "caa1f41c7bad2e73521bd8cf2f886cd000292ec7fd871b1d34f125f1db7c4cfe",
+      "width": 290,
+      "height": 396
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_foreman_southeast.png",
+      "sha256": "3088b680b1804d6b389936d7956405f2cdb465b7d1c14e90508039af4314a0e0",
+      "width": 305,
+      "height": 438
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_foreman_southwest.png",
+      "sha256": "3e8caafb5a71442ab45a1323bb858815769f80510b5946cdf6c99d918d5564b7",
+      "width": 266,
+      "height": 412
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_foreman_west.png",
+      "sha256": "2bf1d4e025c609ae5748a3277851509e78e483fb648cca285c04b80daa1a7d5f",
+      "width": 280,
+      "height": 407
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_guard_east.png",
+      "sha256": "5a3ee0e8e9319900318f64ccd81a3db7dab147957e222535aacddd06bd623d60",
+      "width": 286,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_guard_north.png",
+      "sha256": "9167c89ec25df2fc4a49edacbb083562c0bbd4bce59bd4ff9fd287d9fab9eeeb",
+      "width": 338,
+      "height": 406
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_guard_northeast.png",
+      "sha256": "2d3f87a1aabe6ce2a38404f271900f351566db59ec99266dd5e880d6ccc8a3c4",
+      "width": 364,
+      "height": 415
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_guard_northwest.png",
+      "sha256": "5850a10b3ede0a015790c53f88e264521178bc3c6be966b1b2ed7b4da757a06c",
+      "width": 339,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_guard_south.png",
+      "sha256": "196ae33c2d4a33f752d32b74e0a00398cbc7a11f55dfc8ebd172c8dbb52ba9ba",
+      "width": 358,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_guard_southeast.png",
+      "sha256": "c45e05ec0c78e6b915edbdafbba0f077f3ae7cc7ee869a19289610624a3727c6",
+      "width": 338,
+      "height": 437
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_guard_southwest.png",
+      "sha256": "f7f1145896d2e5846e8f9fa4d86c24879b42218cc8380f2bf3ebca35d20dfae5",
+      "width": 315,
+      "height": 452
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_guard_west.png",
+      "sha256": "098b0e416a1c2d526072f812e513f67fab11e2818a5ec6a5591dbffd970b652d",
+      "width": 264,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_gunner_east.png",
+      "sha256": "a2b0ec6da8c61c3137407e7a46f4aa56352a2274167606425049bcdb64824616",
+      "width": 265,
+      "height": 388
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_gunner_north.png",
+      "sha256": "09a8291d88944f54e8a96ffdb4a832ef103e10eeaa0c6672c9d5937b29cdd925",
+      "width": 208,
+      "height": 369
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_gunner_northeast.png",
+      "sha256": "149f995d0570be992bec812cf3ceccf432089962ae6141f06deb20eb1f48fb5e",
+      "width": 244,
+      "height": 376
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_gunner_northwest.png",
+      "sha256": "4d434bf0c6c409bbeaa5b56e88f165f160664bb98b0a27b92b99b47d9b2dacaa",
+      "width": 214,
+      "height": 384
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_gunner_south.png",
+      "sha256": "ee797638982e832532d26fdd2cb9e5a3d547c74593809b3dc6d47d476a16f207",
+      "width": 211,
+      "height": 398
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_gunner_southeast.png",
+      "sha256": "f1557a00d3fbd0215cf6cb577a44ec63824bc5bc2954ab2f151747f8204840c9",
+      "width": 223,
+      "height": 416
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_gunner_southwest.png",
+      "sha256": "2bcd71a0090247556aec540f7fe8c21bb947fc0f1080badecd647c58d87494cc",
+      "width": 219,
+      "height": 416
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_gunner_west.png",
+      "sha256": "281d5a709f9c64d8eb3e9e8d83699b305a0f6a5d10d0a212db34782d8466665f",
+      "width": 271,
+      "height": 387
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_hound_east.png",
+      "sha256": "a5fbd57339578094a50e5cf96d77d47a7e8adbb07a5f23b601bc2b71f5922c24",
+      "width": 434,
+      "height": 373
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_hound_north.png",
+      "sha256": "feeb1d301cd0da8cd1536671d4ae2060f2bce91ce973f288e7594f724e25e4f8",
+      "width": 165,
+      "height": 409
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_hound_northeast.png",
+      "sha256": "74d0d33f4731d8407c5685953522ddcade75830d14015ae1119ce0e8cfa3bd6a",
+      "width": 437,
+      "height": 409
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_hound_northwest.png",
+      "sha256": "04ecfc0b130570a7fd5fad9977ae2ed93d09b1a0b282a94ae5ac3d6cbdd6e0d9",
+      "width": 349,
+      "height": 397
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_hound_south.png",
+      "sha256": "7c4c7771933463e59bc03f603fd33a9c415777e0935f8ccde15d9d79b00ae9bf",
+      "width": 184,
+      "height": 382
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_hound_southeast.png",
+      "sha256": "094c30d591246b28a0195721d95961604f57f3099b7c578e43001c740da5edfb",
+      "width": 332,
+      "height": 388
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_hound_southwest.png",
+      "sha256": "02877ac4242015ad2cb5564b0482211eab87fde4acebd984e4b68a35b43cb647",
+      "width": 420,
+      "height": 394
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_hound_west.png",
+      "sha256": "91d9472f362deb32396cb13c81d27cad50bff4d92919f7f488ba1296e68c4f58",
+      "width": 435,
+      "height": 365
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_rummager_east.png",
+      "sha256": "9fb1c802eaaafb7a7ddae3759784e264617011769aabcc30b9bf51142dbb9cc4",
+      "width": 317,
+      "height": 390
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_rummager_north.png",
+      "sha256": "d6deeccc40e1785f59082be1591f04f0d8487cea0e11195a328a92437dd9916d",
+      "width": 280,
+      "height": 372
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_rummager_northeast.png",
+      "sha256": "8fa585a4575f0aa647ced0f720676c6a672e822c14304b5bce59f518d65ff378",
+      "width": 304,
+      "height": 380
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_rummager_northwest.png",
+      "sha256": "a5ca7661c649ded454296b84aad844085b53c46dc407099ca436194d00aec653",
+      "width": 276,
+      "height": 378
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_rummager_south.png",
+      "sha256": "78a50767ddb314e1e068e0cb183bea3ec5c73bef7d465865c706ff37a7ec48f5",
+      "width": 285,
+      "height": 395
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_rummager_southeast.png",
+      "sha256": "15e943be976f461bda39fefcf05fba51b8ab5d24143ffed1d65f09d977533069",
+      "width": 357,
+      "height": 401
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_rummager_southwest.png",
+      "sha256": "b630992565a6cb3f85934a7f7accc57a96c43e29ea87f9d1e6434f5fa5e90c4f",
+      "width": 332,
+      "height": 402
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/enemy_rummager_west.png",
+      "sha256": "747ba34198caff26c5225f3fe11b2d46e809fb2100f4895a5018d82c2e584258",
+      "width": 342,
+      "height": 396
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_pistol_east.png",
+      "sha256": "fbb2134cd0df5b0d7cfa4660025cdb3ebbe6b17b3e104b59a4ec77e33ff4a639",
+      "width": 354,
+      "height": 414
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_pistol_north.png",
+      "sha256": "42ea93d05af546c272a9ef80cb6e1093f3f93d5f745fce048febffb981fa0487",
+      "width": 200,
+      "height": 416
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_pistol_northeast.png",
+      "sha256": "45e54d05acea13b297b187f0e2ee1888b728fd3d03504e3298e111bdc06edafc",
+      "width": 331,
+      "height": 424
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_pistol_northwest.png",
+      "sha256": "4c2272a277fa0230409b9a8d15077a03e31f18aba4e7312a73e6cf29d48b2139",
+      "width": 321,
+      "height": 401
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_pistol_south.png",
+      "sha256": "c66ec2f91856366970629153440d6b5bc6b4658964205cffa256eb8e19b6e99c",
+      "width": 190,
+      "height": 402
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_pistol_southeast.png",
+      "sha256": "6126334d417106ef6cb05555b09146455eccc7c3a694ab77b375f2cc2e701881",
+      "width": 320,
+      "height": 419
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_pistol_southwest.png",
+      "sha256": "dbdbe6682e5b82f315809c1d2149705aa542c7aa21ef6cbcd936e8a90c954270",
+      "width": 284,
+      "height": 406
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_pistol_west.png",
+      "sha256": "08856becb54d6abf6dfca5a0433ed9a0305dbe386bb6df18cc60aaaeb4e84a6a",
+      "width": 327,
+      "height": 406
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_rifle_east.png",
+      "sha256": "6c3e6e01ae6002c9d4bf409985e2f6ed837c92057b2f66bfd7e9ffbe30223712",
+      "width": 432,
+      "height": 425
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_rifle_north.png",
+      "sha256": "b0335577c24206e1dac405e4b0af59c4f3b5c884b5f2b65205722fc2eedf8670",
+      "width": 186,
+      "height": 435
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_rifle_northeast.png",
+      "sha256": "96f46fb6824e8ec15394ab8d880b7129936e64d8f264237f1cd6616944b73c33",
+      "width": 427,
+      "height": 419
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_rifle_northwest.png",
+      "sha256": "f9baf433967ba841a7b759e1e46a8260a8725fdf7eaa89a83adc518963e6942d",
+      "width": 338,
+      "height": 413
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_rifle_south.png",
+      "sha256": "15a7141d57296f7d65d86124538f71e29dc5472727acbc94dc7742e39583ab71",
+      "width": 218,
+      "height": 418
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_rifle_southeast.png",
+      "sha256": "13ac86cc87ec928c69375a5d3cd35b2cb042c1f01ec6baee206fb86abc85c940",
+      "width": 346,
+      "height": 419
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_rifle_southwest.png",
+      "sha256": "c8e3d62c2139fbbcd822ebc8e9d150ed59130828161130da5bfb1e20f16e9a3a",
+      "width": 463,
+      "height": 420
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_rifle_west.png",
+      "sha256": "23f0341cce6d90e38a1ecbcd21d11af887d3750ec21858e2550abb47077c79c7",
+      "width": 463,
+      "height": 418
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_shotgun_east.png",
+      "sha256": "8a4e224496e8376d52128532185eb218b74ee0bc818d414763278d82821b5935",
+      "width": 463,
+      "height": 420
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_shotgun_north.png",
+      "sha256": "e03cc840a465100b899b923dc0cc97c7deb6bdf046f7fa1639ea091aed429118",
+      "width": 266,
+      "height": 430
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_shotgun_northeast.png",
+      "sha256": "b98e2cdd8193181641afe77d94aad4389b50b7fcb0059042409bbea77f078f0a",
+      "width": 439,
+      "height": 446
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_shotgun_northwest.png",
+      "sha256": "327d2b890ffd6617b085112feac2ad07bdb8f01e3a473dac87e2ec5f7d3e2df7",
+      "width": 382,
+      "height": 406
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_shotgun_south.png",
+      "sha256": "66e376437ae3e05aa4ce3fe3aa84c1ab999766e92d3f70e70be0a43808091189",
+      "width": 246,
+      "height": 418
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_shotgun_southeast.png",
+      "sha256": "b8027cff33e984fd6bdf036c3e52d5a3b0675404b2042c08b54997dade4dbe88",
+      "width": 419,
+      "height": 445
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_shotgun_southwest.png",
+      "sha256": "035de275668ac15034576c7e88ca459f931b3a20669ce28bb62f016919210388",
+      "width": 388,
+      "height": 418
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_shotgun_west.png",
+      "sha256": "14ddc3163800ef476e8d0b09fe08cac81d99b4b341448dc3c10430f8bc1cdbb2",
+      "width": 420,
+      "height": 418
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_smg_east.png",
+      "sha256": "60a56496aa2ea0c6c14199dd088a288cbdcfc7ac947152bf720b607bc38b6d3e",
+      "width": 388,
+      "height": 430
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_smg_north.png",
+      "sha256": "98f1618b4ca4e6dcfa569dcfafd291d9663b4f113a8b51051528c3ca643b9f71",
+      "width": 277,
+      "height": 425
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_smg_northeast.png",
+      "sha256": "369d1dfca22ba92335d9db5feadc5c14990eabf7b93be313e5dd1e9bee81fc7f",
+      "width": 421,
+      "height": 421
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_smg_northwest.png",
+      "sha256": "fbe6e9bfab2b991320bd2de8428873d5f1b0edf0848c37e766418dfc20195999",
+      "width": 341,
+      "height": 415
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_smg_south.png",
+      "sha256": "7dc87186d80054c76b7294e1dbb4e7214a529e3870e8eabd003c3ba82ade99ec",
+      "width": 233,
+      "height": 417
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_smg_southeast.png",
+      "sha256": "7e2c6b553c9d1c96ec5dcf151dc387f37da33c09f88491e739995da1175f8b08",
+      "width": 318,
+      "height": 424
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_smg_southwest.png",
+      "sha256": "75537f3473476688338b92e720f0a1955a60d1c1462e5c2fdfb803286d9b8173",
+      "width": 296,
+      "height": 420
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/directional/player_smg_west.png",
+      "sha256": "27f3117eaab69d1438daca41459691b4cbbca244e9b9c622d1ae7867dc3e6c82",
+      "width": 387,
+      "height": 430
+    },
     {
       "path": "assets/generated/approved/remaster/characters/enemy_foreman.png",
       "sha256": "124e0752c863b092d89c67c1a4b82f328fa78320bff19b428113c6fc2b0c7a5c",

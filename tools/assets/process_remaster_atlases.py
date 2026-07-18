@@ -17,6 +17,7 @@ REMASTER = ROOT / "assets/generated/approved/remaster"
 SOURCE = REMASTER / "source"
 ENVIRONMENT = REMASTER / "environment"
 CHARACTERS = REMASTER / "characters"
+DIRECTIONAL_CHARACTERS = CHARACTERS / "directional"
 
 LANDMARKS = (
     "landmark_warehouse",
@@ -42,6 +43,17 @@ PROPS = (
 )
 PLAYERS = ("player_pistol", "player_smg", "player_shotgun", "player_rifle")
 ENEMIES = ("enemy_rummager", "enemy_gunner", "enemy_guard", "enemy_hound", "enemy_foreman")
+DIRECTIONS = (
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest",
+)
+DIRECTIONAL_ACTORS = PLAYERS + ENEMIES
 
 IMAGEGEN = {
     "remaster_ground_map.png": "exec-9732f3c0-1e5d-455b-a35d-4d24c6339638",
@@ -49,6 +61,15 @@ IMAGEGEN = {
     "remaster_prop_atlas.png": "exec-f4ac87da-98f2-455a-bfb7-3e8a975c6a6a",
     "remaster_player_atlas.png": "exec-632eec7f-76e5-4cbf-8fd8-a28a6872bae4",
     "remaster_enemy_atlas.png": "exec-40d5ec44-b642-4373-8b06-683c195ddd4c",
+    "directional/player_pistol_atlas.png": "exec-21005960-23fd-433b-a252-b9ce79b27d81",
+    "directional/player_smg_atlas.png": "exec-61bbd56e-9925-41b8-93aa-5bbe3d821e43",
+    "directional/player_shotgun_atlas.png": "exec-1ec17e15-5964-4c87-b6c2-7e01abe4dc8d",
+    "directional/player_rifle_atlas.png": "exec-8bc8c43d-06d4-4a11-a874-87d6b3cb37e2",
+    "directional/enemy_rummager_atlas.png": "exec-f72594d5-83a8-401e-b54f-5730fdbdaa39",
+    "directional/enemy_gunner_atlas.png": "exec-71fbf0c4-3fa6-4bf1-a509-a4d8ce384f72",
+    "directional/enemy_guard_atlas.png": "exec-7d682a8e-e55f-4c60-8eb9-0b4e83fbb904",
+    "directional/enemy_hound_atlas.png": "exec-d7cea6f1-f203-476c-8515-64b53070fc3a",
+    "directional/enemy_foreman_atlas.png": "exec-484e48d5-cca2-4876-97e3-e5bea0092864",
 }
 PROMPT_SUMMARIES = {
     "remaster_ground_map.png": "ground-only orthographic scrapyard map with loop roads, tire tracks, oil, gravel and scattered scrap",
@@ -56,6 +77,15 @@ PROMPT_SUMMARIES = {
     "remaster_prop_atlas.png": "twelve isolated isometric wreck, crate, fence, machinery and dry-plant props",
     "remaster_player_atlas.png": "four detailed full-body Graytail weapon poses on a flat chroma background",
     "remaster_enemy_atlas.png": "five distinct full-body animal scavenger enemy prototypes on a flat chroma background",
+    "directional/player_pistol_atlas.png": "Graytail pistol true eight-direction 4x2 character atlas",
+    "directional/player_smg_atlas.png": "Graytail SMG true eight-direction 4x2 character atlas",
+    "directional/player_shotgun_atlas.png": "Graytail shotgun true eight-direction 4x2 character atlas",
+    "directional/player_rifle_atlas.png": "Graytail rifle true eight-direction 4x2 character atlas",
+    "directional/enemy_rummager_atlas.png": "rummager true eight-direction 4x2 character atlas",
+    "directional/enemy_gunner_atlas.png": "gunner true eight-direction 4x2 character atlas",
+    "directional/enemy_guard_atlas.png": "guard true eight-direction 4x2 character atlas",
+    "directional/enemy_hound_atlas.png": "quadruped hound true eight-direction 4x2 character atlas",
+    "directional/enemy_foreman_atlas.png": "foreman true eight-direction 4x2 character atlas",
 }
 
 
@@ -115,8 +145,11 @@ def main():
     process_atlas("remaster_prop_atlas.png", 4, 3, PROPS, ENVIRONMENT)
     process_atlas("remaster_player_atlas.png", 4, 1, PLAYERS, CHARACTERS)
     process_atlas("remaster_enemy_atlas.png", 5, 1, ENEMIES, CHARACTERS)
+    for actor in DIRECTIONAL_ACTORS:
+        names = tuple(f"{actor}_{direction}" for direction in DIRECTIONS)
+        process_atlas(f"directional/{actor}_atlas.png", 4, 2, names, DIRECTIONAL_CHARACTERS)
     runtime_outputs = []
-    for path in sorted((*ENVIRONMENT.glob("*.png"), *CHARACTERS.glob("*.png"))):
+    for path in sorted((*ENVIRONMENT.rglob("*.png"), *CHARACTERS.rglob("*.png"))):
         with Image.open(path) as image:
             width, height = image.size
         runtime_outputs.append(
@@ -142,7 +175,8 @@ def main():
         + "\n",
         encoding="utf-8",
     )
-    print(f"processed {len(LANDMARKS) + len(PROPS) + len(PLAYERS) + len(ENEMIES)} remaster cutouts")
+    total = len(LANDMARKS) + len(PROPS) + len(PLAYERS) + len(ENEMIES) + len(DIRECTIONAL_ACTORS) * len(DIRECTIONS)
+    print(f"processed {total} remaster cutouts")
 
 
 if __name__ == "__main__":

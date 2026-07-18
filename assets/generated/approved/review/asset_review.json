@@ -14,16 +14,19 @@
   },
   "procedural_assets": "validated by Godot import, budget validation, unique hashes and runtime scene checks",
   "remaster_visuals": {
-    "runtime_visual_count": 28,
-    "source_atlas_count": 5,
+    "runtime_visual_count": 100,
+    "source_atlas_count": 14,
+    "directional_actor_count": 9,
+    "directional_cutout_count": 72,
     "provider": "codex_imagegen built-in",
     "provenance": "assets/generated/approved/remaster/provenance.json",
-    "review": "ground, six landmarks, twelve props and nine actor cutouts visually inspected after chroma-key processing"
+    "review": "ground, six landmarks, twelve props, nine actor cutouts and nine true eight-direction actor sets visually inspected after chroma-key processing"
   },
   "audio": "three original layered stereo arrangements validated for section dynamics, frequency-band occupancy, duration, channels and sample rate",
   "runtime_capture": "assets/generated/approved/review/scrapyard_runtime.png",
   "remaster_runtime_capture": "assets/generated/approved/review/scrapyard_remaster_runtime.png",
   "remaster_overview_capture": "assets/generated/approved/review/remaster_overview.png",
+  "directional_combat_runtime_capture": "assets/generated/approved/review/directional_combat_runtime.png",
   "first_sortie_report": "assets/generated/approved/review/first_sortie_10_runs.json",
   "release_asset_count": 323
 }

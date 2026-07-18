@@ -21,7 +21,7 @@
 `assets/generated/approved/review/clinic_interior_audit.json`：
 
 - 实际 E 键完成进出往返；
-- 门旋转 `-1.456 rad`；
+- 门旋转 `-1.676 rad`；
 - 导航路径 9 个点；
 - 三个搜刮点，专项样本转移 3 组物资；
 - Raid 连续性、屋顶隐藏、敌人暂停/恢复全部为 `true`。

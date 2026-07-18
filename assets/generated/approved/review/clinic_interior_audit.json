@@ -1,5 +1,5 @@
 {
-  "door_open_rotation_radians": -1.45592534542084,
+  "door_open_rotation_radians": -1.676,
   "enemy_ai_paused_and_resumed": true,
   "godot_version": "4.7.1-stable (official)",
   "indoor_navigation_points": 9,

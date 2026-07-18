@@ -32,12 +32,16 @@ func _run() -> void:
 	await create_timer(0.16).timeout
 	var opening_rotation: float = exterior_portal.door_pivot.rotation.y
 	await _wait_for_transition(scene)
+	var completed_open_rotation: float = exterior_portal.door_pivot.rotation.y
 	var after_enter: Dictionary = scene.capture_raid_continuity()
 	if scene.current_interior_id != &"clinic":
 		_fail("scene transition did not activate clinic interior")
 		return
 	if is_equal_approx(closed_rotation, opening_rotation):
 		_fail("clinic exterior door did not animate")
+		return
+	if absf(completed_open_rotation - deg_to_rad(exterior_portal.open_angle_degrees)) > 0.02:
+		_fail("clinic exterior door did not reach its authored open angle")
 		return
 	if scene.dynamic_actors.process_mode != Node.PROCESS_MODE_DISABLED:
 		_fail("outdoor enemy AI was not paused inside the clinic")
@@ -114,7 +118,7 @@ func _run() -> void:
 	var report := {
 		"schema_version": 1,
 		"godot_version": Engine.get_version_info().string,
-		"door_open_rotation_radians": opening_rotation,
+		"door_open_rotation_radians": snappedf(completed_open_rotation, 0.001),
 		"roof_hidden_inside": true,
 		"indoor_navigation_points": path.size(),
 		"searchable_container_count": interior.containers.get_child_count(),

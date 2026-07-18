@@ -302,8 +302,10 @@ func _fire_with_primary_input(scene: Node, target: Node3D, maximum_shots: int) -
 		var after_total: float = target.health_state.health + target.health_state.armor
 		if after_total < before_total:
 			hits += 1
-			break
-		for _wait: int in range(18):
+			if target.state == &"DEAD":
+				break
+		var cooldown_frames := ceili(Engine.physics_ticks_per_second * 60.0 / player.weapon.rounds_per_minute) + 2
+		for _wait: int in range(cooldown_frames):
 			await physics_frame
 			frames += 1
 	return {"hits": hits, "shots": shots, "frames": frames}

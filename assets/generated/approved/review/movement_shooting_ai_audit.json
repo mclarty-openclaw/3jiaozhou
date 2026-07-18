@@ -1,0 +1,111 @@
+{
+  "enemy_ai": [
+    {
+      "ammo_used": 0,
+      "attack_mode": "melee",
+      "damaged_player": true,
+      "engaged": true,
+      "initial_distance": 6.0,
+      "lost_target_behind_cover": true,
+      "minimum_distance": 1.14756095409393,
+      "prototype_id": "enemy_rummager",
+      "returned_to_patrol": true
+    },
+    {
+      "ammo_used": 1,
+      "attack_mode": "ranged",
+      "damaged_player": true,
+      "engaged": true,
+      "initial_distance": 18.0,
+      "lost_target_behind_cover": true,
+      "minimum_distance": 14.8000259399414,
+      "prototype_id": "enemy_gunner",
+      "returned_to_patrol": true
+    },
+    {
+      "ammo_used": 1,
+      "attack_mode": "ranged",
+      "damaged_player": true,
+      "engaged": true,
+      "initial_distance": 18.0,
+      "lost_target_behind_cover": true,
+      "minimum_distance": 18.0,
+      "prototype_id": "enemy_guard",
+      "returned_to_patrol": true
+    },
+    {
+      "ammo_used": 0,
+      "attack_mode": "melee",
+      "damaged_player": true,
+      "engaged": true,
+      "initial_distance": 6.0,
+      "lost_target_behind_cover": true,
+      "minimum_distance": 1.32410144805908,
+      "prototype_id": "enemy_hound",
+      "returned_to_patrol": true
+    },
+    {
+      "ammo_used": 1,
+      "attack_mode": "ranged",
+      "damaged_player": true,
+      "engaged": true,
+      "initial_distance": 16.0,
+      "lost_target_behind_cover": true,
+      "minimum_distance": 11.8800039291382,
+      "prototype_id": "enemy_foreman",
+      "returned_to_patrol": true
+    }
+  ],
+  "failures": [],
+  "godot_version": "4.7.1-stable (official)",
+  "movement": {
+    "aim_mean_step": 0.0487499886502822,
+    "click_arrival_error": 0.221186921000481,
+    "click_final_position": [
+      3.83716368675232,
+      0.0943384170532227,
+      2.88377499580383
+    ],
+    "click_mean_step": 0.0749999755062163,
+    "click_step_jitter": 0.000000186264514923096,
+    "left_facing": "northwest",
+    "right_facing": "southeast",
+    "wasd_mean_step": 0.0749999246001244,
+    "wasd_step_jitter": 0.000000238418579101562
+  },
+  "physics_ticks_per_second": 60,
+  "shooting": {
+    "weapon_pistol": {
+      "base_spread_degrees": 1.2,
+      "distance": 18.0,
+      "normal_hit_rate": 1.0,
+      "pellets": 1,
+      "precise_aim_hit_rate": 1.0,
+      "sustained_max_spread_hit_rate": 0.7045
+    },
+    "weapon_rifle": {
+      "base_spread_degrees": 0.8,
+      "distance": 26.0,
+      "normal_hit_rate": 1.0,
+      "pellets": 1,
+      "precise_aim_hit_rate": 1.0,
+      "sustained_max_spread_hit_rate": 0.4415
+    },
+    "weapon_shotgun": {
+      "base_spread_degrees": 6.5,
+      "distance": 12.0,
+      "normal_hit_rate": 0.57025,
+      "pellets": 8,
+      "precise_aim_hit_rate": 1.0,
+      "sustained_max_spread_hit_rate": 0.2835
+    },
+    "weapon_smg": {
+      "base_spread_degrees": 2.1,
+      "distance": 15.0,
+      "normal_hit_rate": 1.0,
+      "pellets": 1,
+      "precise_aim_hit_rate": 1.0,
+      "sustained_max_spread_hit_rate": 0.67175
+    }
+  }
+}

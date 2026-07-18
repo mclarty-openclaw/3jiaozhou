@@ -33,9 +33,12 @@ func run(context) -> void:
 		context.assert_approx(enemy.move_speed, 2.4, "foreman uses release movement speed")
 		context.assert_approx(enemy.sight_distance, 23.0, "foreman uses release sight range")
 		context.assert_equal(enemy.weapon.definition_id, &"weapon_shotgun", "foreman uses its release weapon")
+		context.assert_approx(enemy.weapon.damage, 2.0, "enemy ranged damage is tuned separately from the player weapon")
+		context.assert_approx(enemy.weapon.rounds_per_minute, 37.5, "enemy ranged fire cadence leaves a readable response window")
 		context.assert_true(enemy.get_node_or_null("ApprovedPrototypeVisual") != null, "enemy renders its approved character model")
 		context.assert_true(enemy.configure_prototype(&"enemy_hound"), "hound prototype loads")
 		context.assert_equal(enemy.attack_mode, &"melee", "hound uses melee instead of a pistol hitscan")
+		context.assert_approx(enemy.melee_damage, 10.8, "melee damage leaves time for the player to disengage")
 		var melee_target = load("res://src/gameplay/characters/target_dummy.gd").new()
 		context.assert_true(enemy.request_melee_attack(0.0, melee_target, 1.0).accepted, "hound can perform an in-range melee attack")
 		context.assert_true(melee_target.health_state.health < melee_target.health_state.max_health, "melee attack damages its target")
@@ -48,6 +51,40 @@ func run(context) -> void:
 	enemy.free()
 
 	var brain = brain_script.new()
+	context.assert_true(brain_script.has_method("yaw_for_world_direction"), "enemy movement exposes forward-facing yaw")
+	if brain_script.has_method("yaw_for_world_direction"):
+		var travel_direction := Vector3(0.2, 0.0, -1.0).normalized()
+		var travel_yaw: float = brain_script.yaw_for_world_direction(travel_direction)
+		var perception_forward := Basis(Vector3.UP, travel_yaw) * Vector3.FORWARD
+		context.assert_true(
+			perception_forward.dot(travel_direction) > 0.99,
+			"moving enemy keeps its perception cone facing its travel direction"
+		)
+	context.assert_true(brain_script.has_method("combat_motion_offset"), "enemy AI exposes range-aware combat movement")
+	context.assert_true(brain_script.has_method("target_in_attack_range"), "enemy AI gates attacks by weapon range")
+	context.assert_true(brain_script.has_method("clamp_to_patrol_leash"), "enemy AI keeps pursuit inside its patrol region")
+	if brain_script.has_method("combat_motion_offset"):
+		context.assert_true(
+			brain_script.combat_motion_offset(Vector3(0.0, 0.0, -14.0), &"ranged", 10.0).z < 0.0,
+			"ranged enemy approaches a distant visible target"
+		)
+		context.assert_true(
+			brain_script.combat_motion_offset(Vector3(0.0, 0.0, -6.0), &"ranged", 10.0).is_zero_approx(),
+			"ranged enemy holds inside its useful firing band"
+		)
+		context.assert_true(
+			brain_script.combat_motion_offset(Vector3(0.0, 0.0, -2.0), &"ranged", 10.0).z > 0.0,
+			"ranged enemy backs away from a target that gets too close"
+		)
+	if brain_script.has_method("target_in_attack_range"):
+		context.assert_true(brain_script.target_in_attack_range(9.0, &"ranged", 10.0, 0.0), "ranged enemy fires inside effective range")
+		context.assert_false(brain_script.target_in_attack_range(11.0, &"ranged", 10.0, 0.0), "ranged enemy does not waste ammunition beyond effective range")
+	if brain_script.has_method("clamp_to_patrol_leash"):
+		context.assert_equal(
+			brain_script.clamp_to_patrol_leash(Vector3(20.0, 0.0, 0.0), Vector3.ZERO, 12.0),
+			Vector3(12.0, 0.0, 0.0),
+			"pursuit target is clamped to the authored patrol leash"
+		)
 	brain.configure(2.0, 1.0)
 	context.assert_equal(brain.state, &"PATROL", "enemy begins patrolling")
 	context.assert_true(brain.investigate(Vector3(4, 0, 2)), "noise sends living enemy to investigate")
@@ -57,9 +94,14 @@ func run(context) -> void:
 	context.assert_equal(brain.state, &"SEARCH", "arrival at investigated noise begins bounded search")
 	brain.advance_state(2.0)
 	brain.advance_state(1.0)
+	context.assert_equal(brain.state, &"RETURN", "noise investigation returns toward the patrol origin")
+	brain.arrive_at_destination()
 	context.assert_equal(brain.state, &"PATROL", "noise investigation eventually returns to patrol")
 	brain.acquire_target(Vector3(3, 0, 1))
 	context.assert_equal(brain.state, &"ENGAGE", "visible target enters engage")
+	brain.advance_state(0.4)
+	brain.acquire_target(Vector3(2, 0, 1))
+	context.assert_approx(brain.state_elapsed, 0.4, "continuous sight does not restart the enemy reaction window")
 	brain.lose_target()
 	context.assert_equal(brain.state, &"SEARCH", "lost target enters bounded search")
 	brain.advance_state(1.9)
@@ -67,7 +109,9 @@ func run(context) -> void:
 	brain.advance_state(0.1)
 	context.assert_equal(brain.state, &"RETURN", "search timeout returns toward patrol")
 	brain.advance_state(1.0)
-	context.assert_equal(brain.state, &"PATROL", "return completes back at patrol")
+	context.assert_equal(brain.state, &"RETURN", "return state persists until the patrol origin is reached")
+	brain.arrive_at_destination()
+	context.assert_equal(brain.state, &"PATROL", "arrival at the patrol origin completes return")
 	var target_script := load("res://src/gameplay/characters/target_dummy.gd")
 	var target = target_script.new()
 	queried_target = target

@@ -52,7 +52,8 @@ func request_fire(
 	now_seconds: float,
 	aim_direction: Vector3,
 	battle_seed: int,
-	hit_query: Callable = Callable()
+	hit_query: Callable = Callable(),
+	spread_multiplier := 1.0
 ) -> Dictionary:
 	if not actor_weapons.has(actor_id):
 		return _rejected(&"unknown_actor")
@@ -64,7 +65,7 @@ func request_fire(
 		return _rejected(fire_result.reason)
 	var direction := FireSolutionScript.calculate_direction(
 		aim_direction,
-		float(fire_result.spread),
+		float(fire_result.spread) * clampf(float(spread_multiplier), 0.0, 1.0),
 		battle_seed,
 		int(fire_result.shot_index)
 	)
@@ -80,7 +81,7 @@ func request_fire(
 		for pellet_index: int in range(weapon.pellets):
 			var pellet_direction := FireSolutionScript.calculate_direction(
 				aim_direction,
-				float(fire_result.spread),
+				float(fire_result.spread) * clampf(float(spread_multiplier), 0.0, 1.0),
 				battle_seed,
 				int(fire_result.shot_index) * 31 + pellet_index
 			)

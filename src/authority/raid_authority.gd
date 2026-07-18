@@ -19,6 +19,7 @@ func request_fire(
 	_now_seconds: float,
 	_aim_direction: Vector3,
 	_battle_seed: int,
-	_hit_query: Callable = Callable()
+	_hit_query: Callable = Callable(),
+	_spread_multiplier := 1.0
 ) -> Dictionary:
 	return {"accepted": false, "reason": &"not_implemented", "events": []}

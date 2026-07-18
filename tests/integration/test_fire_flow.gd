@@ -30,6 +30,35 @@ func run(context) -> void:
 		"fire event carries authoritative weapon damage"
 	)
 	context.assert_equal(weapon.current_ammo, 1, "authority owns ammunition mutation")
+	var normal_accuracy_weapon = runtime_script.new()
+	normal_accuracy_weapon.configure({
+		"magazine_size": 12,
+		"rounds_per_minute": 600.0,
+		"ammo": 1,
+		"damage": 24.0,
+		"base_spread": 2.0,
+	})
+	var normal_accuracy_authority = authority_script.new()
+	normal_accuracy_authority.register_actor("normal_accuracy", normal_accuracy_weapon)
+	var normal_accuracy_result: Dictionary = normal_accuracy_authority.request_fire(
+		"normal_accuracy", 0.0, Vector3.FORWARD, 99
+	)
+	var aimed_weapon = runtime_script.new()
+	aimed_weapon.configure({
+		"magazine_size": 12,
+		"rounds_per_minute": 600.0,
+		"ammo": 1,
+		"damage": 24.0,
+		"base_spread": 2.0,
+	})
+	var aimed_authority = authority_script.new()
+	aimed_authority.register_actor("aimed", aimed_weapon)
+	var aimed_result: Dictionary = aimed_authority.request_fire(
+		"aimed", 0.0, Vector3.FORWARD, 99, Callable(), 0.55
+	)
+	var normal_deviation := Vector3.FORWARD.angle_to(normal_accuracy_result.events[0].direction)
+	var aimed_deviation := Vector3.FORWARD.angle_to(aimed_result.events[0].direction)
+	context.assert_true(aimed_deviation < normal_deviation, "precise aim narrows authoritative shot spread")
 
 	var early_result: Dictionary = authority.request_fire("player", 0.01, Vector3.FORWARD, 99)
 	context.assert_false(early_result.accepted, "authority rejects rate-limited fire")

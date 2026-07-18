@@ -84,6 +84,10 @@ func run(context) -> void:
 		motor_script.has_method("marker_position"),
 		"click marker placement clears the ground surface"
 	)
+	context.assert_true(
+		motor_script.has_method("resolve_move_speed"),
+		"player motor exposes aim-aware movement speed"
+	)
 	if motor_script.has_method("resolve_movement_direction"):
 		var click_direction: Vector2 = motor_script.resolve_movement_direction(
 			Vector3.ZERO, Vector2.ZERO, true, Vector3(3.0, 0.0, 4.0), 0.2
@@ -106,6 +110,17 @@ func run(context) -> void:
 		context.assert_true(
 			motor_script.marker_position(Vector3.ZERO).y > 0.1,
 			"destination marker sits above the graybox ground top"
+		)
+	if motor_script.has_method("resolve_move_speed"):
+		context.assert_approx(
+			motor_script.resolve_move_speed(4.5, false, true, 1.5, 0.65),
+			2.925,
+			"precise aim slows movement for stable shooting"
+		)
+		context.assert_approx(
+			motor_script.resolve_move_speed(4.5, true, false, 1.5, 0.65),
+			6.75,
+			"sprint speed remains unchanged outside precise aim"
 		)
 	input_source.free()
 	context.complete_suite()

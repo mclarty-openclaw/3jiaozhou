@@ -19,6 +19,8 @@ signal damaged_from(source_direction: Vector3)
 
 @export var walk_speed := 4.5
 @export var sprint_multiplier := 1.5
+@export var aim_move_multiplier := 0.65
+@export var aim_spread_multiplier := 0.55
 @export var click_arrival_distance := 0.25
 @export var input_source_path: NodePath = ^"PlayerInputSource"
 @export var click_marker_path: NodePath = ^"ClickMarker"
@@ -95,7 +97,13 @@ func _physics_process(delta: float) -> void:
 		current_intent.sprint_held,
 		current_intent.wants_aim
 	)
-	var speed := walk_speed * (sprint_multiplier if is_sprinting else 1.0)
+	var speed := resolve_move_speed(
+		walk_speed,
+		is_sprinting,
+		current_intent.wants_aim,
+		sprint_multiplier,
+		aim_move_multiplier
+	)
 	velocity.x = move_direction.x * speed
 	velocity.z = move_direction.y * speed
 	velocity.y = 0.0
@@ -157,7 +165,8 @@ func _process_combat() -> void:
 		Time.get_ticks_msec() / 1000.0,
 		aim_direction,
 		battle_seed,
-		Callable(self, "_query_weapon_hit")
+		Callable(self, "_query_weapon_hit"),
+		aim_spread_multiplier if current_intent.wants_aim else 1.0
 	)
 	if not result.accepted:
 		return
@@ -357,3 +366,15 @@ static func resolve_sprint(
 
 static func marker_position(destination: Vector3) -> Vector3:
 	return destination + Vector3.UP * 0.13
+
+
+static func resolve_move_speed(
+	base_speed: float,
+	is_sprinting: bool,
+	is_aiming: bool,
+	sprint_scale: float,
+	aim_scale: float
+) -> float:
+	if is_aiming:
+		return base_speed * clampf(aim_scale, 0.0, 1.0)
+	return base_speed * (maxf(1.0, sprint_scale) if is_sprinting else 1.0)

@@ -16,6 +16,7 @@ const DIRECTION_ORDER := [
 @export var idle_bob_speed := 2.4
 @export var moving_bob_height := 0.075
 @export var moving_bob_speed := 8.0
+@export var direction_hysteresis_degrees := 4.0
 
 var base_y := 0.0
 var elapsed := 0.0
@@ -67,7 +68,11 @@ func face_world_direction(world_direction: Vector3, camera: Camera3D) -> void:
 		return
 	var actor_position := global_position
 	var screen_direction := camera.unproject_position(actor_position + flat_direction.normalized()) - camera.unproject_position(actor_position)
-	var next_direction := direction_name_from_screen_vector(screen_direction)
+	var next_direction := direction_name_with_hysteresis(
+		screen_direction,
+		current_direction,
+		direction_hysteresis_degrees
+	)
 	if next_direction == current_direction:
 		return
 	current_direction = next_direction
@@ -80,6 +85,22 @@ static func direction_name_from_screen_vector(screen_direction: Vector2) -> Stri
 	var angle := atan2(screen_direction.x, -screen_direction.y)
 	var octant := posmod(roundi(angle / (PI * 0.25)), DIRECTION_ORDER.size())
 	return DIRECTION_ORDER[octant]
+
+
+static func direction_name_with_hysteresis(
+	screen_direction: Vector2,
+	current: StringName,
+	hysteresis_degrees: float
+) -> StringName:
+	if screen_direction.length_squared() < 0.0001 or not DIRECTION_ORDER.has(current):
+		return direction_name_from_screen_vector(screen_direction)
+	var angle := atan2(screen_direction.x, -screen_direction.y)
+	var current_angle: float = DIRECTION_ORDER.find(current) * PI * 0.25
+	var difference := absf(wrapf(angle - current_angle, -PI, PI))
+	var switch_threshold := PI * 0.125 + deg_to_rad(maxf(0.0, hysteresis_degrees))
+	if difference <= switch_threshold:
+		return current
+	return direction_name_from_screen_vector(screen_direction)
 
 
 func _refresh_directional_texture() -> void:

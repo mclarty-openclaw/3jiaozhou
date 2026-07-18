@@ -26,6 +26,11 @@ signal combat_noise(source_position: Vector3)
 @export var perception_interval := 0.15
 @export var hearing_radius := 12.0
 @export var attack_mode: StringName = &"ranged"
+@export var reaction_delay := 0.6
+@export var patrol_leash_distance := 12.0
+@export var ranged_damage_multiplier := 0.2
+@export var ranged_fire_rate_multiplier := 0.5
+@export var melee_damage_multiplier := 0.6
 @export var melee_damage := 0.0
 @export var melee_range := 0.0
 @export var melee_cooldown := 1.0
@@ -34,6 +39,8 @@ var state: StringName = PATROL
 var state_elapsed := 0.0
 var last_known_position := Vector3.ZERO
 var has_last_known_position := false
+var patrol_origin := Vector3.ZERO
+var has_patrol_origin := false
 var perception_elapsed := 0.0
 var target_actor: Node3D
 var health_state = HealthStateScript.new()
@@ -71,6 +78,7 @@ func _init() -> void:
 
 func _ready() -> void:
 	add_to_group("enemy_ai")
+	_capture_patrol_origin()
 	if get_node_or_null("ApprovedPrototypeVisual") == null:
 		configure_prototype(prototype_id)
 	AnimationCatalogScript.configure(animation_player)
@@ -96,15 +104,15 @@ func configure_prototype(new_prototype_id: StringName) -> bool:
 	hearing_radius = float(definition.hearing_radius)
 	sight_distance = float(definition.sight_range)
 	attack_mode = definition.attack_mode
-	melee_damage = float(definition.melee_damage)
+	melee_damage = float(definition.melee_damage) * melee_damage_multiplier
 	melee_range = float(definition.melee_range)
 	health_state.configure(float(definition.max_health), float(definition.armor))
 	weapon.configure({
 		"definition_id": definition.weapon_id,
 		"magazine_size": weapon_definition.magazine_size,
-		"rounds_per_minute": weapon_definition.rounds_per_minute,
+		"rounds_per_minute": weapon_definition.rounds_per_minute * ranged_fire_rate_multiplier,
 		"ammo": weapon_definition.magazine_size,
-		"damage": weapon_definition.damage,
+		"damage": weapon_definition.damage * ranged_damage_multiplier,
 		"pellets": weapon_definition.pellets,
 		"effective_range": weapon_definition.effective_range,
 		"base_spread": weapon_definition.spread_degrees,
@@ -152,6 +160,7 @@ func configure(new_search_duration: float, new_return_duration: float) -> void:
 	state = PATROL
 	state_elapsed = 0.0
 	has_last_known_position = false
+	_capture_patrol_origin()
 
 
 func investigate(position: Vector3) -> bool:
@@ -178,7 +187,7 @@ func acquire_target(position: Vector3) -> bool:
 	has_last_known_position = true
 	if state != ENGAGE:
 		_play_voice("alert")
-	_set_state(ENGAGE)
+		_set_state(ENGAGE)
 	return true
 
 
@@ -213,6 +222,9 @@ func lose_target() -> void:
 func arrive_at_destination() -> void:
 	if state == INVESTIGATE:
 		_set_state(SEARCH)
+	elif state == RETURN:
+		has_last_known_position = false
+		_set_state(PATROL)
 
 
 func on_noise_event(
@@ -233,7 +245,7 @@ func advance_state(delta: float) -> void:
 	state_elapsed += maxf(0.0, delta)
 	if state == SEARCH and state_elapsed + 0.0001 >= search_duration:
 		_set_state(RETURN)
-	elif state == RETURN and state_elapsed + 0.0001 >= return_duration:
+	elif state == RETURN and not has_patrol_origin and state_elapsed + 0.0001 >= return_duration:
 		has_last_known_position = false
 		_set_state(PATROL)
 
@@ -333,10 +345,12 @@ func _physics_process(delta: float) -> void:
 	action_animation_remaining = AnimationCatalogScript.advance_action_lock(action_animation_remaining, delta)
 	advance_state(delta)
 	_update_runtime_perception(delta)
-	if state in [INVESTIGATE, ENGAGE, SEARCH, RETURN] and has_last_known_position:
-		var motion_target := last_known_position
+	var has_motion_target := state in [INVESTIGATE, ENGAGE, SEARCH] and has_last_known_position
+	has_motion_target = has_motion_target or (state == RETURN and has_patrol_origin)
+	if has_motion_target:
+		var motion_target := _motion_target_position()
 		if navigation_agent != null:
-			navigation_agent.target_position = last_known_position
+			navigation_agent.target_position = motion_target
 			if not navigation_agent.is_navigation_finished():
 				motion_target = navigation_agent.get_next_path_position()
 		var offset := motion_target - global_position
@@ -344,7 +358,10 @@ func _physics_process(delta: float) -> void:
 		if offset.length() > 0.35:
 			velocity = offset.normalized() * move_speed
 			move_and_slide()
-			rotation.y = atan2(velocity.x, velocity.z)
+			var facing_direction := velocity
+			if state == ENGAGE and is_instance_valid(target_actor):
+				facing_direction = target_actor.global_position - global_position
+			rotation.y = yaw_for_world_direction(facing_direction)
 			if action_animation_remaining <= 0.0:
 				AnimationCatalogScript.play(animation_player, &"anim_hound_run" if prototype_id == &"enemy_hound" else &"anim_biped_run")
 		else:
@@ -352,6 +369,8 @@ func _physics_process(delta: float) -> void:
 			if action_animation_remaining <= 0.0:
 				AnimationCatalogScript.play(animation_player, _idle_animation())
 			arrive_at_destination()
+	else:
+		velocity = Vector3.ZERO
 	_update_sprite_facing()
 
 
@@ -383,12 +402,16 @@ func _update_runtime_perception(delta: float) -> void:
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
 	var collider = hit.get("collider")
 	var clear_sight: bool = collider == target_actor
-	var visible := observe_target(global_position, -global_transform.basis.z, target_actor.global_position, clear_sight)
-	if visible:
+	var observer_forward := -global_transform.basis.z
+	if state == ENGAGE:
+		observer_forward = target_actor.global_position - global_position
+	var visible := observe_target(global_position, observer_forward, target_actor.global_position, clear_sight)
+	if visible and state_elapsed + 0.0001 >= reaction_delay:
 		var now_seconds := Time.get_ticks_msec() / 1000.0
-		if attack_mode == &"melee":
-			request_melee_attack(now_seconds, target_actor, global_position.distance_to(target_actor.global_position))
-		else:
+		var target_distance := global_position.distance_to(target_actor.global_position)
+		if attack_mode == &"melee" and target_in_attack_range(target_distance, attack_mode, weapon.effective_range, melee_range):
+			request_melee_attack(now_seconds, target_actor, target_distance)
+		elif attack_mode == &"ranged" and target_in_attack_range(target_distance, attack_mode, weapon.effective_range, melee_range):
 			var direction := (target_position - origin).normalized()
 			request_attack(now_seconds, direction, Callable(self, "_query_target_hit"))
 
@@ -411,6 +434,74 @@ func _idle_animation() -> StringName:
 	if prototype_id == &"enemy_hound":
 		return &"anim_hound_idle"
 	return &"anim_biped_idle_unarmed" if attack_mode == &"melee" else &"anim_biped_idle_longgun"
+
+
+func _capture_patrol_origin() -> void:
+	patrol_origin = global_position if is_inside_tree() else position
+	has_patrol_origin = true
+
+
+func _motion_target_position() -> Vector3:
+	if state == RETURN and has_patrol_origin:
+		return patrol_origin
+	if state == ENGAGE and is_instance_valid(target_actor):
+		var desired_position := global_position + combat_motion_offset(
+			target_actor.global_position - global_position,
+			attack_mode,
+			weapon.effective_range
+		)
+		return clamp_to_patrol_leash(desired_position, patrol_origin, patrol_leash_distance)
+	return last_known_position
+
+
+static func yaw_for_world_direction(world_direction: Vector3) -> float:
+	var flat_direction := Vector3(world_direction.x, 0.0, world_direction.z)
+	if flat_direction.length_squared() < 0.0001:
+		return 0.0
+	return atan2(-flat_direction.x, -flat_direction.z)
+
+
+static func combat_motion_offset(
+	to_target: Vector3,
+	mode: StringName,
+	effective_range: float
+) -> Vector3:
+	var flat_offset := Vector3(to_target.x, 0.0, to_target.z)
+	if flat_offset.length_squared() < 0.0001 or mode == &"melee":
+		return flat_offset
+	var distance := flat_offset.length()
+	var minimum_distance := maxf(1.5, effective_range * 0.35)
+	var maximum_distance := maxf(minimum_distance + 0.5, effective_range * 0.75)
+	if distance > maximum_distance:
+		return flat_offset
+	if distance < minimum_distance:
+		return -flat_offset.normalized() * (minimum_distance - distance + 0.75)
+	return Vector3.ZERO
+
+
+static func target_in_attack_range(
+	distance: float,
+	mode: StringName,
+	effective_range: float,
+	melee_attack_range: float
+) -> bool:
+	var maximum_distance := melee_attack_range if mode == &"melee" else effective_range
+	return distance >= 0.0 and distance <= maxf(0.0, maximum_distance)
+
+
+static func clamp_to_patrol_leash(
+	desired_position: Vector3,
+	origin: Vector3,
+	maximum_distance: float
+) -> Vector3:
+	var offset := desired_position - origin
+	offset.y = 0.0
+	var leash := maxf(0.0, maximum_distance)
+	if offset.length() <= leash:
+		return desired_position
+	var clamped := origin + offset.normalized() * leash
+	clamped.y = desired_position.y
+	return clamped
 
 
 func _play_voice(event_name: String) -> void:

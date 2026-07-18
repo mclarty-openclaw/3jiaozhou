@@ -62,6 +62,23 @@ func run(context) -> void:
 				directional_cases[screen_direction],
 				"screen direction maps to a distinct actor-facing image"
 			)
+	context.assert_true(
+		presenter_script.has_method("direction_name_with_hysteresis"),
+		"actor presenter exposes stable boundary-aware facing"
+	)
+	if presenter_script.has_method("direction_name_with_hysteresis"):
+		var boundary_jitter := Vector2(sin(deg_to_rad(24.0)), -cos(deg_to_rad(24.0)))
+		var committed_turn := Vector2(sin(deg_to_rad(30.0)), -cos(deg_to_rad(30.0)))
+		context.assert_equal(
+			presenter_script.direction_name_with_hysteresis(boundary_jitter, &"north", 4.0),
+			&"north",
+			"small pointer jitter at an octant boundary does not flicker the sprite"
+		)
+		context.assert_equal(
+			presenter_script.direction_name_with_hysteresis(committed_turn, &"north", 4.0),
+			&"northeast",
+			"a deliberate turn still switches to the next directional sprite"
+		)
 	var presenter_host := CharacterBody3D.new()
 	var presenter = presenter_script.new()
 	presenter.position.y = 1.0

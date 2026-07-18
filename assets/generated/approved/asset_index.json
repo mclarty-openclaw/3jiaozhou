@@ -1,7 +1,11 @@
 {
   "schema_version": 1,
-  "release_asset_count": 323,
+  "release_asset_count": 324,
   "assets": [
+    {
+      "id": "env_clinic_interior_floor",
+      "output": "assets/generated/approved/interiors/clinic/clinic_interior_floor.png"
+    },
     {
       "id": "portrait_player",
       "output": "assets/generated/approved/ui/portrait_player.png"

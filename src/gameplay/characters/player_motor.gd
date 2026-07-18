@@ -49,6 +49,7 @@ var action_animation_remaining := 0.0
 @onready var reload_sfx: AudioStreamPlayer3D = get_node_or_null("ReloadSFX")
 @onready var animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer")
 @onready var remaster_sprite: ActorSpritePresenter = get_node_or_null("RemasterSprite")
+@onready var navigation_agent: NavigationAgent3D = get_node_or_null("NavigationAgent3D")
 
 
 func _init() -> void:
@@ -77,20 +78,31 @@ func _physics_process(delta: float) -> void:
 	if current_intent.has_move_target:
 		has_click_destination = true
 		click_destination = current_intent.move_target
+		if navigation_agent != null:
+			navigation_agent.target_position = click_destination
 		_show_click_marker(click_destination)
 	if not current_intent.move.is_zero_approx():
-		has_click_destination = false
-		_hide_click_marker()
+		cancel_click_movement()
+	var movement_destination := click_destination
+	var movement_arrival_distance := click_arrival_distance
+	var navigation_path_available := (
+		has_click_destination
+		and navigation_agent != null
+		and navigation_agent.get_current_navigation_path().size() >= 2
+		and not navigation_agent.is_navigation_finished()
+	)
+	if navigation_path_available:
+		movement_destination = navigation_agent.get_next_path_position()
+		movement_arrival_distance = minf(click_arrival_distance, navigation_agent.path_desired_distance * 0.5)
 	var move_direction := resolve_movement_direction(
 		global_position,
 		current_intent.move,
 		has_click_destination,
-		click_destination,
-		click_arrival_distance
+		movement_destination,
+		movement_arrival_distance
 	)
-	if has_click_destination and move_direction.is_zero_approx():
-		has_click_destination = false
-		_hide_click_marker()
+	if has_click_destination and _click_destination_reached(move_direction):
+		cancel_click_movement()
 	var is_sprinting := resolve_sprint(
 		current_intent.wants_sprint,
 		has_click_destination,
@@ -142,6 +154,22 @@ func _show_click_marker(destination: Vector3) -> void:
 func _hide_click_marker() -> void:
 	if click_marker != null:
 		click_marker.visible = false
+
+
+func cancel_click_movement() -> void:
+	has_click_destination = false
+	click_destination = global_position
+	if navigation_agent != null and navigation_agent.is_inside_tree():
+		navigation_agent.target_position = global_position
+	_hide_click_marker()
+
+
+func _click_destination_reached(move_direction: Vector2) -> bool:
+	if global_position.distance_to(click_destination) <= click_arrival_distance:
+		return true
+	if navigation_agent == null:
+		return move_direction.is_zero_approx()
+	return navigation_agent.is_navigation_finished() and move_direction.is_zero_approx()
 
 
 func _process_combat() -> void:

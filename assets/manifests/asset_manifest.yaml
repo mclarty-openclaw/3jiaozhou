@@ -7514,3 +7514,26 @@ assets:
     duration: 0.235
     channels: 2
     file_size: 7541
+- id: env_clinic_interior_floor
+  kind: image
+  family: environment_texture
+  budget_class: environment_texture
+  purpose: production clinic interior floor and furnishing texture
+  status: approved
+  release: true
+  output: assets/generated/approved/interiors/clinic/clinic_interior_floor.png
+  license:
+    basis: original_project_asset
+    redistributable: true
+  provenance:
+    provider: codex_imagegen
+    prompt_sha256: fa8c4918d7828246b5a517a96c3262151cdb8728a2b8bfe14905ab1b0afe5a6f
+    source_sha256: 295c37d0ed4e8cdca2aae10b1123acb5b4bdf1f0c92b3a3e71d732299221e8bc
+    generated_at: '2026-07-18T12:00:00+08:00'
+    reviewer: implementation_review
+    review_evidence: assets/generated/approved/review/asset_review.json
+    provider_job_id: exec-fb5308c6-26b7-4999-8467-0796d0949f47
+  metrics:
+    width: 1484
+    height: 1060
+    file_size: 2978436

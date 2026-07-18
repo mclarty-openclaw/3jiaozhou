@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://src/gameplay/maps/scrapyard_controller.gd" id="1_controller"]
 [ext_resource type="PackedScene" path="res://scenes/characters/player/player.tscn" id="2_player"]
@@ -16,6 +16,8 @@
 [ext_resource type="AudioStream" path="res://assets/generated/approved/audio/music/bgm_raid_combat_layer.ogg" id="14_combat_music"]
 [ext_resource type="PackedScene" path="res://scenes/vfx/gameplay_vfx.tscn" id="15_vfx"]
 [ext_resource type="PackedScene" path="res://scenes/visual/remaster_environment.tscn" id="16_remaster_environment"]
+[ext_resource type="PackedScene" path="res://scenes/interiors/clinic/clinic_interior.tscn" id="17_clinic_interior"]
+[ext_resource type="Script" path="res://src/gameplay/interaction/building_portal.gd" id="18_building_portal"]
 
 [sub_resource type="Environment" id="Environment_scrapyard"]
 background_mode = 1
@@ -62,6 +64,20 @@ radius = 2.6
 height = 2.0
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_scrapyard"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_clinic_door"]
+albedo_color = Color(0.12, 0.42, 0.38, 1)
+metallic = 0.28
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="Mesh_clinic_door"]
+size = Vector3(1.35, 2.05, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape_clinic_door"]
+size = Vector3(1.9, 2.25, 0.2)
+
+[sub_resource type="BoxShape3D" id="Shape_clinic_portal"]
+size = Vector3(2.5, 2.3, 1.2)
 
 [node name="Scrapyard" type="Node3D"]
 script = ExtResource("1_controller")
@@ -139,6 +155,46 @@ shape = SubResource("Shape_ground")
 
 [node name="Interactables" type="Node3D" parent="."]
 
+[node name="ClinicInterior" parent="." instance=ExtResource("17_clinic_interior")]
+position = Vector3(160, 0, 0)
+
+[node name="ClinicExteriorPortal" type="Area3D" parent="."]
+position = Vector3(2, 0, -11.78)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("18_building_portal")
+interior_id = &"clinic"
+entering = true
+interaction_distance = 1.85
+door_collision_path = NodePath("DoorBlocker/Collision")
+
+[node name="InteractionShape" type="CollisionShape3D" parent="ClinicExteriorPortal"]
+position = Vector3(0, 1.15, 0)
+shape = SubResource("Shape_clinic_portal")
+disabled = true
+
+[node name="DoorPivot" type="Node3D" parent="ClinicExteriorPortal"]
+position = Vector3(-0.675, 0, -3.05)
+
+[node name="DoorBody" type="StaticBody3D" parent="ClinicExteriorPortal/DoorPivot"]
+position = Vector3(0.675, 1.025, 0)
+collision_layer = 0
+
+[node name="Mesh" type="MeshInstance3D" parent="ClinicExteriorPortal/DoorPivot/DoorBody"]
+mesh = SubResource("Mesh_clinic_door")
+material_override = SubResource("Mat_clinic_door")
+
+[node name="Collision" type="CollisionShape3D" parent="ClinicExteriorPortal/DoorPivot/DoorBody"]
+shape = SubResource("Shape_clinic_door")
+disabled = true
+
+[node name="DoorBlocker" type="StaticBody3D" parent="ClinicExteriorPortal"]
+position = Vector3(0, 1.125, 0)
+collision_layer = 1
+
+[node name="Collision" type="CollisionShape3D" parent="ClinicExteriorPortal/DoorBlocker"]
+shape = SubResource("Shape_clinic_door")
+
 [node name="PlayerSpawn" type="Marker3D" parent="."]
 position = Vector3(0, 0.1, -21)
 
@@ -184,3 +240,16 @@ shape = SubResource("Shape_extract")
 [node name="InventoryScreen" parent="." instance=ExtResource("6_inventory")]
 
 [node name="RaidResultScreen" parent="." instance=ExtResource("7_result")]
+
+[node name="InteriorTransition" type="CanvasLayer" parent="."]
+layer = 40
+
+[node name="Fade" type="ColorRect" parent="InteriorTransition"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.018, 0.027, 0.028, 1)

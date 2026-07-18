@@ -351,6 +351,13 @@ material_override = SubResource("Mat_marker")
 [node name="PlayerInputSource" type="Node" parent="."]
 script = ExtResource("2_input")
 
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.18
+target_desired_distance = 0.24
+radius = 0.42
+height = 1.55
+path_height_offset = 0.1
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 root_node = NodePath("../Visual")
 

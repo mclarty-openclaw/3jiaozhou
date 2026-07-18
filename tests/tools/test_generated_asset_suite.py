@@ -31,7 +31,7 @@ class GeneratedAssetSuiteTests(unittest.TestCase):
 
     def test_full_suite_has_distinct_non_placeholder_outputs(self):
         release_assets = [asset for asset in self.manifest["assets"] if asset.get("release")]
-        self.assertEqual(len(release_assets), 323)
+        self.assertEqual(len(release_assets), 324)
         outputs = [asset["output"] for asset in release_assets]
         self.assertEqual(len(outputs), len(set(outputs)))
         self.assertFalse(any("placeholder" in output.lower() for output in outputs))

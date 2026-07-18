@@ -7,6 +7,7 @@ classes:
   ui_icon: {max_width: 128, max_height: 128, max_file_size: 250000}
   minimap: {max_width: 1024, max_height: 1024, max_file_size: 2000000}
   keyart: {max_width: 1920, max_height: 1080, max_file_size: 8000000}
+  environment_texture: {max_width: 2048, max_height: 1536, max_file_size: 8000000}
   character_player: {triangles_lod0: 12000, triangles_lod1: 6000, triangles_lod2: 2500, materials: 2, required_lods: 3, max_file_size: 15000000}
   character_biped_enemy: {triangles_lod0: 8000, triangles_lod1: 4000, triangles_lod2: 1600, materials: 1, required_lods: 3, max_file_size: 12000000}
   character_hound: {triangles_lod0: 6000, triangles_lod1: 3000, triangles_lod2: 1200, materials: 1, required_lods: 3, max_file_size: 10000000}

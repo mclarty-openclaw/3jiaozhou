@@ -33,6 +33,7 @@ IMAGEGEN_RECORDS = {
     "img_keyart_base_dusk": ("exec-5913b0bc-759d-4bb0-b251-7deafab521ff", "Graytail at the safe workshop base at dusk, stash, supply cabinet, workbench and distant scrapyard gate"),
     "img_keyart_scrapyard_raid": ("exec-ea3c8f2b-c14f-4b65-87d3-57a1038cb775", "high-isometric old scrapyard raid with warehouse, water tower, clinic, garage, checkpoint and scrap pit"),
     "img_keyart_raid_result": ("exec-d0d597bd-c4d1-4bd4-9d38-cd9dd5ac3184", "successful raid tabletop still life with backpack, scrap, bandage, ammunition, old watch and teal beacon"),
+    "env_clinic_interior_floor": ("exec-fb5308c6-26b7-4999-8467-0796d0949f47", "Use case: stylized-concept\nAsset type: production game environment texture\nInput image 1: style and material reference only; do not edit it\nPrimary request: a complete abandoned field-clinic interior floor plate for a 2.5D extraction shooter\nScene/backdrop: rectangular clinic room, aged cream-and-teal ceramic floor, grime, repaired metal panels, restrained rust and wear\nSubject: exact 90-degree overhead orthographic view of the entire rectangular floor; central south doorway threshold; reception counter along the west edge; two examination beds and a wheeled medical trolley along the east edge; medicine cabinets and shelves along the north edge; a small north-west storage nook; clear connected walkable paths from the south entrance to all loot locations\nStyle/medium: polished hand-painted game asset, gritty stylized realism, matching the teal, cream, rust, olive, and amber palette and material treatment of Image 1\nComposition/framing: strict top-down floor plan, entire 14:10 rectangular room fills the landscape canvas, all four room edges visible, no perspective and no isometric tilt\nLighting/mood: diffuse neutral overhead light with subtle emergency amber accents; readable tactical contrast\nConstraints: no characters; no text; no labels; no UI; no logos; no watermark; no roof; no exterior scenery; no black background; no perspective; no tall objects that hide the floor; keep broad clear walking lanes at least one third of the room width; texture must be usable directly on a horizontal plane mesh"),
 }
 
 PALETTE = [
@@ -408,7 +409,11 @@ def main():
             kind = asset["kind"]
             if kind == "image":
                 if asset_id in IMAGEGEN_RECORDS:
-                    output = APPROVED / "ui" / f"{asset_id}.png"
+                    output = (
+                        APPROVED / "interiors/clinic/clinic_interior_floor.png"
+                        if asset_id == "env_clinic_interior_floor"
+                        else APPROVED / "ui" / f"{asset_id}.png"
+                    )
                     width, height = png_dimensions(output)
                     job_id, prompt = IMAGEGEN_RECORDS[asset_id]
                     provider = "codex_imagegen"

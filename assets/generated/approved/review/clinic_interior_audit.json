@@ -1,0 +1,12 @@
+{
+  "door_open_rotation_radians": -1.45592534542084,
+  "enemy_ai_paused_and_resumed": true,
+  "godot_version": "4.7.1-stable (official)",
+  "indoor_navigation_points": 9,
+  "loot_transferred": 3,
+  "raid_continuity_preserved": true,
+  "roof_hidden_inside": true,
+  "scene_transition_round_trip": true,
+  "schema_version": 1,
+  "searchable_container_count": 3
+}

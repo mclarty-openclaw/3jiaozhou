@@ -31,7 +31,7 @@ func run(context) -> void:
 	if not index is Dictionary:
 		context.complete_suite()
 		return
-	context.assert_equal(index.get("release_asset_count", 0), 323, "asset index covers every release asset")
+	context.assert_equal(index.get("release_asset_count", 0), 324, "asset index covers every release asset")
 	for asset: Dictionary in index.get("assets", []):
 		var path := "res://%s" % String(asset.get("output", ""))
 		context.assert_true(ResourceLoader.exists(path), "approved resource is importable: %s" % path)

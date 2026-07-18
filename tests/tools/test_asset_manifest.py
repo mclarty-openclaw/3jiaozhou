@@ -179,6 +179,7 @@ class AssetManifestTests(unittest.TestCase):
         self.assertIn("ui_minimap_scrapyard", ids)
         self.assertNotIn("ref_map_scrapyard_visual_target", ids)
         self.assertEqual(counts["derived_runtime_image"], 1)
+        self.assertEqual(counts["environment_texture"], 1)
 
 
 if __name__ == "__main__":

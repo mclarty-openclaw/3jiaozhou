@@ -153,6 +153,7 @@ def design_catalog():
             budget_class = "ui_icon"
         assets.append(_catalog_entry(asset_id, "image", "runtime_image", budget_class))
     assets.append(_catalog_entry("ui_minimap_scrapyard", "image", "derived_runtime_image", "minimap"))
+    assets.append(_catalog_entry("env_clinic_interior_floor", "image", "environment_texture", "environment_texture"))
     character_budget_classes = {
         "char_player_graytail": "character_player",
         "enemy_rummager": "character_biped_enemy",

@@ -9,6 +9,7 @@ from PIL import Image, ImageStat
 
 ROOT = Path(__file__).resolve().parents[2]
 REMASTER = ROOT / "assets/generated/approved/remaster"
+CLINIC_INTERIOR = ROOT / "assets/generated/approved/interiors/clinic"
 
 LANDMARKS = (
     "landmark_warehouse",
@@ -62,6 +63,29 @@ PROPS = (
 
 
 class RemasterQualityTests(unittest.TestCase):
+    def test_clinic_interior_uses_detailed_formal_art_and_runtime_capture(self):
+        floor_path = CLINIC_INTERIOR / "clinic_interior_floor.png"
+        self.assertTrue(floor_path.exists(), floor_path)
+        with Image.open(floor_path) as image:
+            self.assertGreaterEqual(image.width, 1400)
+            self.assertGreaterEqual(image.height, 1000)
+            rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
+            self.assertGreater(float(np.mean(np.std(rgb, axis=(0, 1)))), 35.0)
+            sampled = rgb[::4, ::4].reshape(-1, 3)
+            self.assertGreater(len(np.unique(sampled, axis=0)), 20000)
+        scene = (ROOT / "scenes/interiors/clinic/clinic_interior.tscn").read_text(encoding="utf-8")
+        self.assertIn("clinic_interior_floor.png", scene)
+        self.assertIn("InteriorContainers", scene)
+        capture_path = ROOT / "assets/generated/approved/review/clinic_interior_runtime.png"
+        self.assertTrue(capture_path.exists(), capture_path)
+        if capture_path.exists():
+            with Image.open(capture_path) as image:
+                self.assertEqual(image.size, (1280, 800))
+                rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
+                self.assertGreater(float(np.mean(np.std(rgb, axis=(0, 1)))), 30.0)
+                sampled = rgb[::4, ::4].reshape(-1, 3)
+                self.assertGreater(len(np.unique(sampled, axis=0)), 8000)
+
     def test_ground_map_is_detailed_and_map_sized(self):
         path = REMASTER / "environment/ground_map.png"
         self.assertTrue(path.exists(), path)

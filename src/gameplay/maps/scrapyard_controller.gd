@@ -47,6 +47,8 @@ var checkpoint_elapsed := 0.0
 var resumed_elapsed := 0.0
 var tutorial = TutorialFlowScript.new()
 var tutorial_start_position := Vector3.ZERO
+var current_interior_id: StringName = &""
+var building_transitioning := false
 
 @onready var fixed_geometry: Node3D = $FixedGeometry
 @onready var dynamic_actors: Node3D = $DynamicActors
@@ -64,6 +66,12 @@ var tutorial_start_position := Vector3.ZERO
 @onready var extraction_failure_sfx: AudioStreamPlayer = $ExtractionFailureSFX
 @onready var combat_music: AudioStreamPlayer = $CombatMusic
 @onready var remaster_environment: RemasterEnvironment = $RemasterEnvironment
+@onready var scrapyard_wind: AudioStreamPlayer = $ScrapyardWind
+@onready var clinic_interior: ClinicInterior = $ClinicInterior
+@onready var clinic_exterior_portal: BuildingPortal = $ClinicExteriorPortal
+@onready var clinic_exit_portal: BuildingPortal = $ClinicInterior/ExitPortal
+@onready var interior_transition: ColorRect = $InteriorTransition/Fade
+@onready var world_environment: WorldEnvironment = $WorldEnvironment
 
 
 func _ready() -> void:
@@ -79,6 +87,10 @@ func _ready() -> void:
 	_assign_navigation_mesh()
 	_spawn_containers()
 	_spawn_enemies()
+	clinic_interior.configure_for_raid(raid_seed)
+	clinic_interior.set_interior_active(false)
+	clinic_exterior_portal.transition_requested.connect(_on_building_transition_requested)
+	clinic_exit_portal.transition_requested.connect(_on_building_transition_requested)
 	raid_state.start(900.0)
 	raid_state.elapsed = clampf(resumed_elapsed, 0.0, raid_state.duration)
 	player.damaged_from.connect(_on_player_damaged_from)
@@ -120,8 +132,10 @@ func _process(delta: float) -> void:
 		_show_raid_result()
 		_update_status()
 		return
-	_handle_container_interaction(delta)
-	_handle_extraction(delta)
+	var building_interaction_active := _handle_building_interaction()
+	if not building_interaction_active:
+		_handle_container_interaction(delta)
+		_handle_extraction(delta)
 	_update_combat_music()
 	if not tutorial.is_complete() and player.global_position.distance_to(tutorial_start_position) >= 2.0:
 		tutorial.record_event(&"movement_completed")
@@ -175,6 +189,165 @@ func enemy_prototype_id(index: int) -> StringName:
 	return ENEMY_PROTOTYPE_IDS[posmod(index, ENEMY_PROTOTYPE_IDS.size())]
 
 
+func _handle_building_interaction() -> bool:
+	if building_transitioning:
+		return true
+	var portal: BuildingPortal = _active_building_portal()
+	if portal == null or not portal.can_interact(player.global_position):
+		return false
+	last_feedback = portal.interaction_prompt()
+	if Input.is_action_just_pressed("interact"):
+		portal.request_transition(player.global_position)
+	return true
+
+
+func _active_building_portal() -> BuildingPortal:
+	if current_interior_id == &"clinic":
+		return clinic_exit_portal
+	if current_interior_id == &"":
+		return clinic_exterior_portal
+	return null
+
+
+func request_building_transition(interior_id: StringName, entering: bool) -> Dictionary:
+	if building_transitioning or raid_state.is_terminal() or player.health_state.is_dead:
+		return {"accepted": false, "reason": &"unavailable"}
+	if interior_id != &"clinic" or entering == (current_interior_id == &"clinic"):
+		return {"accepted": false, "reason": &"invalid_transition"}
+	var portal: BuildingPortal = clinic_exterior_portal if entering else clinic_exit_portal
+	if not portal.begin_open():
+		return {"accepted": false, "reason": &"door_busy"}
+	building_transitioning = true
+	player.set_raid_active(false)
+	if active_container != null and active_container.is_searching:
+		active_container.cancel_search()
+	active_container = null
+	_run_building_transition(interior_id, entering, portal)
+	return {"accepted": true, "reason": &"ok"}
+
+
+func _run_building_transition(
+	interior_id: StringName,
+	entering: bool,
+	portal: BuildingPortal
+) -> void:
+	if entering:
+		_fade_clinic_roof(0.0, 0.28)
+	await get_tree().create_timer(0.24).timeout
+	if not can_continue_building_transition(raid_state.is_terminal(), player.health_state.is_dead):
+		_abort_building_transition(portal)
+		return
+	await _fade_transition(1.0, 0.14)
+	if not can_continue_building_transition(raid_state.is_terminal(), player.health_state.is_dead):
+		_abort_building_transition(portal)
+		return
+	if entering:
+		enter_building_now(interior_id)
+	else:
+		exit_building_now(interior_id)
+	await get_tree().process_frame
+	await _fade_transition(0.0, 0.18)
+	portal.finish_transition()
+	if entering:
+		clinic_exit_portal.close_door()
+	else:
+		clinic_exterior_portal.close_door()
+	building_transitioning = false
+	player.set_raid_active(
+		can_continue_building_transition(raid_state.is_terminal(), player.health_state.is_dead)
+	)
+	last_feedback = "已进入废弃诊所，搜索医疗物资" if entering else "已离开废弃诊所"
+
+
+func can_continue_building_transition(raid_terminal: bool, player_dead: bool) -> bool:
+	return not raid_terminal and not player_dead
+
+
+func _abort_building_transition(portal: BuildingPortal) -> void:
+	portal.close_door()
+	building_transitioning = false
+	interior_transition.modulate.a = 0.0
+	var clinic_art := remaster_environment.get_node_or_null("Landmarks/Clinic") as Sprite3D
+	if clinic_art != null:
+		clinic_art.modulate.a = 1.0
+	player.set_raid_active(false)
+
+
+func enter_building_now(interior_id: StringName) -> Dictionary:
+	if interior_id != &"clinic" or current_interior_id != &"":
+		return {"accepted": false, "reason": &"invalid_transition"}
+	current_interior_id = interior_id
+	_set_outdoor_active(false)
+	clinic_interior.set_interior_active(true)
+	player.global_position = clinic_interior.to_global(clinic_interior.get_node("EntryMarker").position)
+	player.cancel_click_movement()
+	return {"accepted": true, "reason": &"ok"}
+
+
+func exit_building_now(interior_id: StringName) -> Dictionary:
+	if interior_id != &"clinic" or current_interior_id != interior_id:
+		return {"accepted": false, "reason": &"invalid_transition"}
+	clinic_interior.set_interior_active(false)
+	current_interior_id = &""
+	_set_outdoor_active(true)
+	player.global_position = Vector3(2.0, 0.1, -10.55)
+	player.cancel_click_movement()
+	var clinic_art := remaster_environment.get_node_or_null("Landmarks/Clinic") as Sprite3D
+	if clinic_art != null:
+		clinic_art.modulate.a = 1.0
+	return {"accepted": true, "reason": &"ok"}
+
+
+func capture_raid_continuity() -> Dictionary:
+	return {
+		"health": player.health_state.health,
+		"armor": player.health_state.armor,
+		"ammo": player.weapon.current_ammo,
+		"reserve": player.reserve_ammo,
+		"elapsed": raid_state.elapsed,
+		"carried_items": JSON.stringify(_serialized_carried_items()),
+	}
+
+
+func _set_outdoor_active(active: bool) -> void:
+	fixed_geometry.visible = active
+	remaster_environment.visible = active
+	dynamic_actors.visible = active
+	dynamic_actors.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+	interactables.visible = active
+	interactables.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+	extraction_west.visible = active
+	extraction_tunnel.visible = active
+	navigation_region.enabled = active
+	clinic_exterior_portal.visible = active
+	scrapyard_wind.volume_db = -21.0 if active else -60.0
+	if world_environment.environment != null:
+		world_environment.environment.fog_enabled = active
+		world_environment.environment.background_color = (
+			Color(0.075, 0.09, 0.095) if active else Color(0.025, 0.045, 0.043)
+		)
+
+
+func _fade_transition(target_alpha: float, duration: float) -> void:
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(interior_transition, "modulate:a", target_alpha, duration)
+	await tween.finished
+
+
+func _fade_clinic_roof(target_alpha: float, duration: float) -> void:
+	var clinic_art := remaster_environment.get_node_or_null("Landmarks/Clinic") as Sprite3D
+	if clinic_art == null:
+		return
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_property(clinic_art, "modulate:a", target_alpha, duration)
+
+
+func _on_building_transition_requested(interior_id: StringName, entering: bool) -> void:
+	request_building_transition(interior_id, entering)
+
+
 func _handle_container_interaction(delta: float) -> void:
 	var interacting := Input.is_action_pressed("interact")
 	if not interacting:
@@ -200,6 +373,9 @@ func _handle_container_interaction(delta: float) -> void:
 		var transfer := add_carried_items(pending_items)
 		if transfer.accepted:
 			active_container.take_all_items()
+			var clinic_marker := active_container.get_node_or_null("ClinicLootMarker") as Sprite3D
+			if clinic_marker != null:
+				clinic_marker.visible = false
 			last_feedback = "获得 %d 组物资" % pending_items.size()
 			pickup_sfx.play()
 			get_tree().call_group("gameplay_vfx", "burst", &"vfx_pickup", active_container.global_position + Vector3.UP)
@@ -250,7 +426,8 @@ func _handle_extraction(delta: float) -> void:
 func _nearest_container():
 	var nearest
 	var nearest_distance := 1.81
-	for container in interactables.get_children():
+	var container_root: Node = clinic_interior.containers if current_interior_id == &"clinic" else interactables
+	for container in container_root.get_children():
 		if container.contents_taken:
 			continue
 		var distance: float = player.global_position.distance_to(container.global_position)
@@ -269,10 +446,11 @@ func _nearby_extraction_zone():
 
 func _update_combat_music() -> void:
 	var engaged := false
-	for enemy in dynamic_actors.get_children():
-		if enemy.get("state") == &"ENGAGE":
-			engaged = true
-			break
+	if current_interior_id == &"":
+		for enemy in dynamic_actors.get_children():
+			if enemy.get("state") == &"ENGAGE":
+				engaged = true
+				break
 	combat_music.volume_db = move_toward(combat_music.volume_db, -20.0 if engaged else -80.0, 1.5)
 
 
@@ -286,6 +464,13 @@ func _has_item(definition_id: StringName) -> bool:
 func _update_status() -> void:
 	if hud == null:
 		return
+	var objective := "1–4 切换武器 · 撤往西门，或携保险丝进入排水隧道"
+	if current_interior_id == &"clinic":
+		objective = "搜索废弃诊所 · 回到南侧门离开"
+	var prompt := tutorial.current_prompt() if not tutorial.is_complete() else last_feedback
+	var portal: BuildingPortal = _active_building_portal()
+	if portal != null and portal.can_interact(player.global_position):
+		prompt = portal.interaction_prompt()
 	hud.present({
 		"health": roundi(player.health_state.health),
 		"armor": roundi(player.health_state.armor),
@@ -293,8 +478,8 @@ func _update_status() -> void:
 		"reserve": player.reserve_ammo,
 		"weight": _carried_weight(),
 		"time": floori(maxf(0.0, raid_state.duration - raid_state.elapsed)),
-		"objective": "1–4 切换武器 · 撤往西门，或携保险丝进入排水隧道",
-		"prompt": tutorial.current_prompt() if not tutorial.is_complete() else last_feedback,
+		"objective": objective,
+		"prompt": prompt,
 	})
 
 
@@ -505,7 +690,11 @@ func _build_warehouse(center: Vector3) -> void:
 func _build_clinic(center: Vector3) -> void:
 	var poi := _poi_root("Clinic", center, "废弃诊所")
 	_add_approved_landmark(poi, "landmark_clinic")
-	_add_box(poi, "Body", Vector3(0, 1.5, 0), Vector3(8, 3, 6), materials.cream)
+	_add_box(poi, "BackWall", Vector3(0, 1.5, -3), Vector3(8, 3, 0.35), materials.cream)
+	_add_box(poi, "LeftWall", Vector3(-4, 1.5, 0), Vector3(0.35, 3, 6), materials.cream)
+	_add_box(poi, "RightWall", Vector3(4, 1.5, 0), Vector3(0.35, 3, 6), materials.cream)
+	_add_box(poi, "FrontLeft", Vector3(-2.65, 1.5, 3), Vector3(2.7, 3, 0.35), materials.cream)
+	_add_box(poi, "FrontRight", Vector3(2.65, 1.5, 3), Vector3(2.7, 3, 0.35), materials.cream)
 	_add_box(poi, "Entrance", Vector3(0, 1.1, 3.05), Vector3(2.4, 2.2, 0.35), materials.teal, false)
 	_add_box(poi, "Roof", Vector3(0, 3.2, 0), Vector3(8.5, 0.35, 6.5), materials.steel, false)
 	_add_box(poi, "Sign", Vector3(0, 3.85, 2.7), Vector3(2.2, 0.55, 0.18), materials.teal, false)

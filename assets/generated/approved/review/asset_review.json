@@ -2,6 +2,7 @@
   "schema_version": 1,
   "reviewer": "implementation_review",
   "core_visuals": {
+    "env_clinic_interior_floor": "visually inspected for strict overhead composition, connected walkways, matching clinic palette and originality",
     "portrait_player": "visually inspected for subject, composition, text and originality",
     "portrait_enemy_rummager": "visually inspected for subject, composition, text and originality",
     "portrait_enemy_gunner": "visually inspected for subject, composition, text and originality",
@@ -27,6 +28,8 @@
   "remaster_runtime_capture": "assets/generated/approved/review/scrapyard_remaster_runtime.png",
   "remaster_overview_capture": "assets/generated/approved/review/remaster_overview.png",
   "directional_combat_runtime_capture": "assets/generated/approved/review/directional_combat_runtime.png",
+  "clinic_interior_runtime_capture": "assets/generated/approved/review/clinic_interior_runtime.png",
+  "clinic_interior_audit": "assets/generated/approved/review/clinic_interior_audit.json",
   "first_sortie_report": "assets/generated/approved/review/first_sortie_10_runs.json",
-  "release_asset_count": 323
+  "release_asset_count": 324
 }

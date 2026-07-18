@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3]
+[gd_scene load_steps=37 format=3]
 
 [ext_resource type="Script" path="res://src/gameplay/maps/scrapyard_controller.gd" id="1_controller"]
 [ext_resource type="PackedScene" path="res://scenes/characters/player/player.tscn" id="2_player"]
@@ -78,6 +78,33 @@ size = Vector3(1.9, 2.25, 0.2)
 
 [sub_resource type="BoxShape3D" id="Shape_clinic_portal"]
 size = Vector3(2.5, 2.3, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_clinic_beacon"]
+transparency = 1
+shading_mode = 0
+no_depth_test = true
+albedo_color = Color(0.12, 1, 0.48, 0.94)
+emission_enabled = true
+emission = Color(0.04, 1, 0.35, 1)
+emission_energy_multiplier = 4.2
+
+[sub_resource type="TorusMesh" id="Mesh_clinic_beacon_ring"]
+inner_radius = 1.05
+outer_radius = 1.28
+rings = 32
+ring_segments = 8
+
+[sub_resource type="BoxMesh" id="Mesh_clinic_cross_vertical"]
+size = Vector3(0.38, 1.5, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_clinic_cross_horizontal"]
+size = Vector3(1.5, 0.38, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_clinic_arrow_stem"]
+size = Vector3(0.24, 0.07, 1.05)
+
+[sub_resource type="BoxMesh" id="Mesh_clinic_arrow_head"]
+size = Vector3(0.24, 0.07, 0.72)
 
 [node name="Scrapyard" type="Node3D"]
 script = ExtResource("1_controller")
@@ -194,6 +221,66 @@ collision_layer = 1
 
 [node name="Collision" type="CollisionShape3D" parent="ClinicExteriorPortal/DoorBlocker"]
 shape = SubResource("Shape_clinic_door")
+
+[node name="EntranceBeacon" type="Node3D" parent="ClinicExteriorPortal"]
+
+[node name="GroundRing" type="MeshInstance3D" parent="ClinicExteriorPortal/EntranceBeacon"]
+position = Vector3(0, 0.13, 0)
+mesh = SubResource("Mesh_clinic_beacon_ring")
+material_override = SubResource("Mat_clinic_beacon")
+cast_shadow = 0
+
+[node name="GroundArrow" type="Node3D" parent="ClinicExteriorPortal/EntranceBeacon"]
+position = Vector3(0, 0.15, -0.1)
+
+[node name="Stem" type="MeshInstance3D" parent="ClinicExteriorPortal/EntranceBeacon/GroundArrow"]
+position = Vector3(0, 0, 0.38)
+mesh = SubResource("Mesh_clinic_arrow_stem")
+material_override = SubResource("Mat_clinic_beacon")
+cast_shadow = 0
+
+[node name="HeadLeft" type="MeshInstance3D" parent="ClinicExteriorPortal/EntranceBeacon/GroundArrow"]
+position = Vector3(-0.23, 0, -0.2)
+rotation_degrees = Vector3(0, -42, 0)
+mesh = SubResource("Mesh_clinic_arrow_head")
+material_override = SubResource("Mat_clinic_beacon")
+cast_shadow = 0
+
+[node name="HeadRight" type="MeshInstance3D" parent="ClinicExteriorPortal/EntranceBeacon/GroundArrow"]
+position = Vector3(0.23, 0, -0.2)
+rotation_degrees = Vector3(0, 42, 0)
+mesh = SubResource("Mesh_clinic_arrow_head")
+material_override = SubResource("Mat_clinic_beacon")
+cast_shadow = 0
+
+[node name="CrossVertical" type="MeshInstance3D" parent="ClinicExteriorPortal/EntranceBeacon"]
+position = Vector3(0, 3.15, 0)
+mesh = SubResource("Mesh_clinic_cross_vertical")
+material_override = SubResource("Mat_clinic_beacon")
+cast_shadow = 0
+
+[node name="CrossHorizontal" type="MeshInstance3D" parent="ClinicExteriorPortal/EntranceBeacon"]
+position = Vector3(0, 3.15, 0)
+mesh = SubResource("Mesh_clinic_cross_horizontal")
+material_override = SubResource("Mat_clinic_beacon")
+cast_shadow = 0
+
+[node name="EntranceLabel" type="Label3D" parent="ClinicExteriorPortal/EntranceBeacon"]
+position = Vector3(0, 3.95, 0)
+billboard = 1
+no_depth_test = true
+fixed_size = true
+text = "诊所入口 · E 进入"
+font_size = 18
+outline_size = 6
+modulate = Color(0.2, 1, 0.55, 1)
+
+[node name="EntranceLight" type="OmniLight3D" parent="ClinicExteriorPortal/EntranceBeacon"]
+position = Vector3(0, 2.1, 0)
+light_color = Color(0.1, 1, 0.42, 1)
+light_energy = 2.6
+omni_range = 6.5
+shadow_enabled = true
 
 [node name="PlayerSpawn" type="Marker3D" parent="."]
 position = Vector3(0, 0.1, -21)

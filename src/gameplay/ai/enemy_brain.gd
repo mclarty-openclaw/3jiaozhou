@@ -7,6 +7,7 @@ const HealthStateScript = preload("res://src/combat/health_state.gd")
 const WeaponRuntimeScript = preload("res://src/combat/weapon_runtime.gd")
 const LocalAuthorityScript = preload("res://src/authority/local_raid_authority.gd")
 const AnimationCatalogScript = preload("res://src/gameplay/animation/animation_catalog.gd")
+const GameplayVfxScript = preload("res://src/gameplay/vfx/gameplay_vfx.gd")
 
 const PATROL := &"PATROL"
 const INVESTIGATE := &"INVESTIGATE"
@@ -16,6 +17,7 @@ const RETURN := &"RETURN"
 const DEAD := &"DEAD"
 
 signal combat_noise(source_position: Vector3)
+signal ranged_shot_fired(source_position: Vector3)
 
 @export var prototype_id: StringName = &"enemy_gunner"
 @export var move_speed := 2.8
@@ -313,6 +315,21 @@ func request_attack(now_seconds: float, direction: Vector3, hit_query: Callable)
 		)
 		if remaster_sprite != null:
 			remaster_sprite.play_action(&"fire", 0.18)
+		var origin := (global_position if is_inside_tree() else position) + Vector3.UP * 1.15
+		var shot: Dictionary = GameplayVfxScript.describe_shot(result, origin, weapon.effective_range)
+		if not shot.confirmed_hit and hit_query.is_valid():
+			var presentation_hit: Dictionary = hit_query.call(shot.direction)
+			if presentation_hit.has("position"):
+				shot.end = Vector3(presentation_hit.position)
+		if is_inside_tree():
+			get_tree().call_group("gameplay_vfx", "show_shot", shot.origin, shot.end, true, shot.confirmed_hit)
+			get_tree().call_group(
+				"gameplay_vfx",
+				"burst",
+				StringName("vfx_muzzle_%s" % String(weapon.definition_id).trim_prefix("weapon_")),
+				origin
+			)
+		ranged_shot_fired.emit(origin)
 		combat_noise.emit(global_position if is_inside_tree() else position)
 	return result
 

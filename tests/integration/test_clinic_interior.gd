@@ -54,6 +54,20 @@ func run(context) -> void:
 		var scrapyard = scrapyard_scene.instantiate()
 		context.assert_true(scrapyard.get_node_or_null("ClinicInterior") != null, "scrapyard owns the clinic interior subscene")
 		context.assert_true(scrapyard.get_node_or_null("ClinicExteriorPortal") != null, "scrapyard owns the animated clinic entrance")
+		var portal := scrapyard.get_node_or_null("ClinicExteriorPortal") as Node3D
+		var beacon := scrapyard.get_node_or_null("ClinicExteriorPortal/EntranceBeacon") as Node3D
+		context.assert_true(beacon != null, "clinic entrance owns a persistent visual beacon")
+		if portal != null and beacon != null:
+			context.assert_equal(beacon.position, Vector3.ZERO, "clinic beacon local origin is the actual interaction point")
+			context.assert_true(beacon.get_node_or_null("GroundRing") != null, "clinic entrance has a glowing ground ring")
+			context.assert_true(beacon.get_node_or_null("GroundArrow") != null, "clinic entrance has a ground arrow pointing into the doorway")
+			context.assert_true(beacon.get_node_or_null("CrossVertical") != null, "clinic entrance repeats the green medical cross above the door")
+			context.assert_true(beacon.get_node_or_null("CrossHorizontal") != null, "clinic entrance medical cross has both bars")
+			context.assert_true(beacon.get_node_or_null("EntranceLight") != null, "clinic entrance casts a green beacon light")
+			var entrance_label := beacon.get_node_or_null("EntranceLabel") as Label3D
+			context.assert_true(entrance_label != null, "clinic entrance has an explicit interaction label")
+			if entrance_label != null:
+				context.assert_equal(entrance_label.text, "诊所入口 · E 进入", "clinic entrance label states where and how to enter")
 		context.assert_true(scrapyard.get_node_or_null("InteriorTransition") != null, "scrapyard owns a scene transition overlay")
 		context.assert_true(scrapyard.has_method("enter_building_now"), "scrapyard exposes a testable enter transition")
 		context.assert_true(scrapyard.has_method("exit_building_now"), "scrapyard exposes a testable exit transition")

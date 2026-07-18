@@ -1,0 +1,11 @@
+{
+  "clinic_beacon_aligned": true,
+  "damage_flash_visible": true,
+  "failures": [],
+  "friendly_tracer_count": 1,
+  "godot_version": "4.7.1-stable (official)",
+  "hit_marker_visible": true,
+  "hostile_tracer_count": 1,
+  "incoming_fire_visible": true,
+  "schema_version": 1
+}

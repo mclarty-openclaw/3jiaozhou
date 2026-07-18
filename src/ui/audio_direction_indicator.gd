@@ -8,5 +8,5 @@ static func describe(actor_forward: Vector3, source_direction: Vector3, kind: St
 	if forward.is_zero_approx() or source.is_zero_approx():
 		return {"angle_degrees": 0.0, "glyph": "", "kind": kind}
 	var angle := rad_to_deg(atan2(forward.cross(source), forward.dot(source)))
-	var glyph := "▲" if kind == &"damage" else "◉"
+	var glyph := "▲" if kind == &"damage" else ("△" if kind == &"incoming" else "◉")
 	return {"angle_degrees": angle, "glyph": glyph, "kind": kind}

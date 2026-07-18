@@ -7,6 +7,7 @@ const LocalAuthorityScript = preload("res://src/authority/local_raid_authority.g
 const HitScanScript = preload("res://src/combat/hit_scan_service.gd")
 const HealthStateScript = preload("res://src/combat/health_state.gd")
 const AnimationCatalogScript = preload("res://src/gameplay/animation/animation_catalog.gd")
+const GameplayVfxScript = preload("res://src/gameplay/vfx/gameplay_vfx.gd")
 const WEAPON_INPUTS := {
 	"weapon_1": &"weapon_pistol",
 	"weapon_2": &"weapon_smg",
@@ -16,6 +17,7 @@ const WEAPON_INPUTS := {
 
 signal died
 signal damaged_from(source_direction: Vector3)
+signal hit_confirmed(world_position: Vector3)
 
 @export var walk_speed := 4.5
 @export var sprint_multiplier := 1.5
@@ -210,6 +212,14 @@ func _process_combat() -> void:
 	)
 	if remaster_sprite != null:
 		remaster_sprite.play_action(&"fire", 0.18)
+	var shot: Dictionary = GameplayVfxScript.describe_shot(result, origin, weapon.effective_range)
+	if not shot.confirmed_hit:
+		var presentation_hit: Dictionary = _query_weapon_hit(shot.direction)
+		if presentation_hit.has("position"):
+			shot.end = Vector3(presentation_hit.position)
+	get_tree().call_group("gameplay_vfx", "show_shot", shot.origin, shot.end, false, shot.confirmed_hit)
+	if shot.confirmed_hit:
+		hit_confirmed.emit(shot.end)
 	get_tree().call_group("gameplay_vfx", "burst", StringName("vfx_muzzle_%s" % _weapon_suffix()), global_position + Vector3.UP * 1.1)
 	get_tree().call_group(
 		"enemy_ai",

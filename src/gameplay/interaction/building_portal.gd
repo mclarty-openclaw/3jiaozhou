@@ -13,9 +13,23 @@ signal transition_requested(interior_id: StringName, entering: bool)
 
 var door_open := false
 var transition_active := false
+var beacon_elapsed := 0.0
 
 @onready var door_pivot: Node3D = get_node_or_null(door_pivot_path)
 @onready var door_collision: CollisionShape3D = get_node_or_null(door_collision_path)
+@onready var entrance_beacon: Node3D = get_node_or_null("EntranceBeacon")
+
+
+func _process(delta: float) -> void:
+	if entrance_beacon == null:
+		return
+	beacon_elapsed = fmod(beacon_elapsed + maxf(0.0, delta), TAU)
+	var pulse := sin(beacon_elapsed * 2.8) * 0.5 + 0.5
+	entrance_beacon.visible = entering and not transition_active
+	entrance_beacon.scale = Vector3.ONE * (1.0 + pulse * 0.055)
+	var beacon_light := entrance_beacon.get_node_or_null("EntranceLight") as OmniLight3D
+	if beacon_light != null:
+		beacon_light.light_energy = 2.2 + pulse * 1.4
 
 
 func configure(new_interior_id: StringName, enters_building: bool, distance: float = 1.8) -> void:

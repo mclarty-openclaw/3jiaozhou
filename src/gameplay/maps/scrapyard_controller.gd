@@ -94,6 +94,7 @@ func _ready() -> void:
 	raid_state.start(900.0)
 	raid_state.elapsed = clampf(resumed_elapsed, 0.0, raid_state.duration)
 	player.damaged_from.connect(_on_player_damaged_from)
+	player.hit_confirmed.connect(_on_player_hit_confirmed)
 	raid_result_screen.return_requested.connect(_on_return_to_base_requested)
 	raid_result_screen.retry_requested.connect(_on_retry_settlement_requested)
 	extraction_west.configure(raid_state, 10.0)
@@ -802,11 +803,25 @@ func _spawn_enemies() -> void:
 		enemy.rotation.y = index * 0.7
 		enemy.configure_prototype(enemy_prototype_id(index))
 		enemy.combat_noise.connect(_on_enemy_combat_noise)
+		enemy.ranged_shot_fired.connect(_on_enemy_ranged_shot_fired)
 		dynamic_actors.add_child(enemy)
 
 
 func _on_player_damaged_from(source_direction: Vector3) -> void:
-	hud.show_direction(DirectionIndicatorScript.describe(-player.global_transform.basis.z, source_direction, &"damage"))
+	hud.show_damage_feedback(DirectionIndicatorScript.describe(-player.global_transform.basis.z, source_direction, &"damage"))
+
+
+func _on_player_hit_confirmed(world_position: Vector3) -> void:
+	var camera := get_viewport().get_camera_3d()
+	if camera == null or camera.is_position_behind(world_position):
+		hud.show_hit_confirmation()
+	else:
+		hud.show_hit_confirmation(camera.unproject_position(world_position))
+
+
+func _on_enemy_ranged_shot_fired(source_position: Vector3) -> void:
+	var source_direction: Vector3 = source_position - player.global_position
+	hud.show_incoming_fire(DirectionIndicatorScript.describe(-player.global_transform.basis.z, source_direction, &"incoming"))
 
 
 func _on_enemy_combat_noise(source_position: Vector3) -> void:

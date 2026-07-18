@@ -15,11 +15,19 @@ func run(context) -> void:
 	context.assert_true(enemy.get_node_or_null("NavigationAgent3D") != null, "enemy base includes navigation agent")
 	context.assert_true(enemy.health_state != null, "enemy exposes shared health state")
 	context.assert_true(enemy.has_node("RemasterSprite"), "enemy renders a high-detail prototype-specific sprite")
+	context.assert_true(enemy.has_node("ClickHitProxy/CollisionShape3D"), "enemy has a silhouette-sized click hit proxy")
+	var click_proxy := enemy.get_node_or_null("ClickHitProxy") as Area3D
+	if click_proxy != null:
+		context.assert_true((click_proxy.collision_layer & 4) != 0, "click hit proxy is classified as an attack target")
+		context.assert_true(click_proxy.get("health_state") == enemy.health_state, "click hit proxy forwards the enemy health state")
+		var click_shape := click_proxy.get_node("CollisionShape3D").shape as BoxShape3D
+		context.assert_true(click_shape.size.x > 1.2 and click_shape.size.y > 1.8, "click hit proxy covers the rendered silhouette")
 	context.assert_true(enemy.has_method("remaster_texture_for_prototype"), "enemy selects remaster art from its prototype")
 	context.assert_true(enemy.has_method("configure_prototype"), "enemy supports release content prototypes")
 	if enemy.has_method("configure_prototype"):
 		context.assert_true(enemy.configure_prototype(&"enemy_foreman"), "enemy loads a checked-in prototype definition")
 		context.assert_equal(enemy.prototype_id, &"enemy_foreman", "prototype id is applied")
+		context.assert_equal(enemy.get_node("RemasterSprite").directional_asset_key, "enemy_foreman", "prototype selects its directional character set")
 		context.assert_approx(enemy.health_state.max_health, 180.0, "foreman uses release health")
 		context.assert_approx(enemy.health_state.armor, 45.0, "foreman uses release armor")
 		context.assert_approx(enemy.move_speed, 2.4, "foreman uses release movement speed")

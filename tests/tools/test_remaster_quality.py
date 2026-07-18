@@ -29,6 +29,16 @@ ACTORS = (
     "enemy_hound",
     "enemy_foreman",
 )
+DIRECTIONS = (
+    "north",
+    "northeast",
+    "east",
+    "southeast",
+    "south",
+    "southwest",
+    "west",
+    "northwest",
+)
 PROPS = (
     "prop_wreck_cluster",
     "prop_crate_stack",
@@ -71,6 +81,14 @@ class RemasterQualityTests(unittest.TestCase):
             self._assert_detailed_cutout(path, 220, 300)
         hashes = {hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
         self.assertEqual(len(hashes), len(paths))
+
+    def test_every_actor_has_eight_distinct_directional_cutouts(self):
+        for actor in ACTORS:
+            paths = [REMASTER / f"characters/directional/{actor}_{direction}.png" for direction in DIRECTIONS]
+            for path in paths:
+                self._assert_detailed_cutout(path, 180, 230)
+            hashes = {hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
+            self.assertEqual(len(hashes), len(paths), actor)
 
     def test_prop_art_is_a_complete_distinct_cutout_set(self):
         paths = [REMASTER / f"environment/{name}.png" for name in PROPS]

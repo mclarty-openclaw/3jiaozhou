@@ -25,6 +25,11 @@ func run(context) -> void:
 		for weapon_id: StringName in [&"weapon_pistol", &"weapon_smg", &"weapon_shotgun", &"weapon_rifle"]:
 			context.assert_true(player.equip_weapon(weapon_id), "player can equip %s" % weapon_id)
 			context.assert_equal(player.weapon.definition_id, weapon_id, "equipped weapon uses release definition")
+			context.assert_equal(
+				player.get_node("RemasterSprite").directional_asset_key,
+				"player_%s" % String(weapon_id).trim_prefix("weapon_"),
+				"equipped weapon selects its directional character set"
+			)
 	context.assert_true(player.has_node("WeaponMount/MuzzleFlash"), "player weapon has muzzle feedback")
 	context.assert_true(player.has_node("ClickMarker"), "click movement has destination feedback")
 	context.assert_true(player.get_node_or_null("Body") == null, "placeholder capsule body is removed")
@@ -39,6 +44,24 @@ func run(context) -> void:
 	player.free()
 
 	var presenter_script := load("res://src/gameplay/visual/actor_sprite_presenter.gd")
+	context.assert_true(presenter_script.has_method("direction_name_from_screen_vector"), "actor presenter exposes eight-direction quantization")
+	var directional_cases := {
+		Vector2(0.0, -1.0): &"north",
+		Vector2(1.0, -1.0): &"northeast",
+		Vector2(1.0, 0.0): &"east",
+		Vector2(1.0, 1.0): &"southeast",
+		Vector2(0.0, 1.0): &"south",
+		Vector2(-1.0, 1.0): &"southwest",
+		Vector2(-1.0, 0.0): &"west",
+		Vector2(-1.0, -1.0): &"northwest",
+	}
+	if presenter_script.has_method("direction_name_from_screen_vector"):
+		for screen_direction: Vector2 in directional_cases:
+			context.assert_equal(
+				presenter_script.direction_name_from_screen_vector(screen_direction),
+				directional_cases[screen_direction],
+				"screen direction maps to a distinct actor-facing image"
+			)
 	var presenter_host := CharacterBody3D.new()
 	var presenter = presenter_script.new()
 	presenter.position.y = 1.0

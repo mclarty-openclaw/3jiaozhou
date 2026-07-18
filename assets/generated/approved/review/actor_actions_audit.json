@@ -1,0 +1,26 @@
+{
+  "failures": [],
+  "godot_version": "4.7.1-stable (official)",
+  "hound": {
+    "death_state": "death",
+    "follow_through_path": "res://assets/generated/approved/remaster/characters/actions/enemy_hound/south_reload.png",
+    "hit_state": "hit",
+    "windup_path": "res://assets/generated/approved/remaster/characters/actions/enemy_hound/south_action.png"
+  },
+  "player": {
+    "ammo_consumed": 1,
+    "fire_path": "res://assets/generated/approved/remaster/characters/actions/player_pistol/south_action.png",
+    "reload_path": "res://assets/generated/approved/remaster/characters/actions/player_pistol/south_reload.png",
+    "walk_paths": [
+      "res://assets/generated/approved/remaster/characters/actions/player_pistol/south_walk_1.png",
+      "res://assets/generated/approved/remaster/characters/directional/player_pistol_south.png",
+      "res://assets/generated/approved/remaster/characters/actions/player_pistol/south_walk_2.png",
+      "res://assets/generated/approved/remaster/characters/directional/player_pistol_south.png"
+    ]
+  },
+  "ranged_enemy": {
+    "fire_accepted": true,
+    "fire_path": "res://assets/generated/approved/remaster/characters/actions/enemy_gunner/south_action.png",
+    "reload_path": "res://assets/generated/approved/remaster/characters/actions/enemy_gunner/south_reload.png"
+  }
+}

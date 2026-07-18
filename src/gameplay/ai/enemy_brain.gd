@@ -303,12 +303,16 @@ func request_attack(now_seconds: float, direction: Vector3, hit_query: Callable)
 				animation_player,
 				StringName("anim_biped_reload_%s" % String(weapon.definition_id).trim_prefix("weapon_"))
 			)
+			if remaster_sprite != null:
+				remaster_sprite.play_action(&"reload", maxf(0.65, action_animation_remaining))
 	elif result.accepted:
 		action_animation_remaining = AnimationCatalogScript.play_action_if_unlocked(
 			animation_player,
 			StringName("anim_biped_fire_%s" % String(weapon.definition_id).trim_prefix("weapon_")),
 			action_animation_remaining
 		)
+		if remaster_sprite != null:
+			remaster_sprite.play_action(&"fire", 0.18)
 		combat_noise.emit(global_position if is_inside_tree() else position)
 	return result
 
@@ -333,6 +337,8 @@ func request_melee_attack(now_seconds: float, target: Object, distance: float) -
 			animation_player,
 			&"anim_hound_bite" if prototype_id == &"enemy_hound" else &"anim_biped_interact"
 		)
+		if remaster_sprite != null:
+			remaster_sprite.play_action(&"melee", maxf(0.32, action_animation_remaining))
 		combat_noise.emit(global_position if is_inside_tree() else position)
 	return result
 
@@ -371,6 +377,8 @@ func _physics_process(delta: float) -> void:
 			arrive_at_destination()
 	else:
 		velocity = Vector3.ZERO
+	if remaster_sprite != null:
+		remaster_sprite.set_motion_state(velocity.length_squared() > 0.01, prototype_id == &"enemy_hound")
 	_update_sprite_facing()
 
 

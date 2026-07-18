@@ -39,6 +39,12 @@ DIRECTIONS = (
     "west",
     "northwest",
 )
+ACTION_FRAMES = (
+    "walk_1",
+    "walk_2",
+    "action",
+    "reload",
+)
 PROPS = (
     "prop_wreck_cluster",
     "prop_crate_stack",
@@ -90,6 +96,33 @@ class RemasterQualityTests(unittest.TestCase):
             hashes = {hashlib.sha256(path.read_bytes()).hexdigest() for path in paths}
             self.assertEqual(len(hashes), len(paths), actor)
 
+    def test_every_actor_has_true_directional_action_frames(self):
+        for actor in ACTORS:
+            actor_hashes = set()
+            for direction in DIRECTIONS:
+                paths = [
+                    REMASTER / f"characters/actions/{actor}/{direction}_{frame}.png"
+                    for frame in ACTION_FRAMES
+                ]
+                for path in paths:
+                    self._assert_detailed_cutout(path, 150, 230)
+                    actor_hashes.add(hashlib.sha256(path.read_bytes()).hexdigest())
+                neutral = REMASTER / f"characters/directional/{actor}_{direction}.png"
+                neutral_hash = hashlib.sha256(neutral.read_bytes()).hexdigest()
+                self.assertNotIn(neutral_hash, {hashlib.sha256(path.read_bytes()).hexdigest() for path in paths})
+                with Image.open(paths[0]) as walk_one, Image.open(paths[1]) as walk_two, Image.open(neutral) as idle:
+                    walk_one_bbox = walk_one.getchannel("A").point(lambda value: 255 if value > 8 else 0).getbbox()
+                    walk_two_bbox = walk_two.getchannel("A").point(lambda value: 255 if value > 8 else 0).getbbox()
+                    idle_bbox = idle.getchannel("A").point(lambda value: 255 if value > 8 else 0).getbbox()
+                    self.assertIsNotNone(walk_one_bbox, paths[0])
+                    self.assertIsNotNone(walk_two_bbox, paths[1])
+                    self.assertIsNotNone(idle_bbox, neutral)
+                    walk_one_height = walk_one_bbox[3] - walk_one_bbox[1]
+                    walk_two_height = walk_two_bbox[3] - walk_two_bbox[1]
+                    idle_height = idle_bbox[3] - idle_bbox[1]
+                    self.assertLessEqual(max(walk_one_height, walk_two_height, idle_height) - min(walk_one_height, walk_two_height, idle_height), 2, actor)
+            self.assertGreaterEqual(len(actor_hashes), 24, actor)
+
     def test_prop_art_is_a_complete_distinct_cutout_set(self):
         paths = [REMASTER / f"environment/{name}.png" for name in PROPS]
         for path in paths:
@@ -109,6 +142,12 @@ class RemasterQualityTests(unittest.TestCase):
         self.assertIn("RemasterSprite", enemy)
         self.assertIn("actor_sprite_presenter.gd", enemy)
         self.assertIn("hide_legacy_visuals", controller)
+
+    def test_enemy_movement_has_one_physics_step(self):
+        enemy = (ROOT / "src/gameplay/ai/enemy_brain.gd").read_text(encoding="utf-8")
+        physics_process = enemy.split("func _physics_process", 1)[1].split("\nfunc ", 1)[0]
+        self.assertEqual(physics_process.count("move_and_slide()"), 1)
+        self.assertEqual(physics_process.count("weapon.advance(delta)"), 1)
 
     def test_runtime_capture_is_a_detailed_remaster_frame(self):
         path = ROOT / "assets/generated/approved/review/scrapyard_remaster_runtime.png"
@@ -134,6 +173,14 @@ class RemasterQualityTests(unittest.TestCase):
         directional = ROOT / "assets/generated/approved/review/directional_combat_runtime.png"
         self.assertTrue(directional.exists(), directional)
         with Image.open(directional) as image:
+            self.assertEqual(image.size, (1280, 800))
+            rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
+            sampled = rgb[::4, ::4].reshape(-1, 3)
+            self.assertGreater(len(np.unique(sampled, axis=0)), 10000)
+
+        actions = ROOT / "assets/generated/approved/review/actor_actions_runtime.png"
+        self.assertTrue(actions.exists(), actions)
+        with Image.open(actions) as image:
             self.assertEqual(image.size, (1280, 800))
             rgb = np.asarray(image.convert("RGB"), dtype=np.uint8)
             sampled = rgb[::4, ::4].reshape(-1, 3)

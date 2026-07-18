@@ -155,6 +155,8 @@ func _process_combat() -> void:
 				animation_player,
 				StringName("anim_biped_reload_%s" % _weapon_suffix())
 			)
+			if remaster_sprite != null:
+				remaster_sprite.play_action(&"reload", maxf(0.65, action_animation_remaining))
 	if not current_intent.wants_fire:
 		return
 	var origin := global_position + Vector3.UP * 1.12
@@ -178,6 +180,8 @@ func _process_combat() -> void:
 		StringName("anim_biped_fire_%s" % _weapon_suffix()),
 		action_animation_remaining
 	)
+	if remaster_sprite != null:
+		remaster_sprite.play_action(&"fire", 0.18)
 	get_tree().call_group("gameplay_vfx", "burst", StringName("vfx_muzzle_%s" % _weapon_suffix()), global_position + Vector3.UP * 1.1)
 	get_tree().call_group(
 		"enemy_ai",
@@ -269,6 +273,8 @@ func _weapon_suffix() -> String:
 
 
 func _update_movement_animation(is_sprinting: bool) -> void:
+	if remaster_sprite != null:
+		remaster_sprite.set_motion_state(velocity.length_squared() > 0.01, is_sprinting)
 	if action_animation_remaining > 0.0:
 		return
 	if velocity.length_squared() > 0.01:

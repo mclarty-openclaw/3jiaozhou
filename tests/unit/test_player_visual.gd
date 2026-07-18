@@ -19,6 +19,29 @@ func run(context) -> void:
 		context.assert_true(player.has_node("WeaponMount/Approved%s" % weapon_id), "player includes approved %s world model" % weapon_id)
 	context.assert_true(player.has_node("AnimationPlayer"), "player has runtime animation playback")
 	context.assert_true(player.has_node("RemasterSprite"), "player renders the approved high-detail remaster sprite")
+	var remaster_sprite = player.get_node("RemasterSprite")
+	context.assert_true(remaster_sprite.has_method("set_motion_state"), "visible player sprite accepts locomotion state")
+	context.assert_true(remaster_sprite.has_method("play_action"), "visible player sprite accepts combat actions")
+	context.assert_true(remaster_sprite.has_method("visible_animation_state"), "visible player animation can be audited")
+	context.assert_true(remaster_sprite.has_method("visible_frame_path"), "visible player frame can be audited")
+	if remaster_sprite.has_method("set_motion_state") and remaster_sprite.has_method("visible_animation_state"):
+		remaster_sprite.set_directional_asset_key("player_pistol")
+		remaster_sprite.set_motion_state(true, false)
+		context.assert_equal(remaster_sprite.visible_animation_state(), &"walk", "player movement selects visible walk frames")
+		var walk_paths := {}
+		for _frame in range(4):
+			remaster_sprite._process(0.13)
+			walk_paths[remaster_sprite.visible_frame_path()] = true
+		context.assert_true(walk_paths.size() >= 3, "visible walk cycles through neutral and two authored stride frames")
+		remaster_sprite.set_motion_state(true, true)
+		context.assert_equal(remaster_sprite.visible_animation_state(), &"run", "player sprint selects faster visible run frames")
+	if remaster_sprite.has_method("play_action") and remaster_sprite.has_method("visible_animation_state"):
+		remaster_sprite.play_action(&"fire", 0.18)
+		context.assert_equal(remaster_sprite.visible_animation_state(), &"fire", "player fire overrides locomotion on the visible sprite")
+		context.assert_true(remaster_sprite.visible_frame_path().ends_with("south_action.png"), "player fire uses an authored directional recoil frame")
+		remaster_sprite.play_action(&"reload", 0.8)
+		context.assert_equal(remaster_sprite.visible_animation_state(), &"reload", "player reload overrides fire for its action window")
+		context.assert_true(remaster_sprite.visible_frame_path().ends_with("south_reload.png"), "player reload uses an authored directional hand pose")
 	context.assert_true(player.has_method("remaster_texture_for_weapon"), "player switches remaster art with equipped weapon")
 	context.assert_true(player.has_method("equip_weapon"), "player can equip every release weapon")
 	if player.has_method("equip_weapon"):

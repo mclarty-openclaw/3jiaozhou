@@ -15,6 +15,9 @@ func run(context) -> void:
 	context.assert_true(enemy.get_node_or_null("NavigationAgent3D") != null, "enemy base includes navigation agent")
 	context.assert_true(enemy.health_state != null, "enemy exposes shared health state")
 	context.assert_true(enemy.has_node("RemasterSprite"), "enemy renders a high-detail prototype-specific sprite")
+	var remaster_sprite = enemy.get_node("RemasterSprite")
+	context.assert_true(remaster_sprite.has_method("set_motion_state"), "visible enemy sprite accepts locomotion state")
+	context.assert_true(remaster_sprite.has_method("play_action"), "visible enemy sprite accepts combat actions")
 	context.assert_true(enemy.has_node("ClickHitProxy/CollisionShape3D"), "enemy has a silhouette-sized click hit proxy")
 	var click_proxy := enemy.get_node_or_null("ClickHitProxy") as Area3D
 	if click_proxy != null:
@@ -40,8 +43,14 @@ func run(context) -> void:
 		context.assert_equal(enemy.attack_mode, &"melee", "hound uses melee instead of a pistol hitscan")
 		context.assert_approx(enemy.melee_damage, 10.8, "melee damage leaves time for the player to disengage")
 		var melee_target = load("res://src/gameplay/characters/target_dummy.gd").new()
+		enemy.remaster_sprite = remaster_sprite
 		context.assert_true(enemy.request_melee_attack(0.0, melee_target, 1.0).accepted, "hound can perform an in-range melee attack")
 		context.assert_true(melee_target.health_state.health < melee_target.health_state.max_health, "melee attack damages its target")
+		if remaster_sprite.has_method("visible_animation_state"):
+			context.assert_equal(remaster_sprite.visible_animation_state(), &"melee", "hound attack drives its visible action frame")
+			context.assert_true(remaster_sprite.visible_frame_path().ends_with("south_action.png"), "hound attack begins on an authored lunge frame")
+			remaster_sprite._process(remaster_sprite.action_duration * 0.3)
+			context.assert_true(remaster_sprite.visible_frame_path().ends_with("south_reload.png"), "hound attack advances to its second authored bite frame")
 		melee_target.free()
 	var damage_service := load("res://src/combat/damage_service.gd")
 	var lethal: Dictionary = damage_service.apply_damage(enemy.health_state, 999.0, 0.0)

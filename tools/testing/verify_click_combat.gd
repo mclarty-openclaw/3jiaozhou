@@ -36,8 +36,9 @@ func _run() -> void:
 	if player_right_direction == player_left_direction:
 		_fail("opposite player movement did not switch directional art")
 		return
-	if not String(player.remaster_sprite.texture.resource_path).contains("characters/directional/player_pistol_"):
-		_fail("player is not rendering the directional character set: %s" % player.remaster_sprite.texture.resource_path)
+	var player_frame: String = player.remaster_sprite.visible_frame_path()
+	if not player_frame.contains("player_pistol"):
+		_fail("player is not rendering the directional character set: %s" % player_frame)
 		return
 
 	target.state = &"ENGAGE"
@@ -53,7 +54,8 @@ func _run() -> void:
 	if enemy_right_direction == enemy_left_direction:
 		_fail("opposite enemy facings did not switch directional art")
 		return
-	if not String(target.remaster_sprite.texture.resource_path).contains("characters/directional/enemy_"):
+	var enemy_frame: String = target.remaster_sprite.visible_frame_path()
+	if not enemy_frame.contains("characters/") or not enemy_frame.contains("enemy_"):
 		_fail("enemy is not rendering its directional character set")
 		return
 

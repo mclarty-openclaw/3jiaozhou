@@ -15,7 +15,43 @@
     "directional/enemy_gunner_atlas.png": "exec-71fbf0c4-3fa6-4bf1-a509-a4d8ce384f72",
     "directional/enemy_guard_atlas.png": "exec-7d682a8e-e55f-4c60-8eb9-0b4e83fbb904",
     "directional/enemy_hound_atlas.png": "exec-d7cea6f1-f203-476c-8515-64b53070fc3a",
-    "directional/enemy_foreman_atlas.png": "exec-484e48d5-cca2-4876-97e3-e5bea0092864"
+    "directional/enemy_foreman_atlas.png": "exec-484e48d5-cca2-4876-97e3-e5bea0092864",
+    "actions/player_pistol_locomotion_atlas.png": "exec-885298d4-e1e3-417b-8193-d7f150901d1e",
+    "actions/player_smg_locomotion_atlas.png": "exec-ce68a5aa-09e0-46f6-9c0d-49a7566d840c",
+    "actions/player_shotgun_locomotion_atlas.png": "exec-76e411f9-3e97-4c02-b33b-b746298ac399",
+    "actions/player_rifle_locomotion_atlas.png": "exec-1026aee6-329b-4829-bfc2-362f9b2a80c1",
+    "actions/enemy_rummager_walk_1_atlas.png": "exec-62d7329e-4bc4-475b-ae4e-13a54f846680",
+    "actions/enemy_gunner_locomotion_atlas.png": "exec-1749a815-1152-4cdb-8608-fa999b077a02",
+    "actions/enemy_guard_locomotion_atlas.png": "exec-a8b5f012-44c7-438f-bf26-997f3f648687",
+    "actions/enemy_hound_locomotion_atlas.png": "exec-5f6c22b8-20b6-410a-b8fc-f5c79d1b0f1b",
+    "actions/enemy_foreman_locomotion_atlas.png": "exec-2edc0bb6-2649-4575-9c8b-078ea1c53008",
+    "actions/player_pistol_walk_2_atlas.png": "exec-ff2c04a2-53bb-4eb1-9b16-4ee87f7cc7c0",
+    "actions/player_smg_walk_2_atlas.png": "exec-86d24681-803d-47a7-a593-8b8936afa9c4",
+    "actions/player_shotgun_walk_2_atlas.png": "exec-33235955-ffc9-4eea-aee4-6f212352ba72",
+    "actions/player_rifle_walk_2_atlas.png": "exec-bde06409-3d80-459d-8fd0-bc3e82aeeea4",
+    "actions/enemy_rummager_walk_2_atlas.png": "exec-669ec18e-80b3-4dec-8c0d-3d128a48891e",
+    "actions/enemy_gunner_walk_2_atlas.png": "exec-5d7292f9-9ded-4149-a6b4-d70eea247cab",
+    "actions/enemy_guard_walk_2_atlas.png": "exec-5d4ee371-eb71-456f-a15e-65f6541dfc99",
+    "actions/enemy_hound_walk_2_atlas.png": "exec-eb75d028-2bae-44b3-90e6-9f56d3edfad2",
+    "actions/enemy_foreman_walk_2_atlas.png": "exec-c30c9049-70c7-47e2-a041-59f820a415d5",
+    "actions/player_pistol_action_atlas.png": "exec-d302946d-bee4-4953-9054-9d5a8f0457fb",
+    "actions/player_smg_action_atlas.png": "exec-0b9672f3-5d46-40a9-a1f1-9a7a282c362e",
+    "actions/player_shotgun_action_atlas.png": "exec-277617fe-23d5-4f26-81ad-9c0ddb52f85a",
+    "actions/player_rifle_action_atlas.png": "exec-f956dc54-22c6-4568-a597-75c03782ec07",
+    "actions/enemy_rummager_action_atlas.png": "exec-85fd824f-59ee-469b-b6f5-d0369d136bc6",
+    "actions/enemy_gunner_action_atlas.png": "exec-594742e4-2db0-4dff-be73-011addbd257b",
+    "actions/enemy_guard_action_atlas.png": "exec-fdc10c99-7ac4-4f2a-8ebc-906dd5a99e7e",
+    "actions/enemy_hound_action_atlas.png": "exec-07f31b23-3b92-4b21-922a-938e0ace687d",
+    "actions/enemy_foreman_action_atlas.png": "exec-3a31a119-02ff-46a0-8644-d15d97175a5e",
+    "actions/player_pistol_reload_atlas.png": "exec-de34933d-d1ca-4996-b957-c2652993d0ad",
+    "actions/player_smg_reload_atlas.png": "exec-9a558945-940a-4d98-8d13-029e180f06ba",
+    "actions/player_shotgun_reload_atlas.png": "exec-69b503e5-9b89-45c0-b4df-65f9e732e795",
+    "actions/player_rifle_reload_atlas.png": "exec-c0bde5bc-651d-4382-bd89-b569f6f310dd",
+    "actions/enemy_rummager_reload_atlas.png": "exec-bdb17ae8-987b-4f1e-8374-70688f84a138",
+    "actions/enemy_gunner_reload_atlas.png": "exec-61f3d147-620a-4a0c-b4cb-950a6bbf1277",
+    "actions/enemy_guard_reload_atlas.png": "exec-08f387c7-a327-45b4-a936-e50336d4458a",
+    "actions/enemy_hound_reload_atlas.png": "exec-20fc131a-e007-447f-aedb-3e95a9a068db",
+    "actions/enemy_foreman_reload_atlas.png": "exec-a319642b-d63a-4274-9a7e-13079bb54aa5"
   },
   "prompt_summaries": {
     "remaster_ground_map.png": "ground-only orthographic scrapyard map with loop roads, tire tracks, oil, gravel and scattered scrap",
@@ -31,10 +67,1774 @@
     "directional/enemy_gunner_atlas.png": "gunner true eight-direction 4x2 character atlas",
     "directional/enemy_guard_atlas.png": "guard true eight-direction 4x2 character atlas",
     "directional/enemy_hound_atlas.png": "quadruped hound true eight-direction 4x2 character atlas",
-    "directional/enemy_foreman_atlas.png": "foreman true eight-direction 4x2 character atlas"
+    "directional/enemy_foreman_atlas.png": "foreman true eight-direction 4x2 character atlas",
+    "actions/player_pistol_locomotion_atlas.png": "player_pistol eight-direction first locomotion contact phase",
+    "actions/player_pistol_walk_2_atlas.png": "player_pistol eight-direction opposite locomotion contact phase",
+    "actions/player_pistol_action_atlas.png": "player_pistol eight-direction recoil or attack wind-up pose",
+    "actions/player_pistol_reload_atlas.png": "player_pistol eight-direction reload or attack follow-through pose",
+    "actions/player_smg_locomotion_atlas.png": "player_smg eight-direction first locomotion contact phase",
+    "actions/player_smg_walk_2_atlas.png": "player_smg eight-direction opposite locomotion contact phase",
+    "actions/player_smg_action_atlas.png": "player_smg eight-direction recoil or attack wind-up pose",
+    "actions/player_smg_reload_atlas.png": "player_smg eight-direction reload or attack follow-through pose",
+    "actions/player_shotgun_locomotion_atlas.png": "player_shotgun eight-direction first locomotion contact phase",
+    "actions/player_shotgun_walk_2_atlas.png": "player_shotgun eight-direction opposite locomotion contact phase",
+    "actions/player_shotgun_action_atlas.png": "player_shotgun eight-direction recoil or attack wind-up pose",
+    "actions/player_shotgun_reload_atlas.png": "player_shotgun eight-direction reload or attack follow-through pose",
+    "actions/player_rifle_locomotion_atlas.png": "player_rifle eight-direction first locomotion contact phase",
+    "actions/player_rifle_walk_2_atlas.png": "player_rifle eight-direction opposite locomotion contact phase",
+    "actions/player_rifle_action_atlas.png": "player_rifle eight-direction recoil or attack wind-up pose",
+    "actions/player_rifle_reload_atlas.png": "player_rifle eight-direction reload or attack follow-through pose",
+    "actions/enemy_rummager_walk_1_atlas.png": "enemy_rummager eight-direction first locomotion contact phase",
+    "actions/enemy_rummager_walk_2_atlas.png": "enemy_rummager eight-direction opposite locomotion contact phase",
+    "actions/enemy_rummager_action_atlas.png": "enemy_rummager eight-direction recoil or attack wind-up pose",
+    "actions/enemy_rummager_reload_atlas.png": "enemy_rummager eight-direction reload or attack follow-through pose",
+    "actions/enemy_gunner_locomotion_atlas.png": "enemy_gunner eight-direction first locomotion contact phase",
+    "actions/enemy_gunner_walk_2_atlas.png": "enemy_gunner eight-direction opposite locomotion contact phase",
+    "actions/enemy_gunner_action_atlas.png": "enemy_gunner eight-direction recoil or attack wind-up pose",
+    "actions/enemy_gunner_reload_atlas.png": "enemy_gunner eight-direction reload or attack follow-through pose",
+    "actions/enemy_guard_locomotion_atlas.png": "enemy_guard eight-direction first locomotion contact phase",
+    "actions/enemy_guard_walk_2_atlas.png": "enemy_guard eight-direction opposite locomotion contact phase",
+    "actions/enemy_guard_action_atlas.png": "enemy_guard eight-direction recoil or attack wind-up pose",
+    "actions/enemy_guard_reload_atlas.png": "enemy_guard eight-direction reload or attack follow-through pose",
+    "actions/enemy_hound_locomotion_atlas.png": "enemy_hound eight-direction first locomotion contact phase",
+    "actions/enemy_hound_walk_2_atlas.png": "enemy_hound eight-direction opposite locomotion contact phase",
+    "actions/enemy_hound_action_atlas.png": "enemy_hound eight-direction recoil or attack wind-up pose",
+    "actions/enemy_hound_reload_atlas.png": "enemy_hound eight-direction reload or attack follow-through pose",
+    "actions/enemy_foreman_locomotion_atlas.png": "enemy_foreman eight-direction first locomotion contact phase",
+    "actions/enemy_foreman_walk_2_atlas.png": "enemy_foreman eight-direction opposite locomotion contact phase",
+    "actions/enemy_foreman_action_atlas.png": "enemy_foreman eight-direction recoil or attack wind-up pose",
+    "actions/enemy_foreman_reload_atlas.png": "enemy_foreman eight-direction reload or attack follow-through pose"
   },
-  "derivation": "grid crop, green-key soft matte, despill, trim and transparent padding",
+  "derivation": "connected-subject extraction, green-key soft matte, despill, locomotion scale matching, trim and transparent padding",
   "runtime_outputs": [
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/east_action.png",
+      "sha256": "7279f535b333312b94551d564cfe973eba5a836272ebcd8aee12f6cbe278571d",
+      "width": 357,
+      "height": 394
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/east_reload.png",
+      "sha256": "bea2c1c8281ca76bf7d38b084aca9565bbc79198657cec05a5ad58441e290207",
+      "width": 321,
+      "height": 438
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/east_walk_1.png",
+      "sha256": "a1d492d69925e9d5856705b2b038d4e23534b327964ef2fc7afa1955a850cc47",
+      "width": 305,
+      "height": 442
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/east_walk_2.png",
+      "sha256": "9587db9fd458225be9bfcf8ecdaff80b63df866ec3d66b8e6f77e560026e3f65",
+      "width": 308,
+      "height": 442
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/north_action.png",
+      "sha256": "aec4bb4542111d560a62a675c3a2017b58cd9d31fd9fdf07df312e5413fba07e",
+      "width": 367,
+      "height": 388
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/north_reload.png",
+      "sha256": "a47f1d92e545ecb96ec0ec2f8c2d1480a100aebc8257a17dd56a8fe603d42220",
+      "width": 346,
+      "height": 420
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/north_walk_1.png",
+      "sha256": "b6a6be09d2518e05015b1c921cc6151df070d02361fa8c27aa83e14a039a009d",
+      "width": 304,
+      "height": 421
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/north_walk_2.png",
+      "sha256": "a28eb0ef1dc426d9678125e5948c0b167b6fcec70710ba347946efdf7e4dc9fa",
+      "width": 298,
+      "height": 421
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/northeast_action.png",
+      "sha256": "a42161b177e5eb95981abb1a1e946aeac1b4e170e73d8eeca45dcd697c09eaf8",
+      "width": 366,
+      "height": 386
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/northeast_reload.png",
+      "sha256": "850adcc534744410ccfeb10444a21dcc65381961232a46fc6330bcd13056b0f9",
+      "width": 352,
+      "height": 433
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/northeast_walk_1.png",
+      "sha256": "47f69e6ecfe7eb1116e7e4aaf7e1914e2e10ed1d5978c89a74fcfb2159473f4a",
+      "width": 321,
+      "height": 433
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/northeast_walk_2.png",
+      "sha256": "e754b87f4e89ebd2d127d293859bae2882290940df44524423c83a5217c8cfbd",
+      "width": 319,
+      "height": 433
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/northwest_action.png",
+      "sha256": "57b9b3df2ee1fb2fc4cfff246fb508afd79a9932ed15694a03646ff0b1cee643",
+      "width": 349,
+      "height": 390
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/northwest_reload.png",
+      "sha256": "5141ae93b1dd3ac0eec668cd5937bf9e856a7266f3e23af1d3784f8c9ce2a48f",
+      "width": 348,
+      "height": 415
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/northwest_walk_1.png",
+      "sha256": "76122e2243245752ab48ffa12aa8106f3f0fb6507a70fea4ea2269cb581a0a26",
+      "width": 334,
+      "height": 417
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/northwest_walk_2.png",
+      "sha256": "fdfad212cb2d25edfc757acf421521653ab90f612114c7d3acd11c8f99062d26",
+      "width": 335,
+      "height": 417
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/south_action.png",
+      "sha256": "903b9f20fbb275259c208d398bcf479d245cb7ec0f49254eddc50464ff4899fe",
+      "width": 322,
+      "height": 375
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/south_reload.png",
+      "sha256": "9817656d0a2045336e9519f1c67f75774a5869bbb5f158179774fde89fa070de",
+      "width": 336,
+      "height": 413
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/south_walk_1.png",
+      "sha256": "9d65f97a552e8d900202737fbdff9f52d0e2a58da685ac99d442190345e8f2f6",
+      "width": 299,
+      "height": 412
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/south_walk_2.png",
+      "sha256": "36a86fec44b6a4ce23d868b36f39a062be0bb888e8d78d0d57517f326fecf0ca",
+      "width": 283,
+      "height": 412
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/southeast_action.png",
+      "sha256": "dfa8973f9377263465d4562b313ed891f79d16eb555b088f5c919dec4b6c2a13",
+      "width": 328,
+      "height": 384
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/southeast_reload.png",
+      "sha256": "e083d109319ec243bc64d9e799e3f5c3f43435b3aed964aeb18a381a904daba7",
+      "width": 344,
+      "height": 449
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/southeast_walk_1.png",
+      "sha256": "efd5ee6f0d4981e74bdcc769b8e3504cf299f8566b23dec9886f1ff8e2c06263",
+      "width": 320,
+      "height": 454
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/southeast_walk_2.png",
+      "sha256": "c5f95c84c8494c4f86b3dd68012cc56d7a95b2f58503ec30d466214038af3c84",
+      "width": 301,
+      "height": 454
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/southwest_action.png",
+      "sha256": "f301491081c249e0d24e34f4d44bd5600f225e454b8b4b42995e2410df5c519f",
+      "width": 321,
+      "height": 372
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/southwest_reload.png",
+      "sha256": "3862ad0e5408d8b9d3b7b2fe31990a560b0d4eed64f667c481145c31d79e55d8",
+      "width": 299,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/southwest_walk_1.png",
+      "sha256": "1ac8711539eeb8ac3652bd8d35b93549a353fb6166a4b7b0e72fac4333d515f8",
+      "width": 287,
+      "height": 428
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/southwest_walk_2.png",
+      "sha256": "b77a794d261d9dfb02a73302a79ae8fc73f2ffd64c9d44a7788b7ca455e1b652",
+      "width": 281,
+      "height": 428
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/west_action.png",
+      "sha256": "185e5c7cdc55e0ae4be0520ef23c7ae400bf8ef6032d9daa82f6c09e9ff41973",
+      "width": 338,
+      "height": 406
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/west_reload.png",
+      "sha256": "9fbea9d7c1127fa711cd2e490e5f2a5f0451bb2e82677745fac882fcdbe36b86",
+      "width": 296,
+      "height": 420
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/west_walk_1.png",
+      "sha256": "b5cbc05a328d430dda1edf3f5c161b13b870c714eaea014ab89d4b7cd4d68286",
+      "width": 322,
+      "height": 423
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_foreman/west_walk_2.png",
+      "sha256": "54b21ed4d6f750a4e513b0b9bd01e7cd5f3419d96af2c091125d9ea7f017c29b",
+      "width": 327,
+      "height": 423
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/east_action.png",
+      "sha256": "870f526182a817f61ccb21a30fe11b450ec3614d9edcaadfa93f391385ac9f2e",
+      "width": 367,
+      "height": 428
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/east_reload.png",
+      "sha256": "cb44f4878f79dcb857079ef882321bbef0543c8ccd72ce91e701d48ec70e686a",
+      "width": 342,
+      "height": 425
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/east_walk_1.png",
+      "sha256": "cad2f794630ed3868f51db27da3d624b7fabeaf9f730e0bdd22e31fa847fc258",
+      "width": 328,
+      "height": 438
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/east_walk_2.png",
+      "sha256": "8260a19d3dc1ec20988a2fe0d468af694f058f8f20a0eee4749ac391cd51df06",
+      "width": 333,
+      "height": 438
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/north_action.png",
+      "sha256": "9f93a94399fbb8bcc4dc9621ab1e4d9db85c97dfb867daa296fd96e1ad8f39cf",
+      "width": 365,
+      "height": 414
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/north_reload.png",
+      "sha256": "c7b73e6a86fe7fb4d625aeca3c04694fefc65dc11ee073f098081019f24aef50",
+      "width": 345,
+      "height": 405
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/north_walk_1.png",
+      "sha256": "ea53f9618199741fe4a6e9eeeec2ba316ed1e3c388800e55593706e249ea9558",
+      "width": 331,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/north_walk_2.png",
+      "sha256": "f97136c5f9530430b4778e5f9c444e49f278c1523f76badf4f1bcfe175036d98",
+      "width": 337,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/northeast_action.png",
+      "sha256": "f7dbe650138144f4545fea76dbca6642148f39f978762fd4ac4e86aa908453c7",
+      "width": 370,
+      "height": 423
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/northeast_reload.png",
+      "sha256": "e38bbd3fbfa67b0803e378da56387e78894209829a59654f29fa6502a0ab5de6",
+      "width": 387,
+      "height": 423
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/northeast_walk_1.png",
+      "sha256": "50d47a8044e25e0f01546931f12fb20338bbec0c5825201981ab38b25defa1c5",
+      "width": 373,
+      "height": 431
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/northeast_walk_2.png",
+      "sha256": "05ebd8c7b1040618f24f4564f0294df9074e399e34aeeb06aeca5fadb9de87dc",
+      "width": 360,
+      "height": 431
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/northwest_action.png",
+      "sha256": "cbdba7a1986a9cc8e173d3b2730433addd54858db53727a9d7e6ecf6284b6c2a",
+      "width": 372,
+      "height": 424
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/northwest_reload.png",
+      "sha256": "4203703b7be0a0fd06d6291dbf5576bdabb8179f289865c7824098a3168ed0f3",
+      "width": 364,
+      "height": 424
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/northwest_walk_1.png",
+      "sha256": "df84b7b035fd46300fbf90cb66657b14e051e7051a46cce1530e6a5795bdcec8",
+      "width": 357,
+      "height": 438
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/northwest_walk_2.png",
+      "sha256": "bde0b03d0de76665c0d005040e2375986dcac1d1128d8bd128c7905873b6faf8",
+      "width": 362,
+      "height": 438
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/south_action.png",
+      "sha256": "1b4b3c24902f2a84c8b5e84193605c3b148352bdff27a45ef33748c519a30ee6",
+      "width": 331,
+      "height": 424
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/south_reload.png",
+      "sha256": "5525237157dac43fd26053100297183ac63934fd4a5f6b591ba41c0aeeebd527",
+      "width": 370,
+      "height": 439
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/south_walk_1.png",
+      "sha256": "98c8a6a5a4856a332ced9b616866c66c73c3606a2443de2e9a2a40de00b2530a",
+      "width": 375,
+      "height": 438
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/south_walk_2.png",
+      "sha256": "54a6cc7c6dc441c3385b3c610fbc3fd5dab3bf72279315172f7c9f5cd5966320",
+      "width": 368,
+      "height": 438
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/southeast_action.png",
+      "sha256": "f5410e49c88c76ac6f5f29c91fe91c5da6a88abe1971d5c269c9dabd8ea31f47",
+      "width": 344,
+      "height": 426
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/southeast_reload.png",
+      "sha256": "c97ebc4c85824e782f58bef8cb31a190e5e919eca785f5f3d51f35c944a1d9cf",
+      "width": 338,
+      "height": 444
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/southeast_walk_1.png",
+      "sha256": "91fc212e3d7dbff8e50513dc0c08f4d92ee4a82c81f581853fcba2125031f0d0",
+      "width": 375,
+      "height": 453
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/southeast_walk_2.png",
+      "sha256": "ae1666df91592c5220656f84936bd3b69d7d46d07ed5e4e822b79d8e0f657b5c",
+      "width": 346,
+      "height": 453
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/southwest_action.png",
+      "sha256": "30215bd84c049c1ddd5a2d36238d23468af48b6a122df1f1f9c5f14f1e13d054",
+      "width": 322,
+      "height": 430
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/southwest_reload.png",
+      "sha256": "7e7d686ca26e0419cad143d0fa19224a543c73fd386ae247e480aef8c9d23d35",
+      "width": 319,
+      "height": 444
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/southwest_walk_1.png",
+      "sha256": "0de457fc611f7f932aa32657b645aaf013f9f5ef0fd9b8d6ab351df99540030b",
+      "width": 362,
+      "height": 468
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/southwest_walk_2.png",
+      "sha256": "818beffc434003c6d9e21782a9c57b820624d6eb3528608ef45dbc49a3fdfe1f",
+      "width": 360,
+      "height": 468
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/west_action.png",
+      "sha256": "6178fa55cda62a0317cf1e615be23768e144857653df7675cd8ee0f625650119",
+      "width": 345,
+      "height": 418
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/west_reload.png",
+      "sha256": "01617ac0e78df51e6b60406a389ba52a5d5a7620e2bb85988a32f78090494525",
+      "width": 299,
+      "height": 441
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/west_walk_1.png",
+      "sha256": "b7a78fa8a1813e34ed1e0fbaa396b99331adeb37b8ab3fc4834d65b4d408d86f",
+      "width": 297,
+      "height": 450
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_guard/west_walk_2.png",
+      "sha256": "70d5c7d0fe258322d29030ef6c6c8620ea51e9462a177709b55906269a368522",
+      "width": 322,
+      "height": 450
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/east_action.png",
+      "sha256": "4163b9fdca331875343342c428ca847da0fc7fb081fd81118678e1e9473b0312",
+      "width": 376,
+      "height": 366
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/east_reload.png",
+      "sha256": "9b690faf23e30744e02650c54f719e9e9c3c042c7102f81fdb7eef2132bce7d2",
+      "width": 296,
+      "height": 403
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/east_walk_1.png",
+      "sha256": "ed460d6d85d738928269c940bd40dac4a238c594de786066f7f67981e8b3dc18",
+      "width": 341,
+      "height": 404
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/east_walk_2.png",
+      "sha256": "810a62c3c37bdb848ea8a133a3a8433168f1803ca6d1e0104bf6304730b82a27",
+      "width": 301,
+      "height": 404
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/north_action.png",
+      "sha256": "7417e12d02e1d9ce2ad7745ecadb8bfc288f9a7187e369db282bb3abcaf3cfd5",
+      "width": 299,
+      "height": 368
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/north_reload.png",
+      "sha256": "ad167e972f0f481c5e9fc8d7c559e13425a5bbb1b24cdffc7f8d90d429c50368",
+      "width": 249,
+      "height": 384
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/north_walk_1.png",
+      "sha256": "8d1438b051b6cdd1cab68554436cf6ff97a40f7b6db5216332d1a581521c15c2",
+      "width": 257,
+      "height": 385
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/north_walk_2.png",
+      "sha256": "0e2a6a7486ebf542e5ff731b7fa4ba7ed6048aa536dcd4096aded034e9a11a2c",
+      "width": 218,
+      "height": 385
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/northeast_action.png",
+      "sha256": "d5f0a6cb65421505acc24987bee8f2a2ea56e3b765ba99e57032e011596e655d",
+      "width": 316,
+      "height": 366
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/northeast_reload.png",
+      "sha256": "f006ed8f1cb629c9869f1decc6fd3d1bfaccc3acead58667651f4ceca0570472",
+      "width": 258,
+      "height": 390
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/northeast_walk_1.png",
+      "sha256": "a292a5094d1c819d599889003ff36b0dbec97c518136ee156a5830bda86dc1fe",
+      "width": 310,
+      "height": 392
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/northeast_walk_2.png",
+      "sha256": "7bacd696e4ece5e3a39a1500f89568a8d7356245c140e14cef5ffb8777625cbf",
+      "width": 272,
+      "height": 392
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/northwest_action.png",
+      "sha256": "1c579d752e70799c4ce24fdea76bb143d3583159cb3b0156fbbffd0553c3c16a",
+      "width": 289,
+      "height": 361
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/northwest_reload.png",
+      "sha256": "6faacac0b23fe7cb4896b01aad005c5bf2a55747b614a4c4ba1c0858aaf7ae20",
+      "width": 241,
+      "height": 398
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/northwest_walk_1.png",
+      "sha256": "e525287fa01c289ad853727d59a73fe52cc0765e4ef491507a8a638881945179",
+      "width": 339,
+      "height": 400
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/northwest_walk_2.png",
+      "sha256": "30f02a2487206fb568061d0a40faf394ddaed7d3635082416e4dace7f2a2658a",
+      "width": 236,
+      "height": 400
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/south_action.png",
+      "sha256": "173883d1462d45dd8f6aa00dbebc17909b516767159a46bee3192f43ee25a9af",
+      "width": 273,
+      "height": 380
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/south_reload.png",
+      "sha256": "7f44f799ca12fc291563a0c5eec9761870ec4276ff591b72746e9ed18c173ef4",
+      "width": 223,
+      "height": 408
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/south_walk_1.png",
+      "sha256": "16e4c1b05f13965c416eb8c17c7fe5e20ee513cac19c7461ac02583894f2e501",
+      "width": 302,
+      "height": 414
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/south_walk_2.png",
+      "sha256": "5cdf31222af465d9354b3040cd44ad0123d954475e7955f8104f26f01a046d5b",
+      "width": 219,
+      "height": 414
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/southeast_action.png",
+      "sha256": "d7126e0d79d086f19bf5348c7fbcd7980f0a9d57af707240905c1ff0c89ea7bc",
+      "width": 285,
+      "height": 376
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/southeast_reload.png",
+      "sha256": "cfbc21584398afa21bc7d82b12e67cdee7de5244e40744aba292dad4ba2be64f",
+      "width": 243,
+      "height": 426
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/southeast_walk_1.png",
+      "sha256": "bb4fa534329e0eb1136a8776a1a5bc4f7b425de0f3725a6a673cbfa5155f2637",
+      "width": 301,
+      "height": 432
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/southeast_walk_2.png",
+      "sha256": "8692e721ec63a1abdaf8ef0ff5ffd1fcec6573b8a41381726a5665c6649207ec",
+      "width": 268,
+      "height": 432
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/southwest_action.png",
+      "sha256": "163933453db2420f68768374203598e4b899914ccbb4e48f95649d29bd54fb12",
+      "width": 326,
+      "height": 373
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/southwest_reload.png",
+      "sha256": "35f68e165e36c2f323d7fa693c7da9e0f0ee7c6d0af645fda3d5b0173d4a659b",
+      "width": 239,
+      "height": 428
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/southwest_walk_1.png",
+      "sha256": "d1e99c63317545ca5209de6668593706fb42e21e0f9170c12338ccdbd8d016cb",
+      "width": 303,
+      "height": 432
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/southwest_walk_2.png",
+      "sha256": "bbb219ac9dd7f9c3fdc26a8320246ba926da228888028bf8bb17491e89489825",
+      "width": 274,
+      "height": 432
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/west_action.png",
+      "sha256": "32e882179aa8321b9f4c6b336508e5ae34a967216d2e37c0af0f62223d4d5b6d",
+      "width": 354,
+      "height": 372
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/west_reload.png",
+      "sha256": "515170ba8a60ae556b7f3ccfa1f869cc0fd3b54c646a2418067308a5591518d6",
+      "width": 292,
+      "height": 403
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/west_walk_1.png",
+      "sha256": "a92ea124551ef3fcd8abcfc07929402310f61ffd1a60e49ea035202a20cda4ee",
+      "width": 355,
+      "height": 403
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_gunner/west_walk_2.png",
+      "sha256": "f875e17edad0c7789edce0dec793d88e7c17c790f0532591b9d3e8bea7c75fae",
+      "width": 306,
+      "height": 403
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/east_action.png",
+      "sha256": "e729809790dcf8186860c22acd20e2d46ce32c2042440760bc99aa638b4a2448",
+      "width": 504,
+      "height": 291
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/east_reload.png",
+      "sha256": "2a30ebd051729481078ab23b8f07584eaf7ef37a7e7d1178f43b997bbd8e76a3",
+      "width": 482,
+      "height": 341
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/east_walk_1.png",
+      "sha256": "46c04752594aa6eab941441d5b1fb01c2dab58183889cbbe14a54b6bbba573bd",
+      "width": 568,
+      "height": 389
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/east_walk_2.png",
+      "sha256": "640be8646ccd54a7fa55b891710c026a38ac9a8a1769fcdca003b0aa5c07e02a",
+      "width": 539,
+      "height": 389
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/north_action.png",
+      "sha256": "51636dac412d7e2747eff9b018e19b8001461b1e645fd315ed2742c4ede79ab5",
+      "width": 236,
+      "height": 372
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/north_reload.png",
+      "sha256": "91746ea495e6445fcf658549d41439ec697fd486512935e48d3f7016edfb4c95",
+      "width": 188,
+      "height": 390
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/north_walk_1.png",
+      "sha256": "62d131f56649279f279f68dbb1a9183e3d8629b2c12c5c20b206ff19497bec9e",
+      "width": 259,
+      "height": 425
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/north_walk_2.png",
+      "sha256": "d59a672255a340fb23b895985503ff8fae69006920c2c3251677e7ba3c03ad69",
+      "width": 218,
+      "height": 425
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/northeast_action.png",
+      "sha256": "47bb3e433c7004ab7e43316509225a09b0445cbb1b138da68bda9d02477ae26a",
+      "width": 388,
+      "height": 352
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/northeast_reload.png",
+      "sha256": "10c199c9c3020720badd433b0e5da01f3cd1f3dfa2358f8c30c9c694de103318",
+      "width": 403,
+      "height": 390
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/northeast_walk_1.png",
+      "sha256": "3caeac15d329d7ea8f7b3dc684953afb681bc8c0007536252bd493b0ba2d3216",
+      "width": 584,
+      "height": 425
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/northeast_walk_2.png",
+      "sha256": "91ffdf211b2eb313890e72a23229982c3416a7c098c0043b5159616bd077c69e",
+      "width": 402,
+      "height": 425
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/northwest_action.png",
+      "sha256": "d5a7ef37ae18d0362488c0b9739e35a26e1b895c63a1f81125807f439f5bdd3e",
+      "width": 381,
+      "height": 345
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/northwest_reload.png",
+      "sha256": "0be1bdf47253a2c4a860a5a41dd493b4ec0deb49ce6a3780043d32e3fad4792e",
+      "width": 393,
+      "height": 397
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/northwest_walk_1.png",
+      "sha256": "24da76bcc88aced19852812a2732be0991585f0606fcf5ebea613086b390f76b",
+      "width": 416,
+      "height": 413
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/northwest_walk_2.png",
+      "sha256": "7d5dea744641886fc723b1a09bdffdf7f4d2c22ebde22ea1c95e693241f9059b",
+      "width": 361,
+      "height": 413
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/south_action.png",
+      "sha256": "b67da449ce0b52b31495ca689fbf1770151990d601466da99e01733a8ee09340",
+      "width": 272,
+      "height": 326
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/south_reload.png",
+      "sha256": "92dc632a9f45422ba20b7192c263b6e97efa05d930e4fe8e9cfdb1a080c10f4c",
+      "width": 211,
+      "height": 364
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/south_walk_1.png",
+      "sha256": "653c0bc39da90a6c76c4247a2be8f66d6992a054eab90b7f1940e1dabbebccb2",
+      "width": 269,
+      "height": 398
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/south_walk_2.png",
+      "sha256": "8e5d4a7cf544ccc6fae1921aa310e80a47bc70ebc382018ab5ed341e5354bc52",
+      "width": 194,
+      "height": 398
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/southeast_action.png",
+      "sha256": "1e8ee3d16f0c0d485f9485b67160435912b1dd56a05bbcb2c8fa0a7c8becba78",
+      "width": 362,
+      "height": 327
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/southeast_reload.png",
+      "sha256": "d77091293217c52e2525bbe105f0cb83f0ae6f961ecc6322e8880e4b54e822b0",
+      "width": 376,
+      "height": 343
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/southeast_walk_1.png",
+      "sha256": "7f0421d117c47431036f9870db5eba41c36b882e38621a50a7fd8bca802c5df6",
+      "width": 437,
+      "height": 404
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/southeast_walk_2.png",
+      "sha256": "eccc09d619e9ad830adee1ef961ea6e922bcc597b08a79b5d6a993f4335e05cf",
+      "width": 358,
+      "height": 404
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/southwest_action.png",
+      "sha256": "85a98575693d25216b04105a9e7d49fb6b700747fff5a91625ce1f176a523a70",
+      "width": 379,
+      "height": 329
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/southwest_reload.png",
+      "sha256": "7669eac489d163aa8db5d42c18b98a31e4ec7ba2567dacbf76d5e90fbafa1e17",
+      "width": 364,
+      "height": 363
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/southwest_walk_1.png",
+      "sha256": "16f7c130f3c14126a39f9f65ee81386967485f148468aa2e4129ab49efa5e2ac",
+      "width": 618,
+      "height": 410
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/southwest_walk_2.png",
+      "sha256": "f3e9ee3ac39a2e763a3691e2f063d2fcda038941397723625fc971b43eb0d178",
+      "width": 355,
+      "height": 410
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/west_action.png",
+      "sha256": "c9adc76b46d8c627baf53ebb49e3bec35b6aeae36b1f3cac09d222f162bdf639",
+      "width": 482,
+      "height": 293
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/west_reload.png",
+      "sha256": "b63af9391258cadc270b7498b79af389577eb130f1a0537a0006116c52e31e57",
+      "width": 480,
+      "height": 329
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/west_walk_1.png",
+      "sha256": "0e8cea1386aa54020859f0b0dfd4cd9972e9d9d6d6f56b212569e6522a628101",
+      "width": 600,
+      "height": 381
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_hound/west_walk_2.png",
+      "sha256": "d7f825f9ba1f68aafdc5484e1d6beeccd3af6d117cd317fd023de1e8d1f1fd16",
+      "width": 523,
+      "height": 381
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/east_action.png",
+      "sha256": "4b3bc8bb61fe641e538b8c817d7db5336109bc4b50805afa1709a9b14c712474",
+      "width": 275,
+      "height": 421
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/east_reload.png",
+      "sha256": "6f5aa886ed164e1d26cbbd8a49bca754b469f5ed206745fa9f4a0882898213f5",
+      "width": 366,
+      "height": 379
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/east_walk_1.png",
+      "sha256": "43faa71acc4447ca01443712f151c4fc23a9d4747e03845683e09f828a6b5c8b",
+      "width": 358,
+      "height": 406
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/east_walk_2.png",
+      "sha256": "2b72ca998caaabafe6bd3db1ad7149de337683c49d99331e44283df7c65314a2",
+      "width": 344,
+      "height": 406
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/north_action.png",
+      "sha256": "ac638de0f3e4b8e1612a40f423d7946d3150da19c0f9a90b0518b3e7679de9ae",
+      "width": 248,
+      "height": 410
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/north_reload.png",
+      "sha256": "a941b463919ab7a1e1279aebed9309f9831826a7b488ea8a45b161a734b2dfcd",
+      "width": 359,
+      "height": 367
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/north_walk_1.png",
+      "sha256": "e4c908fdfa8bb57a9bf8f1a9c06c402b4e0301dc89a77748c316bcdee8d362c2",
+      "width": 321,
+      "height": 388
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/north_walk_2.png",
+      "sha256": "9384f28dc29f195bc6f4b88a2543acb271cce390b20fe4d224e0d6121c373a5d",
+      "width": 291,
+      "height": 388
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/northeast_action.png",
+      "sha256": "d44c38c5e02c39627b238a72ac59454db539530d8c8a9f568ba2c5264a30d009",
+      "width": 263,
+      "height": 413
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/northeast_reload.png",
+      "sha256": "d21cc182544d5a3a69fa9437e6a2f4ee1d9225968f73d9ce78d37cbb392776f2",
+      "width": 368,
+      "height": 384
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/northeast_walk_1.png",
+      "sha256": "61bdfa75be8fbc67734c341fe9d69dd20b17afc94bf25cd2c310de8ccb6df3f3",
+      "width": 341,
+      "height": 396
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/northeast_walk_2.png",
+      "sha256": "a4079dc67c740f87cb718d56f915dcd952e3ab05b39664c37eb84b6197ad670b",
+      "width": 318,
+      "height": 396
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/northwest_action.png",
+      "sha256": "55f5acbb106853c4f37a0957078b5fdd4652978474d0085db60d72bc666b3eb7",
+      "width": 279,
+      "height": 416
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/northwest_reload.png",
+      "sha256": "f7d7538ae58fe307af98e0134308649623f622ca48b62b64b81c2983eb06f368",
+      "width": 422,
+      "height": 378
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/northwest_walk_1.png",
+      "sha256": "87dcf3a92a915abe91ad9cfb509dca81fbf1fadf894b7b4552ca58e790e2ba63",
+      "width": 311,
+      "height": 394
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/northwest_walk_2.png",
+      "sha256": "b148ba9fbcbfcd1a1826c26f9b2820e076398951603bc59527a52d9cf1abe331",
+      "width": 271,
+      "height": 394
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/south_action.png",
+      "sha256": "922b71549670ec1c46231bea77ee4d06e2332bcdfa684d489694871fb269d1f2",
+      "width": 280,
+      "height": 416
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/south_reload.png",
+      "sha256": "7d94df44f734f048edc66f7b93bcb0bbd06e913ddca4f5505e7313883d93aa34",
+      "width": 364,
+      "height": 365
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/south_walk_1.png",
+      "sha256": "bab31db0a1bf2a815263496ad1a6c4ee4a56f14ab27830fdabf860a1245f74ee",
+      "width": 338,
+      "height": 411
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/south_walk_2.png",
+      "sha256": "ce6f808943e65b95478d140087477399bb2ceb6f95711515ad683fbbe88d8823",
+      "width": 310,
+      "height": 411
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/southeast_action.png",
+      "sha256": "d73f5ff0592e0819f59ef2b5b2879356d3fb23ea9e8f6540a8c07365c3e531a8",
+      "width": 264,
+      "height": 424
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/southeast_reload.png",
+      "sha256": "67abcbd320ad980b26339f8c961b541f4311834d94030f69f0b8b34eec4ee730",
+      "width": 391,
+      "height": 369
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/southeast_walk_1.png",
+      "sha256": "487c2180b6a13071dbb1879cfe6be29436d03407b8857d3e2a6542e63d430a82",
+      "width": 363,
+      "height": 417
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/southeast_walk_2.png",
+      "sha256": "52c57d47ef5bfbf8c3ed483bd2b87bc3a37b7feb25d866936ec61415bed787da",
+      "width": 383,
+      "height": 417
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/southwest_action.png",
+      "sha256": "c3f44cb5ed41baa99a5f16f7b369a87a2ef8f8887af47b8831818f4a3a9e02a6",
+      "width": 283,
+      "height": 417
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/southwest_reload.png",
+      "sha256": "6853baea9feb71b64fef8af571beec69100308ddcd134bd603e99f6da465da14",
+      "width": 356,
+      "height": 373
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/southwest_walk_1.png",
+      "sha256": "82f2a31a96faa86430286fd00ca1cf0bb1bacf1ced92896a24feb201ea5c95ee",
+      "width": 363,
+      "height": 418
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/southwest_walk_2.png",
+      "sha256": "59e3d8ba74a6a8205b4e209ef1ae5a949a17371a7488d7f1e058807a550ba6d4",
+      "width": 369,
+      "height": 418
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/west_action.png",
+      "sha256": "7f82efe4b5de2b73f6d9271fa1262e6a11e55814eaee5e5725a8c0097170c20f",
+      "width": 296,
+      "height": 412
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/west_reload.png",
+      "sha256": "378a77befbf5856867ad08b8ec9c5bf8eedfb397b2fc681b28502f0c8d632814",
+      "width": 373,
+      "height": 387
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/west_walk_1.png",
+      "sha256": "0f724148dbda880dd7356fba50d195f5208b1cbab34a6cbd4addcee469104f81",
+      "width": 379,
+      "height": 412
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/enemy_rummager/west_walk_2.png",
+      "sha256": "690a64cbc8d704506461f2d69a07303d4412fc5ff67d875415a4e8ef6d69c854",
+      "width": 366,
+      "height": 412
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/east_action.png",
+      "sha256": "32b2a8cb7e7545ef6fe252cacf064e4ae93d7c78c70fa7c357aecdbb822d9984",
+      "width": 402,
+      "height": 416
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/east_reload.png",
+      "sha256": "b0c190885bc89e6ef4e07b7c34dbc177e01a665da163dfa9b267d7d2f15502b4",
+      "width": 325,
+      "height": 430
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/east_walk_1.png",
+      "sha256": "55356b2851e9ae01630ba318ac50f82b3689ae84430b4fccfe55a89cc8f1deac",
+      "width": 399,
+      "height": 430
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/east_walk_2.png",
+      "sha256": "829dd8434f68c5016f72df2ddb6d1ba49892474ab66a28e302ae57c2e64d38c0",
+      "width": 378,
+      "height": 430
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/north_action.png",
+      "sha256": "8546b97493d4b7161f14983c85d69ce6003139444f53d2081df993858dd2ce58",
+      "width": 295,
+      "height": 426
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/north_reload.png",
+      "sha256": "69ac610265906ee384f34ab32490d0d59738ffb815ba87fdfebde6eb762f5d9a",
+      "width": 212,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/north_walk_1.png",
+      "sha256": "033a38352422f0da69e4e22f943b8047d29563f8678e5eba3c9caa17366335dd",
+      "width": 248,
+      "height": 432
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/north_walk_2.png",
+      "sha256": "79801ae4ef4c33ebc6cd0415579111ec5c6c08a0a082107bd3e562e35e8ded01",
+      "width": 302,
+      "height": 432
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/northeast_action.png",
+      "sha256": "f90ab7e483ffcda4665d3cb8e9e6acca43e2c3ec750237b67a4086f6e9d770a4",
+      "width": 389,
+      "height": 419
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/northeast_reload.png",
+      "sha256": "ec1e3b353d0132e619e029c214aed6cb37f2fa494be31f5754b4de77bd1ac590",
+      "width": 320,
+      "height": 432
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/northeast_walk_1.png",
+      "sha256": "1e97096dd20f173358df6b4859568ccbfb6eae1dc5f509b851ca5a9bd29bd3b8",
+      "width": 375,
+      "height": 440
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/northeast_walk_2.png",
+      "sha256": "37f826ab226bae5c451955ee8be6e839e6261be416d40ea70cd46551544b10b2",
+      "width": 353,
+      "height": 440
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/northwest_action.png",
+      "sha256": "734a2f030070ff3f59cf9e21da308e47abf6f713a13caa154c16e86e38c8fb02",
+      "width": 360,
+      "height": 398
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/northwest_reload.png",
+      "sha256": "77a46dce33fe78084ccea10d3a7dbf31e5e5f00a7305777c25c3964c9e8a2c2a",
+      "width": 295,
+      "height": 418
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/northwest_walk_1.png",
+      "sha256": "92c4be371e52bf2e9a3d95adda782beb1d20034766ef63cda9e4dc5c68d5c30f",
+      "width": 369,
+      "height": 417
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/northwest_walk_2.png",
+      "sha256": "8452dfe52d560ad68239bb6f15dc1c67088666fe1bdcdad65ec17dbf1730a43f",
+      "width": 324,
+      "height": 417
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/south_action.png",
+      "sha256": "196570a0503ca4ae9025b6ae3140f2dd8bbdc825de078e00c51498a084fd5d16",
+      "width": 259,
+      "height": 421
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/south_reload.png",
+      "sha256": "819949cfcc5f419304e8367e1bd3df0ac122b94c0e911f7ee1daeedcb0173f7f",
+      "width": 211,
+      "height": 426
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/south_walk_1.png",
+      "sha256": "5c16a1ecc45276b8a48d925ab0f533a8fc5e477e206082cdec8d61c06cc433f6",
+      "width": 235,
+      "height": 418
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/south_walk_2.png",
+      "sha256": "7b09a6729bcd736e2c66782d2f6e6945a97cb56ceca2e9fb4684d16351d8c625",
+      "width": 181,
+      "height": 418
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/southeast_action.png",
+      "sha256": "8ef38d27329e3ebd6a755a9b5bd8d0011a77965db3e6e1e4d69e4c0587222550",
+      "width": 347,
+      "height": 428
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/southeast_reload.png",
+      "sha256": "274757b50d48bd415eb4f7e9dabc7f49dfe3e395172b855556ff863d2ba93df6",
+      "width": 313,
+      "height": 433
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/southeast_walk_1.png",
+      "sha256": "69fa5d9f957368d17fe8db52e6202fa10e1a0a9eb2d57573237d1e253243f037",
+      "width": 361,
+      "height": 435
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/southeast_walk_2.png",
+      "sha256": "59fe941416eb344722918b78bbcec680c6fcc15885b5f29c94bd3fc18060c8f2",
+      "width": 330,
+      "height": 435
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/southwest_action.png",
+      "sha256": "657cb5bee07f57ad842e7a884f97064f7aec4766c13ac4caa71a72eb84119152",
+      "width": 319,
+      "height": 415
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/southwest_reload.png",
+      "sha256": "6d687239e2f634dc4e18b9286c18aa4dfcf02726ebb854d718abd6cd419ae299",
+      "width": 290,
+      "height": 424
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/southwest_walk_1.png",
+      "sha256": "3310678a0030cab02fb805fa52e7797bf2a4e69fda5de1707a81280271d13080",
+      "width": 354,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/southwest_walk_2.png",
+      "sha256": "4717b148d73d344dff1dcdd0219ed544fb788b4279e6d3c3390db834a17566bf",
+      "width": 312,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/west_action.png",
+      "sha256": "1e72e79d15ce5af4f0ef45d5b06f705c0591a451689f98e6085dcf5808495d34",
+      "width": 369,
+      "height": 405
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/west_reload.png",
+      "sha256": "9dd19427b8ccd8e0366dc22de2014eefe2596a4f7d9bf69c92816c51c30e75a8",
+      "width": 325,
+      "height": 428
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/west_walk_1.png",
+      "sha256": "0d24dc3a4e2814962ceb664c4ca39d85c101520e9c392cb79b12eb111095e289",
+      "width": 400,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_pistol/west_walk_2.png",
+      "sha256": "2257b14727ad5cb99afcdbaf9c309ee0168a1907514971a6314ee182d5f41fc5",
+      "width": 348,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/east_action.png",
+      "sha256": "3e1b3a9107e738e504b6d3b743c1996032e4ba90b984e00502552dcc51e8e6e4",
+      "width": 436,
+      "height": 410
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/east_reload.png",
+      "sha256": "09d9da1312e7d8e3870c6e57feca9a63d0931b3432447786faa56a3e5020e0c0",
+      "width": 386,
+      "height": 439
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/east_walk_1.png",
+      "sha256": "fa1445c22844de0cad83d1e052b89ae2b1c6fec776c911e96f3cb75dea24e9bf",
+      "width": 522,
+      "height": 441
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/east_walk_2.png",
+      "sha256": "2ae0cc711f25b7c9712f8f4f417553d256ff0718e147c5d42755a723eb0dac34",
+      "width": 492,
+      "height": 441
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/north_action.png",
+      "sha256": "932da30b8c21d4cbf608bc4689a301681e115e454f62be85c3f6dd0367e4eb9d",
+      "width": 288,
+      "height": 418
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/north_reload.png",
+      "sha256": "835041c5270384fdb1f1dc2ab431a43dc3b30a15791b1599cae13fbe55923a29",
+      "width": 244,
+      "height": 460
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/north_walk_1.png",
+      "sha256": "abad6dbe31588d633892d6793c7b9290ac8a53bdac111384638c3246dbb78e07",
+      "width": 268,
+      "height": 451
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/north_walk_2.png",
+      "sha256": "b8788fa922e032629731e60e31780520211984833c6a15fe8d6c0dd5bf74d4c1",
+      "width": 221,
+      "height": 451
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/northeast_action.png",
+      "sha256": "40da90425026d6a28802b570e496f5f186313f95e64d879da394925be005e651",
+      "width": 365,
+      "height": 407
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/northeast_reload.png",
+      "sha256": "a6cb64eda488d5ade9e5c0203d78c687d504f32ce07b6c82d69ae26de45cb547",
+      "width": 337,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/northeast_walk_1.png",
+      "sha256": "c32cb6d5c39b2436baadec21eb66e89a38b58192048371c68bcc1b58db784e12",
+      "width": 429,
+      "height": 435
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/northeast_walk_2.png",
+      "sha256": "b41fef5115be92d7c1a5e44526e3fb2edbb5baf75d25a7660ee4d617cd5e0bea",
+      "width": 433,
+      "height": 435
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/northwest_action.png",
+      "sha256": "350842f72b5ccb094d60ad2b843252684934ce6d575784a672f48a30ba5ba6e8",
+      "width": 386,
+      "height": 410
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/northwest_reload.png",
+      "sha256": "effd08d3c11c7635c489869c37a6ef4bfde38818b458e6bdef69f7497826de7a",
+      "width": 349,
+      "height": 429
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/northwest_walk_1.png",
+      "sha256": "77ef785940d57dace1acf64e1d4a15b80214889a82ec3f27e8733da8ff29ce66",
+      "width": 405,
+      "height": 429
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/northwest_walk_2.png",
+      "sha256": "496979388417ee168153e8edfeb4a6a61dbe684a2081ef46c84521a06c489593",
+      "width": 367,
+      "height": 429
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/south_action.png",
+      "sha256": "77b322b837685b7791058c09ab19d106a414749064a7234f2b3364661539baa5",
+      "width": 210,
+      "height": 409
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/south_reload.png",
+      "sha256": "8f6bc4f6ee12ad54fc9ca789833b71c7515ce2cba1d542a61b2dd8d12f4148d6",
+      "width": 199,
+      "height": 433
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/south_walk_1.png",
+      "sha256": "6986c1e69a4b6933ff9661e5c012c4e67e421558adacd3ccce77ac82687b92b2",
+      "width": 280,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/south_walk_2.png",
+      "sha256": "445f8b85dd999837bb6b60743fb5ba29956aa59813027fa347bcb68294be5e2e",
+      "width": 251,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/southeast_action.png",
+      "sha256": "0fb8b43ce4f91ac5bf0b957aca23a2b84b19fa1988f041766feb9cd3b6cedc13",
+      "width": 375,
+      "height": 414
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/southeast_reload.png",
+      "sha256": "100a2d7bdc53bfde0dc50ff83e40c59751b654614082032f0d9d0699f90c921a",
+      "width": 304,
+      "height": 437
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/southeast_walk_1.png",
+      "sha256": "b4bbf9b71604a96897cd8ad9fe693ee1644f5692478edc79d7922c76e57195b7",
+      "width": 449,
+      "height": 435
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/southeast_walk_2.png",
+      "sha256": "04610d9f204af11451b1c2d6d060b31f6c6b0c7c81ed97d9573253f257fb61ea",
+      "width": 401,
+      "height": 435
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/southwest_action.png",
+      "sha256": "663ca01dbc7ba2ad2c0e72e538d7ade7c5dba12e4e1a79d85fcb8b4f90d6373a",
+      "width": 304,
+      "height": 414
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/southwest_reload.png",
+      "sha256": "542461bbcca19430b85d98884b9ff85de85efb806cf2a1bad867e8c3ca895b79",
+      "width": 278,
+      "height": 436
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/southwest_walk_1.png",
+      "sha256": "a4d794ff18cc6941548bd7a548c6dfa536c7db251f1f3c92474e33d2b03feadb",
+      "width": 445,
+      "height": 436
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/southwest_walk_2.png",
+      "sha256": "26f89e8657f79a2c7905b6c61311f137f260b0155d3d58bd83fae698fae2e067",
+      "width": 352,
+      "height": 436
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/west_action.png",
+      "sha256": "92887d8f14fd9b787997ec336259dd76b20dca96eb5775a359faea93639fa206",
+      "width": 433,
+      "height": 402
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/west_reload.png",
+      "sha256": "dcdbc5b010cc4062b43277ce32e9d77af741c6a844817bd5cdf06e0bf1883dc4",
+      "width": 408,
+      "height": 433
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/west_walk_1.png",
+      "sha256": "b1fbb7c36d2935bdf49787e680c76c3bdb453dd995ddc9f1dc3942ecda9ee52b",
+      "width": 522,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_rifle/west_walk_2.png",
+      "sha256": "8a618155cb4aecf56626d780c2877206c12771fa68b24f800f8d1d03b2c0200d",
+      "width": 483,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/east_action.png",
+      "sha256": "e428a68598d7e1d60200f665a54db8eebd0f48503d8f03dd3e66e57cf1b01d83",
+      "width": 476,
+      "height": 425
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/east_reload.png",
+      "sha256": "6d9e20be06004c4e1c10d67f39fdc442b5bf58201f66b09d41c0c0eb6beb0fc9",
+      "width": 416,
+      "height": 436
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/east_walk_1.png",
+      "sha256": "ac0681f48ca2a1fa700835d0868f91534b4f592eec525d85ea8685043fc7b610",
+      "width": 494,
+      "height": 436
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/east_walk_2.png",
+      "sha256": "e544634ce707aa53e6fa51f255ae512feeebebacaf5ef310766a123285de7dad",
+      "width": 462,
+      "height": 436
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/north_action.png",
+      "sha256": "ef98153fa39ff1da6f647301716bd1f58b1e3778ba8cd564bf26d62cc3f21cf1",
+      "width": 320,
+      "height": 438
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/north_reload.png",
+      "sha256": "36f9faa8f641a7bc3f4525c9dee9776e406d810d281b851ad409903c21b25e99",
+      "width": 270,
+      "height": 446
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/north_walk_1.png",
+      "sha256": "0e1c2e58239c4ba90099780396529aef04c836c0bf1a455fda8e4326e6453b96",
+      "width": 339,
+      "height": 446
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/north_walk_2.png",
+      "sha256": "299f8816ca892b279cb42764fb5974fbcaa8f4a99cc9f824165454153c71b19d",
+      "width": 284,
+      "height": 446
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/northeast_action.png",
+      "sha256": "2512f23c46623e7f5cdfab23f9b6fdf139530c705b13e4970c725244877a8514",
+      "width": 404,
+      "height": 420
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/northeast_reload.png",
+      "sha256": "b60f3bd2c249a4d4bd41ab042d963adc4c732609252b627168cc731a247b8aad",
+      "width": 386,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/northeast_walk_1.png",
+      "sha256": "86242004b6048c549b1cc43dde9472d2eef1ae2b1813cace0e4fee462fb540db",
+      "width": 489,
+      "height": 462
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/northeast_walk_2.png",
+      "sha256": "59f03885308179894211181ba7d5c118179e804d987b60bc50842dd815219392",
+      "width": 424,
+      "height": 462
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/northwest_action.png",
+      "sha256": "3e07b8f09b28a148d9360e544ac96dc40b0a5903f961d127fe29d85a19b56532",
+      "width": 397,
+      "height": 425
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/northwest_reload.png",
+      "sha256": "ee512a87e1cda46757b950e53b77ad2154572d287121583e6ec26c4a683cf75a",
+      "width": 376,
+      "height": 431
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/northwest_walk_1.png",
+      "sha256": "58e32427e51e3d30162e420951bc299f7a6c83c42c3f29b2e3937ad9e0fc4133",
+      "width": 404,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/northwest_walk_2.png",
+      "sha256": "065007eec35688f92f9c492e822f4565282063a3b13cba434054b36e3135be7f",
+      "width": 367,
+      "height": 422
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/south_action.png",
+      "sha256": "25b04abb6827dd962e07fedaec6b3b0764883b24af63200c70a85b2316b9bb18",
+      "width": 297,
+      "height": 429
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/south_reload.png",
+      "sha256": "158bfe93e00a343c74d645c553b1a4f9927095a33644449baae6366a94b62e92",
+      "width": 243,
+      "height": 431
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/south_walk_1.png",
+      "sha256": "41011fd7d973c74be3a6e734e3f94dc0632836c45e1da089ab4d7a62e2051582",
+      "width": 279,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/south_walk_2.png",
+      "sha256": "9ff09e2f35c169b4f6b40a83ff45f85aab133d032ab40b03411a5086f01b5382",
+      "width": 285,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/southeast_action.png",
+      "sha256": "78c35d089a3d210d46c6e5d2fba88513b8a189184bd076456019dde4445b0fd5",
+      "width": 401,
+      "height": 435
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/southeast_reload.png",
+      "sha256": "aec56f3ac9bb6eb82fecfc09eb0864335f20aca869a225d23970e71d91967be9",
+      "width": 373,
+      "height": 439
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/southeast_walk_1.png",
+      "sha256": "ba0ed8d7a9af638a6100bfa0dda7cc0926af862950e9d45b2db72244786392da",
+      "width": 493,
+      "height": 461
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/southeast_walk_2.png",
+      "sha256": "e31c3922748e2963b9bc8db5e86851c9cebfc2e5777af8690817478d05e41416",
+      "width": 453,
+      "height": 461
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/southwest_action.png",
+      "sha256": "83e412758d59eb0da5cefe7be615cb10dae2631eae9f2699814ac4ca3a88b8b8",
+      "width": 294,
+      "height": 437
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/southwest_reload.png",
+      "sha256": "b3e06d2e1bd8145da35908b42295666a8664ea557a8445542df218d2b2c89569",
+      "width": 281,
+      "height": 436
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/southwest_walk_1.png",
+      "sha256": "4e3eab3a7b3834b361b39df67fd1d53ee919f4e77e425a4004d451ca6ba754a6",
+      "width": 338,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/southwest_walk_2.png",
+      "sha256": "eaedd574e2346ed682523dd42f7c479333b31aebec3d24db99b618d8f0dc6e3f",
+      "width": 315,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/west_action.png",
+      "sha256": "c4fa2830bc8a56c2b3208e9028f1f7f31c7a6ba5f28891cda19e1e5a6a10d518",
+      "width": 467,
+      "height": 430
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/west_reload.png",
+      "sha256": "ced00448ed62015eba1240fbd0f731094f283f2da1013ac9c2aa23306219739e",
+      "width": 434,
+      "height": 435
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/west_walk_1.png",
+      "sha256": "0c45c5f3d3183980c6363a243a09fe5adc8fad8213eb0b360f5958668976fd07",
+      "width": 519,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_shotgun/west_walk_2.png",
+      "sha256": "b11c00cb53c869eb26615810db76d299885a68743a0a2ded1371a17647e0930c",
+      "width": 470,
+      "height": 434
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/east_action.png",
+      "sha256": "a274d2cd4715b11a655cb427a7a899f9efcf2326c3e9d74b885dd84560e75fa1",
+      "width": 443,
+      "height": 397
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/east_reload.png",
+      "sha256": "1dd4f040b443d516146131cfac8cc073b8c4789d5b8def9f094738902dcc6ed3",
+      "width": 377,
+      "height": 442
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/east_walk_1.png",
+      "sha256": "901cc5b64cf7d821421661cd38bf0539dcc16bd62bc55560c9d266ba69c01c16",
+      "width": 515,
+      "height": 446
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/east_walk_2.png",
+      "sha256": "85ce13e2f0bc0ff3ba576314a6c780fdf12fd17f815b79d83a549be684372c62",
+      "width": 442,
+      "height": 446
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/north_action.png",
+      "sha256": "d9eab2311a8db64c081f240d3c351379ad5a17c56cbab7f0a3fba7c9f63f42b6",
+      "width": 382,
+      "height": 383
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/north_reload.png",
+      "sha256": "8375ab50254a69f7f7405383f1ea6aa29a3dcdc0b843f8e21acc085c34b3d7c6",
+      "width": 307,
+      "height": 441
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/north_walk_1.png",
+      "sha256": "af4a799d01c81d9d45e315d2d311e463f101c0ffc51ea4fdd8205b9f058b9e33",
+      "width": 457,
+      "height": 441
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/north_walk_2.png",
+      "sha256": "4355aca1607a11eb8a815d93aa78ea735dd6ca1604a6c50bf9f1a44d72effeff",
+      "width": 334,
+      "height": 441
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/northeast_action.png",
+      "sha256": "916cea757575e9162066192bbb343164863051f551bc370885103dc7919a6e5d",
+      "width": 373,
+      "height": 389
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/northeast_reload.png",
+      "sha256": "439f564c6789ca78a0daff74fbeba1d4214290525d661d0b46c051e25f168412",
+      "width": 329,
+      "height": 436
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/northeast_walk_1.png",
+      "sha256": "26b12b1679b8ef7648acc8b07e79f438fc4cd46390b6ea6e2e69b7be94fb50e8",
+      "width": 433,
+      "height": 437
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/northeast_walk_2.png",
+      "sha256": "ce74be37d9d222fc210dec8ee370c231f44119e35715cdec7c0d400ea56662ec",
+      "width": 341,
+      "height": 437
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/northwest_action.png",
+      "sha256": "48b55c13be6fcaa756aa3c415a1ed34f23f5f2eb76c974a214828ea8cc180eb3",
+      "width": 364,
+      "height": 394
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/northwest_reload.png",
+      "sha256": "7ff8aac310ca16df2226d50a85107389def01e9e777b356825b6ba51a92a497b",
+      "width": 340,
+      "height": 430
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/northwest_walk_1.png",
+      "sha256": "0308f912ee264f5f014249f8c3a8018c1974cb75030086cf2602dcd1fc48ad0d",
+      "width": 444,
+      "height": 431
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/northwest_walk_2.png",
+      "sha256": "533e2c1a500ea6e39e55ab25463dc6f805de9b9779b9da2c69b62ad047177cac",
+      "width": 381,
+      "height": 431
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/south_action.png",
+      "sha256": "4590ade53088b8ba2aff22a661bb8356aa9b10667c7dc7b70a56dad6c252a2eb",
+      "width": 232,
+      "height": 393
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/south_reload.png",
+      "sha256": "72a6bfd07388eb0b76bc6c4e5c14729e1d54dd52909035d84689a7d32677cb16",
+      "width": 205,
+      "height": 432
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/south_walk_1.png",
+      "sha256": "61cffe5c0159253db0e6f84c40c2e320c2c0d9de3f41d58144834e96ab7ac20c",
+      "width": 294,
+      "height": 433
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/south_walk_2.png",
+      "sha256": "de082831ce42cc364e11a8565b97f35eb0f3f191bb9005e8569c13ad03de5aef",
+      "width": 243,
+      "height": 433
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/southeast_action.png",
+      "sha256": "b02e3cd62a3bda9bcd643abc2f07266aa7cd2c063f06a69f9cde4d7f9a2e5028",
+      "width": 352,
+      "height": 403
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/southeast_reload.png",
+      "sha256": "877469b47eefae0944e0d8349d97fc75be9e528017aa054fc1a8468be5f66d33",
+      "width": 309,
+      "height": 440
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/southeast_walk_1.png",
+      "sha256": "c5fd647b6001b244ca2bc7d83ab2b4cf8efe9106ef4d6fa56f6e25d8cefe3a37",
+      "width": 406,
+      "height": 440
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/southeast_walk_2.png",
+      "sha256": "d3d1ea00ff7ce1ecffaa2f648bce5c61e83741a004e2b798ef16800accd0521b",
+      "width": 352,
+      "height": 440
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/southwest_action.png",
+      "sha256": "2a96fd1ab074c4a15daf0ed146e64067c5b0aa1e995eb62af0fd80f215e819f1",
+      "width": 333,
+      "height": 404
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/southwest_reload.png",
+      "sha256": "30f7e50bb7455ed0879d25ea65a9cc2a80045711e82d712e6f9ffa3c59c760af",
+      "width": 303,
+      "height": 436
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/southwest_walk_1.png",
+      "sha256": "085ceda7c01c928475b6a6219b5d1b4907f123f32c9b7b7c01071d2fb4a06c46",
+      "width": 445,
+      "height": 436
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/southwest_walk_2.png",
+      "sha256": "1f7dae8bc66b138e7f000ccc9f7580cbbe94e5700a1542204053f765c92ffb99",
+      "width": 343,
+      "height": 436
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/west_action.png",
+      "sha256": "b8cb6f66a90a5d3fd61c4d10fada0531f8659005bf6a09b70db287fe655ca468",
+      "width": 421,
+      "height": 396
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/west_reload.png",
+      "sha256": "3ff6f83a8fabdddb29f5aff69f5e6a71c6f6a5bdbbcb155bdec6ffea70bdd68b",
+      "width": 390,
+      "height": 445
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/west_walk_1.png",
+      "sha256": "2b97445bb758ea7a5e7d9598c816070a9c12cac388b39d57c996c38014e62131",
+      "width": 505,
+      "height": 446
+    },
+    {
+      "path": "assets/generated/approved/remaster/characters/actions/player_smg/west_walk_2.png",
+      "sha256": "8e70661446651ca60f05eba02a5df1161fa2242cffa76f0855d19eb16d337cb3",
+      "width": 435,
+      "height": 446
+    },
     {
       "path": "assets/generated/approved/remaster/characters/directional/enemy_foreman_east.png",
       "sha256": "142abe1d17c4b0478d2e9beeda9c4d42a5beb31118939a8375bed3b4e6ddb8dc",

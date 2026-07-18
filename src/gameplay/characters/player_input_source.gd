@@ -46,7 +46,7 @@ func read_live_intent(camera: Camera3D) -> Variant:
 		and should_issue_ground_move(primary_hit, pointer_over_ui)
 	)
 	var issues_attack := primary_pressed and primary_kind == &"attack" and not pointer_over_ui
-	var primary_position: Vector3 = primary_hit.get("position", aim_position)
+	var primary_position := resolve_primary_position(primary_hit, aim_position)
 	if primary_pressed and not primary_hit.is_empty():
 		aim_position = primary_position
 	return build_intent(
@@ -84,6 +84,15 @@ func raycast_primary(ray_origin: Vector3, ray_direction: Vector3) -> Dictionary:
 
 static func should_issue_ground_move(ground_hit: Dictionary, pointer_over_ui: bool) -> bool:
 	return not pointer_over_ui and ground_hit.has("position")
+
+
+static func resolve_primary_position(hit: Dictionary, fallback: Vector3) -> Vector3:
+	var collider = hit.get("collider")
+	if collider != null and collider.has_method("click_aim_world_position"):
+		var actor_aim_position = collider.click_aim_world_position()
+		if actor_aim_position is Vector3:
+			return actor_aim_position
+	return hit.get("position", fallback) as Vector3
 
 
 static func classify_primary_hit(hit: Dictionary) -> StringName:

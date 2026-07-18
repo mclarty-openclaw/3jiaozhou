@@ -395,7 +395,8 @@ func _select_attack_target(scene: Node, enemies: Array):
 		var query := PhysicsRayQueryParameters3D.create(origin, target_position, player.weapon_collision_mask)
 		query.exclude = [player.get_rid()]
 		var hit: Dictionary = player.get_world_3d().direct_space_state.intersect_ray(query)
-		if hit.get("collider") != enemy:
+		var collider = hit.get("collider")
+		if collider != enemy and (collider == null or collider.get_parent() != enemy):
 			continue
 		var distance: float = player.global_position.distance_to(enemy.global_position)
 		if distance < best_distance:

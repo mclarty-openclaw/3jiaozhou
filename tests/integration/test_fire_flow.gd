@@ -66,6 +66,19 @@ func run(context) -> void:
 		&"move",
 		"left click on ground remains movement"
 	)
+	var click_proxy_script := load("res://src/gameplay/characters/actor_hit_proxy.gd")
+	var proxy_actor := Node3D.new()
+	proxy_actor.position = Vector3(3.0, 0.0, 4.0)
+	var click_proxy = click_proxy_script.new()
+	proxy_actor.add_child(click_proxy)
+	context.assert_equal(
+		input_script.resolve_primary_position(
+			{"collider": click_proxy, "position": Vector3(3.0, 2.35, 4.0)},
+			Vector3.ZERO
+		),
+		Vector3(3.0, 1.0, 4.0),
+		"silhouette selection aims at the actor torso instead of the proxy roof"
+	)
 	var hit_weapon = runtime_script.new()
 	hit_weapon.configure({"magazine_size": 12, "rounds_per_minute": 600.0, "ammo": 2, "damage": 24.0})
 	var hit_authority = authority_script.new()
@@ -111,6 +124,7 @@ func run(context) -> void:
 	durable_target.free()
 	enemy.free()
 	ground.free()
+	proxy_actor.free()
 	context.complete_suite()
 
 

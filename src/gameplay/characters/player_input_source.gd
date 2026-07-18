@@ -78,6 +78,7 @@ func raycast_primary(ray_origin: Vector3, ray_direction: Vector3) -> Dictionary:
 		ray_origin + ray_direction * 1000.0,
 		ground_collision_mask | attack_collision_mask
 	)
+	query.collide_with_areas = true
 	return get_viewport().world_3d.direct_space_state.intersect_ray(query)
 
 

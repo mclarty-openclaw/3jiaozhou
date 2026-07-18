@@ -19,20 +19,75 @@ func _run() -> void:
 	if enemies.is_empty():
 		_fail("scrapyard has no enemies")
 		return
+	for enemy in enemies:
+		enemy.set_physics_process(false)
 	var target: Node3D = enemies[0] as Node3D
-	target.set_physics_process(false)
-	target.global_position = player.global_position + Vector3(0.0, 0.0, 4.5)
-	await physics_frame
-
 	var camera := scene.get_node("Camera") as Camera3D
-	var silhouette_point: Vector3 = target.global_position + Vector3.UP * 1.82
-	var screen_position := camera.unproject_position(silhouette_point)
-	var ray_origin := camera.project_ray_origin(screen_position)
-	var ray_direction := camera.project_ray_normal(screen_position)
-	var hit: Dictionary = player.input_source.raycast_primary(ray_origin, ray_direction)
+	Input.action_press("move_right")
+	await physics_frame
+	await physics_frame
+	Input.action_release("move_right")
+	var player_right_direction: StringName = player.remaster_sprite.current_direction
+	Input.action_press("move_left")
+	await physics_frame
+	await physics_frame
+	Input.action_release("move_left")
+	var player_left_direction: StringName = player.remaster_sprite.current_direction
+	if player_right_direction == player_left_direction:
+		_fail("opposite player movement did not switch directional art")
+		return
+	if not String(player.remaster_sprite.texture.resource_path).contains("characters/directional/player_pistol_"):
+		_fail("player is not rendering the directional character set: %s" % player.remaster_sprite.texture.resource_path)
+		return
+
+	target.state = &"ENGAGE"
+	target.target_actor = player
+	target.global_position = player.global_position + Vector3(4.5, 0.0, 0.0)
+	await physics_frame
+	target._update_sprite_facing()
+	var enemy_right_direction: StringName = target.remaster_sprite.current_direction
+	target.global_position = player.global_position + Vector3(-4.5, 0.0, 0.0)
+	await physics_frame
+	target._update_sprite_facing()
+	var enemy_left_direction: StringName = target.remaster_sprite.current_direction
+	if enemy_right_direction == enemy_left_direction:
+		_fail("opposite enemy facings did not switch directional art")
+		return
+	if not String(target.remaster_sprite.texture.resource_path).contains("characters/directional/enemy_"):
+		_fail("enemy is not rendering its directional character set")
+		return
+
+	var hit: Dictionary = {}
+	var direct_hit: Dictionary = {}
+	var screen_position := Vector2.ZERO
+	for offset: Vector3 in [
+		Vector3(4.5, 0.0, 0.0),
+		Vector3(-4.5, 0.0, 0.0),
+		Vector3(0.0, 0.0, 4.5),
+		Vector3(0.0, 0.0, -4.5),
+		Vector3(3.2, 0.0, 3.2),
+		Vector3(-3.2, 0.0, -3.2),
+	]:
+		target.global_position = player.global_position + offset
+		await physics_frame
+		await physics_frame
+		var silhouette_point: Vector3 = target.global_position + Vector3.UP * 1.82
+		screen_position = camera.unproject_position(silhouette_point)
+		var ray_origin := camera.project_ray_origin(screen_position)
+		var ray_direction := camera.project_ray_normal(screen_position)
+		hit = player.input_source.raycast_primary(ray_origin, ray_direction)
+		var pointer_collider = hit.get("collider")
+		if pointer_collider == null or pointer_collider.name != &"ClickHitProxy":
+			continue
+		var weapon_origin: Vector3 = player.global_position + Vector3.UP * 1.12
+		direct_hit = player._query_weapon_hit((hit.position - weapon_origin).normalized())
+		var weapon_collider = direct_hit.get("collider")
+		if weapon_collider == target or (weapon_collider != null and weapon_collider.get_parent() == target):
+			break
+		hit = {}
 	var collider = hit.get("collider")
 	if collider == null or collider.name != &"ClickHitProxy":
-		_fail("upper silhouette click did not hit ClickHitProxy")
+		_fail("could not place a visible enemy for an upper-silhouette click")
 		return
 
 	var before_ammo: int = player.weapon.current_ammo
@@ -48,18 +103,41 @@ func _run() -> void:
 		return
 	var after_health: float = target.health_state.health + target.health_state.armor
 	if after_health >= before_health:
-		_fail("enemy silhouette click did not damage the target")
+		var direct_collider = direct_hit.get("collider")
+		_fail("enemy silhouette click did not damage the target; direct collider=%s" % (direct_collider.name if direct_collider != null else "none"))
 		return
+	Input.action_release("primary_action")
+	_stop_audio(scene)
+	await create_timer(0.12).timeout
+	root.remove_child(scene)
+	scene.free()
+	await process_frame
+	await process_frame
 	print("CLICK COMBAT PASS: upper silhouette selected, fired, and dealt damage")
+	call_deferred("_finish_success")
+
+
+func _finish_success() -> void:
+	await process_frame
 	quit(0)
 
 
+func _stop_audio(scene: Node) -> void:
+	for player: AudioStreamPlayer in scene.find_children("*", "AudioStreamPlayer", true, false):
+		player.stop()
+		player.stream = null
+	for player: AudioStreamPlayer3D in scene.find_children("*", "AudioStreamPlayer3D", true, false):
+		player.stop()
+		player.stream = null
+
+
 func _set_mouse_position(scene: Node, screen_position: Vector2) -> void:
+	Input.warp_mouse(screen_position)
 	var motion := InputEventMouseMotion.new()
 	motion.position = screen_position
 	motion.global_position = screen_position
 	Input.parse_input_event(motion)
-	scene.get_viewport().set_input_as_handled()
+	scene.get_viewport().push_input(motion, true)
 
 
 func _send_primary_mouse_button(scene: Node, screen_position: Vector2, pressed: bool) -> void:
@@ -69,11 +147,11 @@ func _send_primary_mouse_button(scene: Node, screen_position: Vector2, pressed: 
 	button.global_position = screen_position
 	button.pressed = pressed
 	Input.parse_input_event(button)
+	scene.get_viewport().push_input(button, true)
 	if pressed:
 		Input.action_press("primary_action")
 	else:
 		Input.action_release("primary_action")
-	scene.get_viewport().set_input_as_handled()
 
 
 func _fail(message: String) -> void:

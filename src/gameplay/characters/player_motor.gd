@@ -102,6 +102,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_update_movement_animation(is_sprinting)
 	_face_aim_point(current_intent.aim_world)
+	_update_sprite_facing()
 	_process_combat()
 
 
@@ -111,6 +112,16 @@ func _face_aim_point(aim_point: Vector3) -> void:
 	if flat_direction.length_squared() < 0.001:
 		return
 	rotation.y = atan2(flat_direction.x, flat_direction.z)
+
+
+func _update_sprite_facing() -> void:
+	if remaster_sprite == null:
+		return
+	var facing_direction := Vector3(velocity.x, 0.0, velocity.z)
+	if current_intent.wants_aim or current_intent.wants_fire:
+		facing_direction = current_intent.aim_world - global_position
+		facing_direction.y = 0.0
+	remaster_sprite.face_world_direction(facing_direction, get_viewport().get_camera_3d())
 
 
 func _show_click_marker(destination: Vector3) -> void:
@@ -223,6 +234,8 @@ func _apply_weapon_visual(definition_id: StringName) -> void:
 	var remaster_path := remaster_texture_for_weapon(definition_id)
 	if sprite != null and ResourceLoader.exists(remaster_path):
 		sprite.texture = load(remaster_path)
+	if sprite is ActorSpritePresenter:
+		sprite.set_directional_asset_key("player_%s" % String(definition_id).trim_prefix("weapon_"))
 
 
 func remaster_texture_for_weapon(definition_id: StringName) -> String:

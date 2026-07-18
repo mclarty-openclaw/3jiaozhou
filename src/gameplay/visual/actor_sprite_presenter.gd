@@ -1,6 +1,17 @@
 class_name ActorSpritePresenter
 extends Sprite3D
 
+const DIRECTION_ORDER := [
+	&"north",
+	&"northeast",
+	&"east",
+	&"southeast",
+	&"south",
+	&"southwest",
+	&"west",
+	&"northwest",
+]
+
 @export var idle_bob_height := 0.035
 @export var idle_bob_speed := 2.4
 @export var moving_bob_height := 0.075
@@ -10,10 +21,13 @@ var base_y := 0.0
 var elapsed := 0.0
 var hit_flash_remaining := 0.0
 var dead := false
+var directional_asset_key := ""
+var current_direction: StringName = &"south"
 
 
 func _ready() -> void:
 	base_y = position.y
+	_refresh_directional_texture()
 
 
 func _process(delta: float) -> void:
@@ -38,3 +52,42 @@ func flash_hit() -> void:
 
 func set_dead(value: bool) -> void:
 	dead = value
+
+
+func set_directional_asset_key(value: String) -> void:
+	directional_asset_key = value
+	_refresh_directional_texture()
+
+
+func face_world_direction(world_direction: Vector3, camera: Camera3D) -> void:
+	if camera == null:
+		return
+	var flat_direction := Vector3(world_direction.x, 0.0, world_direction.z)
+	if flat_direction.length_squared() < 0.0001:
+		return
+	var actor_position := global_position
+	var screen_direction := camera.unproject_position(actor_position + flat_direction.normalized()) - camera.unproject_position(actor_position)
+	var next_direction := direction_name_from_screen_vector(screen_direction)
+	if next_direction == current_direction:
+		return
+	current_direction = next_direction
+	_refresh_directional_texture()
+
+
+static func direction_name_from_screen_vector(screen_direction: Vector2) -> StringName:
+	if screen_direction.length_squared() < 0.0001:
+		return &"south"
+	var angle := atan2(screen_direction.x, -screen_direction.y)
+	var octant := posmod(roundi(angle / (PI * 0.25)), DIRECTION_ORDER.size())
+	return DIRECTION_ORDER[octant]
+
+
+func _refresh_directional_texture() -> void:
+	if directional_asset_key.is_empty():
+		return
+	var path := "res://assets/generated/approved/remaster/characters/directional/%s_%s.png" % [
+		directional_asset_key,
+		String(current_direction),
+	]
+	if ResourceLoader.exists(path):
+		texture = load(path)

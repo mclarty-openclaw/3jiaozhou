@@ -48,6 +48,7 @@ var action_animation_remaining := 0.0
 @onready var animation_player: AnimationPlayer = get_node_or_null("AnimationPlayer")
 @onready var voice_sfx: AudioStreamPlayer3D = get_node_or_null("VoiceSFX")
 @onready var remaster_sprite: ActorSpritePresenter = get_node_or_null("RemasterSprite")
+@onready var click_hit_proxy: Area3D = get_node_or_null("ClickHitProxy")
 
 
 func _init() -> void:
@@ -137,6 +138,8 @@ func _apply_prototype_visual() -> void:
 	var remaster_path := remaster_texture_for_prototype(prototype_id)
 	if sprite != null and ResourceLoader.exists(remaster_path):
 		sprite.texture = load(remaster_path)
+	if sprite is ActorSpritePresenter:
+		sprite.set_directional_asset_key(String(prototype_id))
 
 
 func remaster_texture_for_prototype(value: StringName) -> String:
@@ -240,6 +243,8 @@ func die() -> void:
 		return
 	velocity = Vector3.ZERO
 	collision_layer = 0
+	if click_hit_proxy != null:
+		click_hit_proxy.collision_layer = 0
 	combat_authority.set_actor_alive(combat_actor_id, false)
 	AnimationCatalogScript.play(animation_player, &"anim_hound_death" if prototype_id == &"enemy_hound" else &"anim_biped_death_b")
 	_play_voice("death")
@@ -347,6 +352,17 @@ func _physics_process(delta: float) -> void:
 			if action_animation_remaining <= 0.0:
 				AnimationCatalogScript.play(animation_player, _idle_animation())
 			arrive_at_destination()
+	_update_sprite_facing()
+
+
+func _update_sprite_facing() -> void:
+	if remaster_sprite == null:
+		return
+	var facing_direction := Vector3(velocity.x, 0.0, velocity.z)
+	if state == ENGAGE and is_instance_valid(target_actor):
+		facing_direction = target_actor.global_position - global_position
+		facing_direction.y = 0.0
+	remaster_sprite.face_world_direction(facing_direction, get_viewport().get_camera_3d())
 
 
 func _update_runtime_perception(delta: float) -> void:

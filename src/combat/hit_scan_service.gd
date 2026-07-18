@@ -16,5 +16,5 @@ static func cast(
 		collision_mask,
 		exclude
 	)
+	query.collide_with_areas = true
 	return space_state.intersect_ray(query)
-

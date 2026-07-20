@@ -1,7 +1,7 @@
 {
-	"average_ammo_consumed": 5.1,
+	"average_ammo_consumed": 4.3,
 	"average_backpack_value": 279.6,
-	"average_distance_travelled": 50.519,
+	"average_distance_travelled": 50.442,
 	"completed_runs": 10,
 	"death_reasons": {
 		"combat": 2
@@ -11,24 +11,24 @@
 	"run_count": 10,
 	"runs": [
 		{
-			"ammo_consumed": 6,
+			"ammo_consumed": 3,
 			"backpack_stacks": 5,
 			"backpack_value": 840,
 			"combat_hits": 3,
 			"completed": true,
 			"death_reason": "",
-			"distance_travelled": 47.16,
+			"distance_travelled": 47.13,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 456,
+			"input_action_frames": 616,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
 			],
 			"outcome": "SUCCESS",
-			"player_damage_taken": 61.0,
+			"player_damage_taken": 64.6,
 			"run": 1,
 			"seed": 230331,
-			"shots_fired": 6,
+			"shots_fired": 3,
 			"stuck_points": [],
 			"used_direct_position_assignment": false,
 			"weapon_id": "weapon_pistol"
@@ -40,9 +40,9 @@
 			"combat_hits": 1,
 			"completed": true,
 			"death_reason": "",
-			"distance_travelled": 47.5,
+			"distance_travelled": 47.13,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 420,
+			"input_action_frames": 633,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
@@ -63,7 +63,7 @@
 			"combat_hits": 3,
 			"completed": true,
 			"death_reason": "",
-			"distance_travelled": 61.64,
+			"distance_travelled": 61.89,
 			"enemies_active_during_combat": true,
 			"input_action_frames": 571,
 			"movement_modes": [
@@ -80,24 +80,24 @@
 			"weapon_id": "weapon_shotgun"
 		},
 		{
-			"ammo_consumed": 4,
+			"ammo_consumed": 2,
 			"backpack_stacks": 4,
 			"backpack_value": 216,
 			"combat_hits": 2,
 			"completed": true,
 			"death_reason": "",
-			"distance_travelled": 47.84,
+			"distance_travelled": 47.8,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 425,
+			"input_action_frames": 605,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
 			],
 			"outcome": "SUCCESS",
-			"player_damage_taken": 27.6,
+			"player_damage_taken": 59.4,
 			"run": 4,
 			"seed": 230334,
-			"shots_fired": 4,
+			"shots_fired": 2,
 			"stuck_points": [],
 			"used_direct_position_assignment": false,
 			"weapon_id": "weapon_rifle"
@@ -109,9 +109,9 @@
 			"combat_hits": 3,
 			"completed": true,
 			"death_reason": "",
-			"distance_travelled": 47.5,
+			"distance_travelled": 47.09,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 441,
+			"input_action_frames": 653,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
@@ -132,9 +132,9 @@
 			"combat_hits": 3,
 			"completed": true,
 			"death_reason": "",
-			"distance_travelled": 47.16,
+			"distance_travelled": 47.13,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 420,
+			"input_action_frames": 633,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
@@ -155,9 +155,9 @@
 			"combat_hits": 1,
 			"completed": true,
 			"death_reason": "",
-			"distance_travelled": 47.76,
+			"distance_travelled": 47.88,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 380,
+			"input_action_frames": 584,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
@@ -178,9 +178,9 @@
 			"combat_hits": 6,
 			"completed": true,
 			"death_reason": "",
-			"distance_travelled": 63.97,
+			"distance_travelled": 64.11,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 510,
+			"input_action_frames": 511,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
@@ -195,15 +195,15 @@
 			"weapon_id": "weapon_rifle"
 		},
 		{
-			"ammo_consumed": 6,
+			"ammo_consumed": 3,
 			"backpack_stacks": 4,
 			"backpack_value": 990,
 			"combat_hits": 3,
 			"completed": true,
 			"death_reason": "combat",
-			"distance_travelled": 47.5,
+			"distance_travelled": 47.13,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 356,
+			"input_action_frames": 599,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"
@@ -212,7 +212,7 @@
 			"player_damage_taken": 100.0,
 			"run": 9,
 			"seed": 230339,
-			"shots_fired": 6,
+			"shots_fired": 3,
 			"stuck_points": [],
 			"used_direct_position_assignment": false,
 			"weapon_id": "weapon_pistol"
@@ -224,9 +224,9 @@
 			"combat_hits": 3,
 			"completed": true,
 			"death_reason": "combat",
-			"distance_travelled": 47.16,
+			"distance_travelled": 47.13,
 			"enemies_active_during_combat": true,
-			"input_action_frames": 302,
+			"input_action_frames": 515,
 			"movement_modes": [
 				"mouse_click_ground",
 				"keyboard_wasd"

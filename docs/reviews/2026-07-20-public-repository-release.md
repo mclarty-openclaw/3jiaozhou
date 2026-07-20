@@ -39,6 +39,13 @@
 - 历史中没有大于 50 MB 或 100 MB 的单个 blob；最大文件为 4,154,794 字节的地表图。
 - 推送前松散 Git 对象总量为 176.75 MiB；仓库无需 Git LFS 才能满足 GitHub 单文件限制。
 
+## GitHub 远端核验
+
+- 初次公开发布提交：`3f6d5640d5d64f70ede4b42b30aa77967576e0e2`。
+- GitHub API 返回 `visibility=public`、`default_branch=main`。
+- 匿名请求可读取根目录 `README.md`，首行为“荒原小队”。
+- README 使用的战斗与诊所入口截图可匿名读取，HTTP 状态为 200。
+
 ## 许可说明
 
 仓库没有附加开源许可证。公开可见不等于授予复制、修改或再发布许可；素材来源和可再分发字段记录在 `assets/manifests/asset_manifest.yaml`。
